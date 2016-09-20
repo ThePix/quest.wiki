@@ -14,8 +14,9 @@ That is it. At its simplist, that is all you need to do. You can now go in game,
 
 You should see this:
 
-> > wear trousers
-> You put it on.
+>   &gt; wear trousers
+
+>   You put it on.
 
 Wait, it should say "them" not "it". This is not specifically about clothing, but we might as well get it right. Go to the "Setup" tab, and set the type to "Inanimate objects (plural)". Also untick "Use default prefix and suffix" and it will not get refered to as "a trousers".
 
@@ -28,9 +29,12 @@ At this point, we need to make a design decision - how are we going to divide th
 
 As well as slots, clothing has layers. Trousers went in the default layer, 2. Create some underpants and give them a wear layer of 1, and again a wear slot "lower". Now if you go in game you will find you cannot put the underpants on if you are already wearing trousers. The verbs offered in the pane on the right will not include "Wear", and if you type it in the command bar you will see this:
 
-> > wear trousers
+> &gt; wear trousers
+
 > You put them on.
-> > wear underpants
+
+> &gt; wear underpants
+
 > You cannot wear that over trousers.
 
 Garments can occupy more than one slot, so overalls could be set to have both "lower" and "upper". And any garment with no slots can be worn without restrictions.
@@ -45,7 +49,8 @@ Layer zero is special; it is effectively all layers. Say you have a pair of shor
 
 You can add specific messages for putting on and taking off items too. For the trousers, you could put "You pull on the trousers, one leg at a time." in the "Message to print when wearing" box. Now you will see:
 
-> > wear trousers
+> &gt; wear trousers
+
 > You pull on the trousers, one leg at a time.
  
 ## Removeable
