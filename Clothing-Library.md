@@ -1,0 +1,167 @@
+A common feature of text adventures is items that can be worn. To facilitate this, I created a small library back in August 2011. Someone called Chase took it, and added a lot to it, including a new tab for the GUI in April 2012. I then took that, and somewhat enhanced it. You can download it here:
+
+
+## Library
+
+See here for how to add a library to your game. It has a lot of advanced features, but if you do not need them, just ignore them. The only bit you really need is The Basics.
+
+
+## The Basics
+
+Once the library is included in your game, adding clothing is very simple. Let us suppose we want to add somer trousers. Create an object called "trousers", and you will see there is a new tab, "Wearables". On that tab, set the garment to "Can be worn" and a bunch of new boxes will appear.
+
+That is it. At its simplist, that is all you need to do. You can now go in game, and wear the trousers.
+
+You should see this:
+
+> > wear trousers
+> You put it on.
+
+Wait, it should say "them" not "it". This is not specifically about clothing, but we might as well get it right. Go to the "Setup" tab, and set the type to "Inanimate objects (plural)". Also untick "Use default prefix and suffix" and it will not get refered to as "a trousers".
+
+However, the library allows you to do rather more. What about underwear? And what if you want to ensure underwear cannot be worn over the top of the trousers?
+
+
+## Layers and Slots
+
+At this point, we need to make a design decision - how are we going to divide the body up? For simplicity, we will say: feet, lower, upper and head. Trousers cover the lower body, so in the wear slots section, add "lower"
+
+As well as slots, clothing has layers. Trousers went in the default layer, 2. Create some underpants and give them a wear layer of 1, and again a wear slot "lower". Now if you go in game you will find you cannot put the underpants on if you are already wearing trousers. The verbs offered in the pane on the right will not include "Wear", and if you type it in the command bar you will see this:
+
+> > wear trousers
+> You put them on.
+> > wear underpants
+> You cannot wear that over trousers.
+
+Garments can occupy more than one slot, so overalls could be set to have both "lower" and "upper". And any garment with no slots can be worn without restrictions.
+
+
+## Layer Zero
+
+Layer zero is special; it is effectively all layers. Say you have a pair of shorts that cannot be worn under trousers or over underpants, you can set its layer to 0.
+
+
+## Specific messages
+
+You can add specific messages for putting on and taking off items too. For the trousers, you could put "You pull on the trousers, one leg at a time." in the "Message to print when wearing" box. Now you will see:
+
+> > wear trousers
+> You pull on the trousers, one leg at a time.
+ 
+## Removeable
+
+Untick this if you do not want the player to be able to remove the garment. This might be because the item is cursed, or you just want to prevent the player getting completely naked, and having to handle the reactions of the NPCs to a naked person.
+
+If you go to the Attributes tab, you can create a string attribute called "notremoveablemessage" that will be displayed when the player tries to take the garment off.
+
+
+## Scripts
+
+You can also set scripts to trigger when an item is put on or when it is taken off.
+
+
+## What is the player wearing?
+
+Use the ListClothes function to get a string that lists the clothes currently worn (note, not a string list). If the player is naked, it will return the string "nothing".
+```
+  msg("You are wearing " + ListClothes () + ".")
+```
+
+## What is covered?
+
+Do you need to know if the player is wearing anything at a certain location? For example, perhaps the floor is hot and you want to know if the player is barefoot.
+
+You can get the outer most garment for a wear slot, using the GetOuter function.
+```
+  GetOuter ("feet")
+```
+If the player is wearing socks and boots, the function will return the boots object, as they are worn on the outside. If the player has nothing o his feet, it will return null.
+
+
+## Inventory Limits
+
+This only applies if you are using the inventory limits feature.
+
+Wearing something will automatically increase the player's inventory limit by 1, and removing it reduce it by 1. What this effectively means is that items that are worn will not contribute to the inventory limit.
+
+In Quest, the volume limit works more like a weight limit, and the player is still carrying the weight, so putting something on or taking it off does not affect the volume limit.
+
+
+## Starting Attire
+
+To have the player wearing clothes at the start, use the WearGarment function. This will ensure the item is in the player's inventory, and all its attributes properly set. You can do this in the start script of the game object.
+```
+  WearGarment (underpants)
+```
+
+## Checking
+
+There is no built-in system to ensure that you only add the right wear_slots. If you have some jeans in a slot called "Lower", the player will be able to wear them at the same time as the trousers in slot "lower". To check you have not done that by mistake, add this line to the start script of your game object:
+```
+  msg (_Slots())
+```
+When you start the game, you should see something like this:
+
+List: lower; feet; upper; head;
+
+If a slot appears twice, you have a bug and can sort if out before you release your game. In the example just mentioned, you might see this:
+
+List: lower; feet; upper; Lower; head;
+
+Remember to delete that line from the start script before you upload your game.
+
+
+## Armour
+
+The library gives some facilities to handle armour. If you want to use the default armour system, then the body locations you use must be:
+
+feet, legs, shoulders, arms, hands, head, torso
+
+You can set the protection for each garment the player is wearing.The function GetArmour will calculate the total protection worn. This is calculated by checking the protection for each location (if more than one item is worn in a location, the highest is used plus half the rest). Values for each location are added together, with head counting double and torso counting three times. If the protection value of each item can be from 0 to 5, the result from GetArmour can range from 0 to 100.
+
+What you do with that is up to you!
+
+The UpdateArmour function is called when the player puts on or removes a garment. By default it does nothing, but you can override it to update a status display or to set an attribute on the player with the current armour.
+
+
+## Support for NPCs
+
+The library offers some support for having NPCs wearing clothing.Clothing worn by the player can be worn by NPCs too.
+```
+  // Get an object list containing garments worn by the NPC
+  ListWornFor (char)
+
+  // Get an object list containing garments worn by the NPC
+  // and visible. Garments without wear_slots assigned
+  // will not be listed
+  ListVisibleFor (char)
+
+  // Gets the outermost garment worn by the NPC in the given
+  // slot, or null if there is none. 
+  GetOuterFor (char, slot) 
+
+  // As GetArmour, but for the specified NPC
+  GetArmourFor (char)
+```
+Note that ListVisibleFor has some limitations, as it can only guess at what is visible. If a girl is wearing tights under shorts and shoes, and you are using feet, lower, upper and head as locations, the tights will not be considered visible. Using more body locations will solve this issue; however you need to think about this as early as possible! See-through garments are not supported.
+
+
+## Bonuses and Penalties
+
+If you have a lot of garmens that give bonuses when worn, activate the bonus garments feature. To do that, go to the attributes tab of the game object, and create a new attribute, "feature_bonusgarments", set it to be a Boolean, and tick it as true.
+
+Now when you go to a garment you will see a new box has appeared, "Wearing gives a bonus to these attributes". In there you can list any attributes on the player character that get increased when the garment is worn. If there is more than one, separate them with commas (and no spaces). By default, the increase is 1, but you can specify other values too.
+
+For example:
+```
+  protection,charisma+2,agility-1
+```
+When the player puts on this garment, his protection will increase by 1, his charisma by 2 and his agility will drop by 1. When the garment is removed, the bonuses are all lost.
+
+The bonuses are applied by the SetBonuses function, which takes the garment as its fiorst parameter, and a Boolean as the second. The Boolean should be true if the garment is being put on, and false if taken off.
+
+The WEAR and REMOVE commands, together with the WearGarments function will call SetBonuses automatically. If you have garments getting put on or taken off any other way, you must remember to call SetBonuses for each garment.
+
+You can override the GarmentBonusMultiplier function to have the effects doubled or tripled in certain situations. By default it returns 1, but if the player should get double the effect, have it return 2.
+
+NPCs are not affected by garment bonuses.
