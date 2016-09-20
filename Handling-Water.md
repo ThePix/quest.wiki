@@ -105,7 +105,7 @@ You could have pasted the script from "drink from" in here, but this way is bett
 
 I have turned this into a library, and made a demo game. Once you have added the library, you will see a new tab appears, Liquids. It can now handle different liquids too!
 
-
+[Library](https://github.com/ThePix/quest/blob/master/LiquidLib.aslx) | [Demo](https://github.com/ThePix/quest/blob/master/LiquidDemo.aslx)
 
 ### For Rooms
 
