@@ -5,9 +5,11 @@ To see what these libraries add to your game, go to the bottom left of the Quest
 
 ##How to Add a Library to Your Game
 
-You can only use custom libraries in the off-line editor. If you are creating your game in the browser version, this feature is not available.
+You can only use custom libraries only in the off-line editor. If you are creating your game in the browser version, this feature is not available.
 
 There are several libraries available that you might want to add to your game. They are a quick way to add extra features without you doing too much work. Libraries for handling clothing, conversation and combat are good examples, but other exist (not necessarily starting with the letter 'C'!).
+
+To download a library for GitHub, go to its page, and right click the RAW button, then select "Save link as..."
 
 To add a library, go the bottom of the left pane in the GUI, and expand Advanced, then click on Included Libraries. Click Add, and navigate to the library. Quest will copy the file to your game folder, and add a line of code to your game so the library is part of it. If the library includes enhancements to the GUI, such as new tabs (and the three mentioned all do), save your game, close it, and re-open it, so the GUI gets updated, and the new tabs will appear.
 
