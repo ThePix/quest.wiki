@@ -3,7 +3,7 @@ A common feature of text adventures is items that can be worn. To facilitate thi
 
 ## Library
 
-See here for how to add a library to your game. It has a lot of advanced features, but if you do not need them, just ignore them. The only bit you really need is The Basics.
+See [here](https://github.com/ThePix/quest/wiki/Using-Libraries) for how to add a library to your game. It has a lot of advanced features, but if you do not need them, just ignore them. The only bit you really need is The Basics.
 
 
 ## The Basics
