@@ -9,7 +9,11 @@ There are actually two parts to a verb. The verb object and the script on our ob
 
 ## The Verb Object
 
-The text Quest uses to match against goes into the verb object, and as Quest quietly creates these for you it is easy to miss they even exist. Look for them under the game object. Here is one for our ROTATE verb.
+The text Quest uses to match against goes into the verb object, and as Quest quietly creates these for you it is easy to miss they even exist. Look for them under the game object. 
+
+_NOTE: You cannot view or edit verb objects in the on-line editor._
+
+Here is one for our ROTATE verb.
 ```
   <verb>
     <property>rotate</property>
