@@ -9,6 +9,11 @@ This page is about one specific approach, using dynamic menus. I wrote a library
 [ConvLib](https://github.com/ThePix/quest/blob/master/ConvLib.aslx)
 
 
+## Library
+
+See [here](https://github.com/ThePix/quest/wiki/Using-Libraries) for how to add a library to your game. 
+
+
 ## An Example
 
 Let us suppose we have a character called Mary, and we want the player to talk to her about a recent murder, and as the conversation progresses, the choice of topics will change. If the player accuses Mary of the murder, Mary will refuse to say any more, but if asked about what she was doing, she might reveal some vital clue.
