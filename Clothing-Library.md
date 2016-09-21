@@ -1,3 +1,5 @@
+NOTE: _This is not applicable to the on-line editor, which does not support custom libraries._
+
 A common feature of text adventures is items that can be worn. To facilitate this, I created a small library back in August 2011. Someone called Chase took it, and added a lot to it, including a new tab for the GUI in April 2012. I then took that, and somewhat enhanced it. You can download it here:
 
 [ClothingLib](https://github.com/ThePix/quest/blob/master/ClothingLib.aslx)
