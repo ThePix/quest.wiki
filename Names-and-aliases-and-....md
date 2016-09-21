@@ -37,8 +37,11 @@ The alt attribute is a string list of alternative names, and again is found on t
 Quest will match bits of names, so if you have "Dave's ball" as the alias, and "blue orb" in the alt list, it will match all these:
 
 > X BALL
+
 > X DAVE
+
 > X BLUE
+
 > X BLUE ORB
 
 If there is also someone called "dave" in the room, it will match that in preference to his ball for X DAVE.
