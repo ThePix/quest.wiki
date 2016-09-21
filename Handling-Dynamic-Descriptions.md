@@ -38,7 +38,6 @@ The expression is what Quest will use to decide what to do. Quest has a special 
 
 So if the flag is set to True, the top section of the box is done, and if it is set to False, the bottom section (the "Else" section) is done. And all each section does is print a message.
 
-![](https://raw.githubusercontent.com/ThePix/quest/master/desc2.png)
 While we are here, look just under "Run script", and click on the seventh icon, "Code view". You will see this:
 ```
   if (this.flag) {
@@ -58,7 +57,7 @@ The final set is to have something trigger the change. You are kind of on your o
 
 Let us suppose breaking a teapot causes something to explode in a room called "room". On the Verb tab of the teapot, "Add" a new verb, and change "Print a message" to "Run a script". From the "Add new script" menu, select "Set object flag", set the object to be the room (because that is trhe object with the flag attribute), and the flag name to "flag". You will probably want to print a message too.
 
-![](https://raw.githubusercontent.com/ThePix/quest/master/desc3.png)
+![](https://raw.githubusercontent.com/ThePix/quest/master/desc2.png)
 For reference, the code view looks like this:
 ```
 SetObjectFlagOn (room, "flag")
@@ -96,7 +95,7 @@ Now go to your room description, and change "Text" to "Run script". This time, s
 
 For each possibility, you need to click on the Add button, type in a number for the key, then click Add new script, select "Print a message", and type in the room description for that state.
 
-![](https://raw.githubusercontent.com/ThePix/quest/master/desc4.png)
+![](https://raw.githubusercontent.com/ThePix/quest/master/desc3.png)
 Here is the code view:
 ```
   switch (game.external_state) {
@@ -113,6 +112,7 @@ Here is the code view:
 ```
 Now you need some triggers. Perhaps as the player gets to a certain location, the game state is updated, and time moves on. The possibilities are endless, but here, briefly, is one way:
 
+![](https://raw.githubusercontent.com/ThePix/quest/master/desc4.png)
 Code view:
 ```
   game.external_state = 1
