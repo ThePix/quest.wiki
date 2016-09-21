@@ -6,7 +6,7 @@ There are several approaches to conversations in interactive fiction, and Quest 
 
 This page is about one specific approach, using dynamic menus. I wrote a library for this some years ago, and it has proved to be one of the most popular. You can download the latest version here:
 
-ConvLib
+[ConvLib](https://github.com/ThePix/quest/blob/master/ConvLib.aslx)
 
 
 ## An Example
