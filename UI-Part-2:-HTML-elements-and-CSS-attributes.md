@@ -1,0 +1,72 @@
+## Elements
+
+Bits of an HTML page are called elements, and "gameBorder" is just one of them. All HTML documents have an "html" element that contains everything else, and inside that it has a "head" and a "body" elements. Quest then has a few dozen elements that make up the interface inside the "body" element.
+
+You can look at those elements as you play a game. In the off-line editor, click on HTML Tools; on-line, your browser will probably have the facility to do this too. On the left you will see a hierarchy of elements (you will need to expand them to see them all), and on the right a list of properties. Click on an element, and it will be highlighted in your game so you can see what it refers to.
+
+Most of the interesting elements are of the type "div", and each is identified by an "id". The gameBorder one looks like this:
+
+![The DevTools facility](https://raw.githubusercontent.com/ThePix/quest/master/devtools.png)
+
+
+## CSS Properties and Values
+
+There are a large number of CSS properties, to get a full list, use the internet. I will mention just some of the interesting ones. You do need to be careful that you supply the right type of value, but we will look at that too. Also, be aware that CSS uses America spelling for "center" and "color".
+
+
+### color
+
+The colour of text is determined by the "color" property. You can set colours in a number of ways, the easiest is to use a name. This [Wiki page](http://en.wikipedia.org/wiki/Web_colors) has a full list of available names (note that there are no spaces in the name; for once, capitalisation does not matter):
+```
+  JS.eval("$('#gameBorder').css('color', 'blueviolet');")
+```
+You can also set colours by using the RGB code. These both set the colour to red.
+```
+  JS.eval("$('#gameBorder').css('color', 'rgb(255, 0, 0)');")
+  JS.eval("$('#gameBorder').css('color', '#ff0000');")
+```
+Each splits colours in to three components: red, green, blue. In the first, each component is a number from 0 to 255. In the second, it is a hexadecimal number from 00 to ff. If you do not know what hexadecimal is, use the other format.
+
+
+### background-color
+
+This works just the same as color, but changes the background for this element.
+```
+  JS.eval("$('#gameBorder').css('background-color', 'blueviolet');")
+```
+
+### background-image
+
+In theory, you should be able to set the background image for each element, but I have not got that to work. You can set it for the entire page using the SetBackgroundImage function. If anyone can do it with CSS/JQuery, let me know how!
+
+The status bar at the top uses an image. If you want to stop that image displaying, do this:
+```
+  JS.eval("$('#status').css('background-image', 'none');")
+```
+
+### width
+
+This will change the width of the element. You have the potential to mess up big time here, so change one element at a time and see what happens. Elements do impact on each other, so you may not see any difference. When experimenting, change the width of Quest itself (or the browser) to see what effect that has too.
+
+Note that the value must include "px", which says the units are pixels.
+```
+  JS.eval("$('#gameBorder').css('width', '950px');")
+```
+
+### opacity
+
+The opacity property defines how much this element covers the one below (the reverse of transparency). It can range from 0.0 (this element is not visible) to 1.0 (this element is completely opaque).
+```
+ JS.eval("$('#gameBorder').css('opacity', '0.5');")
+```
+
+### border
+
+The border property lets you set borders. You can set various aspects in one go, so in this example a dashed line, 5 px wide and blue, will be added.
+```
+  JS.eval("$('#gameBorder').css('border', 'dashed 5px blue');")
+```
+The status bar at the top has a blue border. If you want to remove it, do this (also set the width to 950px to keep it aligned):
+```
+ JS.eval("$('#status').css('border', 'none');")
+```
