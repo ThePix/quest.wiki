@@ -37,8 +37,10 @@ This works just the same as color, but changes the background for this element.
 
 ### background-image
 
-In theory, you should be able to set the background image for each element, but I have not got that to work. You can set it for the entire page using the SetBackgroundImage function. If anyone can do it with CSS/JQuery, let me know how!
-
+You can set the background image for each element. The CSS requires that the image name go inside a url function call, and to ensure it works on-line, Quest requires the name go inside a GetFileURL, so it gets complicated:
+```
+  JS.eval("$('#gameBorder').css('background-image', 'url(" + GetFileURL("gravestone.png") + ")');")
+```
 The status bar at the top uses an image. If you want to stop that image displaying, do this:
 ```
   JS.eval("$('#status').css('background-image', 'none');")
