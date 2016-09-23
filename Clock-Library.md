@@ -1,8 +1,13 @@
-This is a library for handling time in your game. As well as tracking time, and displaying it properly, you can also use it to trigger events at a certain time or so many minutes in the fuure. It assumes that in general one turn takes one minute, and that the game will not continue beyond 99 days.
+This is a library for handling time in your game. As well as tracking time, and displaying it properly, you can also use it to trigger events at a certain time or so many minutes in the future. It assumes that in general one turn takes one minute, and that the game will not continue beyond 99 days.
+
+This tutorial is split into two parts. The first half is pretty easy, and allows you to track time in your game. The second half is more advanced, but allows you to set up timed events to bring your game alive.
+
 
 ## The Library
 
 The library can be downloaded here:
+
+[ClockLib](https://github.com/ThePix/quest/blob/master/ClockLib.aslx)
 
 
 ## Setting up
