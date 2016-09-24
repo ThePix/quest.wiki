@@ -109,9 +109,9 @@ If you are online, you have two problems. It seems the code editor objects to HT
 First use the picture command to upload your image. Run the game, check it is there.
 
 Then add a message command, set it to show an expression, and paste in this:
-
+```
 "<img src=\"" + GetFileURL("gravestone.png") + "\" style=\"display: block; margin-left: auto; margin-right: auto;\" />"
-
+```
 It should look like this:
 online.png
 
