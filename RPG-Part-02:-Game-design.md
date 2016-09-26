@@ -10,7 +10,7 @@ What statistics define the player, and how are they meaningful in play (why woul
 
 ### Mechanics
 
-You need to work out how combat is resolved; if this was a pen and paper game, what dice are rolled and how is success determined?
+You need to work out how combat is resolved; if this was a pen and paper game, what dice are rolled and how is success determined? How is damage resolved?
 
 ### Time or turn?
 
@@ -39,6 +39,10 @@ How can the player heal, and what gets healed?
 ### Equipment
 
 Can weapons, armour and shields break? 
+
+### Stealth
+
+Can the player sneak? If so, what is the benefit? If the player can sneak, can the monsters?
 
 ### Special stuff
 
