@@ -15,7 +15,7 @@ You should decide what units you will be using at the start, before putting the 
 
 ### Setting up the player
 
-Once you have added the library to your game, the next step is to add an integer attribute to the player object called `money`. Set it to however much money the player should have at the start.
+Once you have added the library to your game (see [here](https://github.com/ThePix/quest/wiki/Using-Libraries) for how), the next step is to add an integer attribute to the player object called `money`. Set it to however much money the player should have at the start.
 
 I am going to set the value to 1234, which means the player will start with £12.34 in her pocket.
 
@@ -73,7 +73,7 @@ In real life, you will not be able to sell anything in most shops. If you want t
 
 ### Different currency
 
-To have the game display money in the right currency, override the DisplayMoney function. This should return a string, and take a single parameter, value, which will be the amount. To get it to show values in gold pieces, all you need is this:
+To have the game display money in the right currency, [override](https://github.com/ThePix/quest/wiki/Overriding-Functions) the DisplayMoney function. This should return a string, and take a single parameter, value, which will be the amount. To get it to show values in gold pieces, all you need is this:
 ```
   return ("" + value + " gp")
 ```
@@ -114,7 +114,7 @@ If your game allows the player to assume control of more than one point-of-view,
 
 ### Profits for merchants
 
-Your shop keepers will want to make a profit, which means selling at a higher price than they pay for. By default, that is not the case, there is just one flat rate. You can change that by overriding the `BuyingPrice` and/or `SellingPrice` functions, both of which must return an integer, and take a single parameter, price. If you want shop keepers to buy goods at only half their value, the code for `SellingPrice` (because it is the player selling) would look like this:
+Your shop keepers will want to make a profit, which means selling at a higher price than they pay for. By default, that is not the case, there is just one flat rate. You can change that by [overriding](https://github.com/ThePix/quest/wiki/Overriding-Functions) the `BuyingPrice` and/or `SellingPrice` functions, both of which must return an integer, and take a single parameter, price. If you want shop keepers to buy goods at only half their value, the code for `SellingPrice` (because it is the player selling) would look like this:
 ```
   return (price / 2)
 ```
@@ -133,10 +133,8 @@ Not for the faint-hearted, but you can also do this for each item by setting up 
 
 ### Customisation
 
-The library uses a number of dynamic templates, and you can override them in your game. As an example, to override the message for when the player cannot afford the item, expand the _Advanced_ section in the left pane, then click on _Dynamic templates_. On the right, click _Add_. Type in the name exactly as below. Then in the text bit, put in your new text.
-```
-  "You cannot afford " + GetDisplayName(object) + "."
-```
+The library uses a number of dynamic templates, and you can [override](https://github.com/ThePix/quest/wiki/Overriding-Functions) them in your game.
+
 Here is a full list of existing templates.
 ```
   <dynamictemplate name="NotForSale">"Sorry " + GetDisplayName(object) + " is not for sale."</dynamictemplate>
