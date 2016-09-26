@@ -2,6 +2,8 @@ NOTE: _This is applicable to the off-line editor only, as it is a custom library
 
 This library offers a simple way to add the shopping experience to your game.
 
+[ShopLib](https://github.com/ThePix/quest/blob/master/ShopLib.aslx)
+
 ## Before you start
 
 You should think about how finely you want to track money. In UK terms, do you want to counts the pennies, or just the pounds? If you want to track pennies, then all your prices should be in pennies; computers are happiest handling whole numbers, so it is best to work in whole numbers of pennies, rather than using decimals and floating point.
