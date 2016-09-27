@@ -64,6 +64,19 @@ Untick this if you do not want the player to be able to remove the garment. This
 If you go to the Attributes tab, you can create a string attribute called "notremoveablemessage" that will be displayed when the player tries to take the garment off.
 
 
+## Appropriate clothing?
+
+You can [override](https://github.com/ThePix/quest/wiki/Overriding-Functions) a function called TestGarment if you want to check a garment can be worn, for example to ensure it is not too small for the player. TestGarment must return a boolean, and take a single parameter; the garment. It should return true if the garment can be worn. If it cannot, it should give a message to say that, and then return false.
+```
+  if (GetBoolean(object, "toosmall")) {
+    msg("That is too small for you!")
+    return (false)
+  }
+  return (true)
+```
+TestGarment is called after the system has already determined that the object is wearable, is held and is not currently worn, so you can safely assume these are true.
+
+
 ## Scripts
 
 You can also set scripts to trigger when an item is put on or when it is taken off.
