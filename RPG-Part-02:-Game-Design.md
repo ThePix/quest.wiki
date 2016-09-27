@@ -18,7 +18,9 @@ Is the game based on turns; the player attacks, then the monsters attack? Or is 
 
 ### Defence
 
-What are the effects of armour or a shield? Is there a drawback to using them? If sci-fi game a shield could be something that absorbs damage up to a certain point before being depleted. Can the player parry attacks? How does that work? What weapons can parry?
+What are the effects of armour or a shield?  Is armour handled as one outfit, or as separate pieces? Is there a drawback to using them? If sci-fi game a shield could be something that absorbs damage up to a certain point before being depleted.
+
+Can the player parry attacks? How does that work? What weapons can parry?
 
 ### Attack
 
