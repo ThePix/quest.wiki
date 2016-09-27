@@ -131,12 +131,18 @@ Not for the faint-hearted, but you can also do this for each item by setting up 
   </sellingprice>
 ```
 
+### Inventory limits
+
+The library automatically handles inventory limits, by preventing the player from making a purchase if she is already holding the maximum number of items. However, it does _not_ support the volume limit.
+
+
 ### Customisation
 
 The library uses a number of dynamic templates, and you can [override](https://github.com/ThePix/quest/wiki/Overriding-Functions) them in your game.
 
 Here is a full list of existing templates.
 ```
+  <dynamictemplate name="TakeSuccessful">"You pick " + object.article + " up."</dynamictemplate>
   <dynamictemplate name="NotForSale">"Sorry " + GetDisplayName(object) + " is not for sale."</dynamictemplate>
   <dynamictemplate name="CannotAfford">"You look longingly at " + GetDisplayName(object) + ", but you cannot afford it."</dynamictemplate>
   <dynamictemplate name="BuySuccessful">"You buy " + GetDisplayName(object) + " for " + DisplayMoney(_GetBuyingPrice(object)) + "."</dynamictemplate>
