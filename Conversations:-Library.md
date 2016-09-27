@@ -4,14 +4,9 @@ NOTE: _This is not applicable to the on-line editor, which does not support cust
 
 There are several approaches to conversations in interactive fiction, and Quest can handle most without a problem.
 
-This page is about one specific approach, using dynamic menus. I wrote a library for this some years ago, and it has proved to be one of the most popular. You can download the latest version here:
+This page is about one specific approach, using dynamic menus. I wrote a library for this some years ago, and it has proved to be one of the most popular. You can download the latest version here (see [here](https://github.com/ThePix/quest/wiki/Using-Libraries) for how to add a library to your game):
 
 [ConvLib](https://github.com/ThePix/quest/blob/master/ConvLib.aslx)
-
-
-## Library
-
-See [here](https://github.com/ThePix/quest/wiki/Using-Libraries) for how to add a library to your game. 
 
 
 ## An Example
@@ -38,11 +33,13 @@ Then go into the game, and see what happens. You should find that when you talk 
 
 Often a subject will open up new topics. For example, if Mary's alibi was that she was playing pool with Clive, the player may want to ask more about that.
 
-Create a new topic as you did before, but this time set it to be a "Conversation Topic" instead of a "Starting Conversation Topic". Put in some suitable dialogue.
+Create a new topic as you did before, say "mary playing pool", but this time set it to be a "Conversation Topic" instead of a "Starting Conversation Topic". Put in some suitable dialogue.
 
 Now go back to the "mary alibi" topic, and in the section above the conversation, click the Add button. Now type in the name of the topic you just created (you need to get this exactly right).
 
 Go in game, and you can see a dynamic conversation, with topics getting added to and removed from the list.
+
+The player might want to find Clive and ask him about the alibi too. It works just the same. You will need to create a new character, Clive, and give him a topic, let us say "clive playing pool". Now go back to Mary, and add a new follow-on topic there, called "clive playing pool"; it should appear in the list under "mary playing pool". When the player sees the alibi topic, both these new topics will become available, one for Mary and one for Clive.
 
 
 ## Introductions
@@ -77,18 +74,36 @@ If either the player or the character cannot speak for some reason, you can add 
 
 ## Active Conversations
 
-There is an "active conversation" option for characters. If selected, the conversation automatically continues, if there are still options available (rather than the player typing TALK TO... again). There is also a "force conversation" option; if selected the player will have to select a conversation option before moving on (by default the player can choose to ignore the list of options and do something else). Note that if both options are selected, and you have topics that do not disappear after they are used, the player could get stuck in a loop, so be careful!
+There is an "active conversation" option for characters. If selected, the conversation automatically continues, if there are still options available (rather than the player typing TALK TO... again). There is also a "force conversation" option; if selected the player will _have_ to select a conversation option before moving on (by default the player can choose to ignore the list of options and do something else). Note that if both options are selected, and you have topics that do not disappear after they are used, the player could get stuck in a loop, so be careful!
+
+
+## Scripts
+
+Your conversations can run scripts too. When a topic is select, the text is displayed first, and the script is then run, if there is one. This is useful when you want the topic to trigger something, perhaps to have a character start (or stop) following the player.
 
 
 ## Consultables
 
 A new feature is the "consultable" type. Use this for encyclopedias and computers that the player can use to look stuff up on.
 
-Topics are set up exactly as with conversations.
+Topics are set up exactly as with conversations. In this case you probably want to untick the "Automatically hide" checkbox for each one.
 
-At its simplest, that is all there is to, however, you might want to change the "consult" script to fit your system, for example to check if the computer is turned on and connected to the internet. The important bit is line:
+At its simplest, that is all there is to, however, you might want to change the "consult" script to fit your system, for example to check if the computer is turned on and connected to the internet. 
+
+Go to the object's Attributes tab, and find _consult_ (it will be in grey). Click on _Make editable copy_, and then you can modify it as you wish.
+
+The important bit is this line, which will handle the topics:
 ```
   Converse(this, "Consult ")
+```
+However, you may want to test first that the computer is switched on for example (the keyword _this_ refers to the object the script is attached to, by the way).
+```
+  if (not this.switchedon) {
+    msg("You wonder if you should turn o the computer to use it.")
+  }
+  else {
+    Converse(this, "Consult ")
+  }
 ```
 
 ## Display and Hidden
@@ -103,6 +118,8 @@ To get a topic to display, use its "show" script. To hide it, use the "hide scri
 
   do(topic, "hide") 
 ```
+Hiding topics is useful when a player's actions stops that being an option. For example, if the player has to choose between two option, each option should hide the other one in the script section.
+
 
 ## Testing
 
@@ -126,8 +143,14 @@ Note that you cannot have some topics in the character and some in the topics ob
 
 ## More customisation
 
-Various functions can be overriden (i.e., you create your own version of them in your game), to further customise the library.
+Various functions and templates can be [overriden](https://github.com/ThePix/quest/wiki/Overriding-Functions) (i.e., you create your own version of them in your game), to further customise the library.
 
+These are the dynamic templates it uses:
+```
+	<dynamictemplate name="NoSpeakTopics">"You wonder what you can talk to " + GetDisplayName(object) + " about..."</dynamictemplate>
+	<dynamictemplate name="NoConsultTopics">"You wonder what you can look up with " + GetDisplayName(object) + "."</dynamictemplate>
+	<dynamictemplate name="CannotTalkToAnimals">"You spend a few minutes talking to " + GetDisplayName(object) + ", but something seems to be missing from the conversation... like any indication the creature understands a word you say."</dynamictemplate>
+```
 
 **AddExtraTopics** You can use this as a way to add extra topics, for example if you want all your characters to have some standard topics, add them this way.
 ```
@@ -141,20 +164,6 @@ Various functions can be overriden (i.e., you create your own version of them in
   </function>
 ```
 
-**NoSpeakTopics** If no topics are found for a character, this is called.
-```
-  <function name="NoSpeakTopics" parameters="char">
-    P ("You wonder what you can talk to " + char.alias + " about...")
-  </function>
-```
-
-**NoConsultTopics** If no topics are found for a consultable, this is called.
-```
-  <function name="NoConsultTopics" parameters="char">
-    P ("You wonder what you can look up with " + char.alias + ".")
-  </function>
-```
-
 **P** Generally I recommend meaningful names for functions; in this instance I am copying the name of a print function in Ruby.
 
 This gets called only when the action is successful; for text that is part of the narrative. You can override this in your own code to flag that a command was successful or to display narrative text differently to meta text.
@@ -163,3 +172,4 @@ This gets called only when the action is successful; for text that is part of th
     msg(s)
   </function>
 ```
+
