@@ -121,6 +121,13 @@ To get a topic to display, use its "show" script. To hide it, use the "hide scri
 Hiding topics is useful when a player's actions stops that being an option. For example, if the player has to choose between two option, each option should hide the other one in the script section.
 
 
+## Tracking status
+
+Setting something to be a _Character_ will automatically give is an integer attribute called _state_, set to zero. This is not used by the conversation system, but can be useful for you when you are tracking the state of a character.
+
+Every topic has an integer attribute called _count_, set to zero. This will be increased by one each time the topic is seen, so gives a quick way to check if the player has seen it yet.
+
+
 ## Testing
 
 There is a function called TopicTest that will do some basic testing. You can add it to game.start to check your game; it will flag any obvious issues.
