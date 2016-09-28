@@ -170,9 +170,7 @@ Note that ListVisibleFor has some limitations, as it can only guess at what is v
 
 ## Bonuses and Penalties
 
-If you have a lot of garmens that give bonuses when worn, activate the bonus garments feature. To do that, go to the attributes tab of the game object, and create a new attribute, "feature_bonusgarments", set it to be a Boolean, and tick it as true.
-
-Now when you go to a garment you will see a new box has appeared, "Wearing gives a bonus to these attributes". In there you can list any attributes on the player character that get increased when the garment is worn. If there is more than one, separate them with commas (and no spaces). By default, the increase is 1, but you can specify other values too.
+This feature is for garments that give bonuses when worn. Bonuses (and penalties) are set in the "Wearing gives a bonus to these attributes" box. In there you can list any attributes on the player character that get increased when the garment is worn. If there is more than one, separate them with commas (and no spaces). By default, the increase is 1, but you can specify other values too, so you can use a minus to give a penalty.
 
 For example:
 ```
@@ -180,7 +178,7 @@ For example:
 ```
 When the player puts on this garment, his protection will increase by 1, his charisma by 2 and his agility will drop by 1. When the garment is removed, the bonuses are all lost.
 
-The bonuses are applied by the SetBonuses function, which takes the garment as its fiorst parameter, and a Boolean as the second. The Boolean should be true if the garment is being put on, and false if taken off.
+The bonuses are applied by the SetBonuses function, which takes the garment as its first parameter, and a Boolean as the second. The Boolean should be true if the garment is being put on, and false if taken off.
 
 The WEAR and REMOVE commands, together with the WearGarments function will call SetBonuses automatically. If you have garments getting put on or taken off any other way, you must remember to call SetBonuses for each garment.
 
