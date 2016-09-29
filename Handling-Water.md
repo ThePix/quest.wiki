@@ -2,7 +2,7 @@ There is more than one way to do this, but this is what I recommend. This will i
 
 What we will do is to create a waterskin that can be filled and drunk from, and then set up a room with a pool of water and another with a tap.
 
-There are also a library and demo you can download at the end.
+There are also a library available.
 
 
 ## The waterskin
@@ -99,30 +99,3 @@ You might want to USE the waterskin, i.e., (I guess) drink from it. USE is kind 
   do(this, "drinkfrom")
 ```
 You could have pasted the script from "drink from" in here, but this way is better in the long term. If you later decide you want to change the effects of drinking water, you only have to change it in one place, rather than remember to do both. This is a principle in software engineering called DRY (Don't Repeat Yourself).
-
-
-## A Library
-
-I have turned this into a library, and made a demo game. Once you have added the library, you will see a new tab appears, Liquids. It can now handle different liquids too!
-
-[Library](https://github.com/ThePix/quest/blob/master/LiquidLib.aslx) | [Demo](https://github.com/ThePix/quest/blob/master/LiquidDemo.aslx)
-
-### For Rooms
-
-You can set a room to be a source of a certain liquid, and specific what that is. You can also add a script that will be run if a container is emptied in the room.
-
-### For objects
-
-You can set them to be containers (of liquids) and given them a capacity and starting volume and liquid.
-
-### Functions
-
-There are two functions you may want to add to your game to determine what happens if the player mixes two liquids together in a container, and what happens when she drinks from a container.
-```
-  MixLiquid (object container, string liquidtype)
-```
-This function needs to set the liquidtype of container, based on what is already in it, and what you are adding to it. It should also print a message. The function is only used if the container was not already full or empty, so you do not need to worry about handling that..
-```
-  DrinkLiquid (string liquidtype)
-```
-This function determines what happens when the given liquid is drunk. The volume in the container will be automatically reduced, but you do need to print a message at the very least.
