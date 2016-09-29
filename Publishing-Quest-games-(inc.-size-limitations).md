@@ -1,4 +1,6 @@
 To get your game playable on the Text Adventurers web site, you need to publish it.
+
+
 ## On-line
 
 In the on-line editor, click the _Publish_ button at the top right, then just follow the instructions. If you later update your game, you can click _Publish_ again, and it will be updated.
@@ -47,3 +49,11 @@ If you do find your game in over 20 Mb:
 * Host larger video/image/sound files on another web site
 
 * Host your Quest game on your own web server (this is not trivial, is not well-supported and may require spending money, so not to be undertaken lightly)
+
+## Beta-testing
+
+Beta-testing is getting other people to play your game so bugs and typos can be identified and corrected before release to the public. If you do not know anyone who can do this for you, it might be worth asking on the forum.
+
+You can upload a game to Text Adventures in the normal way for beta-testing, but keep its visibility to private. If working on-line, there is a "Publish Update" button in your list of games, allowing you to publish updates during the testing process. If working off-line, there is an "Upload a new file" link on the _Edit_ page.
+
+When it is ready for release, go to "View/Edit Game Listing", and change the visibility to public. Remember to thank your beta-testers.
