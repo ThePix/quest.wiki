@@ -2,7 +2,7 @@ There is more than one way to do this, but this is what I recommend. This will i
 
 What we will do is to create a waterskin that can be filled and drunk from, and then set up a room with a pool of water and another with a tap.
 
-There are also a library available.
+There are also a [library](https://github.com/ThePix/quest/wiki/Liquid-Library) available.
 
 
 ## The waterskin
