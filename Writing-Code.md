@@ -100,20 +100,21 @@ If you want to put a backslash into a string, you need to escape that two, so us
 ## Functions
 
 Quest has a large number of script commands and functions, listed on these helpful pages:
+
 http://docs.textadventures.co.uk/quest/scripts/
+
 http://docs.textadventures.co.uk/quest/functions/
 
-See here for how to write your own:
-viewtopic.php?f=18&t=5058
+See here for how to use them and how to write your own:
+
+[Using and Creating Functions](https://github.com/ThePix/quest/wiki/Using-and-Creating-Functions)
+
+One of the powers of Quest (and object-orientated programming in general) in the ability to override existing functions to do what yo want them to do.
+
+[Overriding Functions](https://github.com/ThePix/quest/wiki/Overriding-Functions)
 
 
-Lists
-
-Lists are very useful, but are explained elsewhere, so just go there:
-http://docs.textadventures.co.uk/quest/ ... lists.html
-
-
-Control Structures
+## Control Structures
 
 A control structure allows code to break out of the simple recipe. Instead of just doing each line in turn, we can get Quest to perform some lines repeatedly or to only do certain lines if specific conditions are met.
 
@@ -122,74 +123,71 @@ Control structures have the same general format. First there is the script comma
 Let us have a look at a couple:
 
 
-The "foreach" Loop
+### The `foreach` Loop
 
-This is how to go through each entry in a list. Quest has a number of "scope" functions that will grab all the appropriate items. For example, ScopeInventory gives us a list of items in the player's inventory. We can use that with "foreach".
+This is how to go through each entry in a list. Quest has a number of "scope" functions that will grab all the appropriate items. For example, ScopeInventory gives us a list of items in the player's inventory. We can use that with `foreach`.
+```
+  foreach (item, ScopeInventory()) {
+    msg("You dry out " + GetDisplayName(item))
+    item.wet = false
+  }
+```
+The first thing is the script command, `foreach`. Next we have the values, and these are inside brackets, separated by commas. In this case, the first is a variable that we can use in the code section. The second is the list, which we are getting from ScopeInventory.
 
-foreach (item, ScopeInventory()) {
-  msg("You dry out " + GetDisplayAlias(item))
-  item.wet = false
-}
-
-
-The first thing is the script command, "foreach". Next we have the values, and these are inside brackets, separated by commas. In this case, the first is a variable that we can use in the code section. The second is the list, which we are getting from ScopeInventory.
-
-Then there are the instructions. In this case there are two, each on its own line, indented by two spaces. They are surrounded by curly braces.
+Then there are the instructions. Here there are two, each on its own line, indented by two spaces. They are surrounded by curly braces.
 
 Quest will go though the objects returned by ScopeInventory. For each one, it will put the value in "item" and then run the code.
 
 
-The "if" Structure
+### The `if` Structure
 
-You use "if" to make the script sometimes do one thing and sometimes another. In this simple example, the message is only seen if the hat item is in this room.
-
-if (hat.parent = this) {
-  msg("There is a bowler hat on the hatstand.")
-}
-
-
-You can add an "else" if you want; this will get done if the condition fails:
-
-if (hat.parent = this) {
-  msg("There is a bowler hat on the hatstand.")
-}
-else {
-  msg("The hatstand is devoid of hats.")
-}
-
-
-You can append an "if" to an "else", to make complex structures. In an adventure game, a common use is to check all the conditions have been met before something happens. This example might be the script for a SIT command.
-
-if (not this.has_chair) {
-  msg("There's nowhere to sit here!")
-}
-else if (not player.parent.name = clown_room) {
-  msg("Okay, you sit down. Now what?")
-}
-else if (not hat.worn) {
-  msg ("You sit on the orange chair. A clown suddenly appears in the room, looks at your head in confusion, then disappears as quickly.")
-}
-else if (clown.parent = clown_room) {
-  msg("You are already sat down.")
-}
-else {
-  msg ("You sit on the orange chair. A clown suddenly appears in the room, and knocks the hat off your head.")
-  hat.worn = false
-  hat.parent = clown_room
-  clown.parent = clown_room
-}
-
-
+You use `if` to make the script sometimes do one thing and sometimes another. In this simple example, the message is only seen if the `hat` item is in this room.
+```
+  if (hat.parent = this) {
+    msg("There is a bowler hat on the hatstand.")
+  }
+```
+You can add an `else` if you want; this will get done if the condition fails:
+```
+  if (hat.parent = this) {
+    msg("There is a bowler hat on the hatstand.")
+  }
+  else {
+    msg("The hatstand is devoid of hats.")
+  }
+```
+You can append an `if` to an `else`, to make complex structures. In an adventure game, a common use is to check all the conditions have been met before something happens. This example might be the script for a SIT command.
+```
+  if (not this.has_chair) {
+    msg("There's nowhere to sit here!")
+  }
+  else if (not player.parent.name = clown_room) {
+    msg("Okay, you sit down. Now what?")
+  }
+  else if (not hat.worn) {
+    msg ("You sit on the orange chair. A clown suddenly appears in the room, looks at your head in confusion, then disappears as quickly.")
+  }
+  else if (clown.parent = clown_room) {
+    msg("You are already sat down.")
+  }
+  else {
+    msg ("You sit on the orange chair. A clown suddenly appears in the room, and knocks the hat off your head.")
+    hat.worn = false
+    hat.parent = clown_room
+    clown.parent = clown_room
+  }
+```
 The strategy here is to test each condition has not been met in turn, and give a suitable response if it fails. Only if each condition passes do we reach the final "else", where the player has solved the puzzle and the game world gets updated.
 
 
-Complex conditions
+### Complex conditions
 
-You can do some complicated condition testing in Quest. To test if conditions are all true, use the "and" operator, and to test if at least one is true, use "or". You can also test a condition is not true using "not". In this example all the above conditions are checked at once (the first implicitly).
-
-if (player.parent.name = clown_room and hat.worn and not clown.parent = clown_room) {
-  msg ("You sit on the orange chair. A clown suddenly appears in the room, and knocks the hat off your head.")
-}
-else {
-  msg("Nothing happens.")
-}
+You can do some complicated condition testing in Quest. To test if conditions are all true, use the `and` operator, and to test if at least one is true, use `or`. You can also test a condition is not true using `not`. In this example all the above conditions are checked at once (the first implicitly).
+```
+  if (player.parent.name = clown_room and hat.worn and not clown.parent = clown_room) {
+    msg ("You sit on the orange chair. A clown suddenly appears in the room, and knocks the hat off your head.")
+  }
+  else {
+    msg("Nothing happens.")
+  }
+```
