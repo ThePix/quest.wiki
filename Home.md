@@ -26,6 +26,8 @@ http://docs.textadventures.co.uk/quest/tutorial/
 
 [Using Functions](https://github.com/ThePix/quest/wiki/Using-and-Creating-Functions): Describes how to both use functions and how to create your own.
 
+[Wring Code](https://github.com/ThePix/quest/wiki/Writing-Code): A brief introduction to some of the concepts.
+
 [Using Verbs](https://github.com/ThePix/quest/wiki/Using-Verbs): Verbs are kind of an alternative to commands, and are easier to use if the command refers to a specific object or set of objects.
 
 [Display and Inventory Verbs](https://github.com/ThePix/quest/wiki/Using-Display-and-Inventory-Verbs-Successfully): These are the commands displayed with you click on an object in the right pane or on its hyperlink. A good game should show only those that are applicable.
