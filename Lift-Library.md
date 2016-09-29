@@ -24,9 +24,9 @@ For each button, on the Lift tab, set it to be "Lift Button", assign a floor num
 For the lift room itself, on the Lift tab, set it to be a "Lift". Again, the textfields are optional. You can use ### in these strings and this will be replaced by the destination floor.
 
 
-##
+## Not just for lifts
 
-Not just for lifts. This system could readily be used for other systems that move at the push of a button, for example a shaceship for dummies! On the lift object, remove the going up and going down messages, but on the buttons, add descriptive departure and arrival messages, such as:
+This system could readily be used for other systems that move at the push of a button, for example a shaceship for dummies! On the lift object, remove the going up and going down messages, but on the buttons, add descriptive departure and arrival messages, such as:
 
 > The clamps were released, and the ship fell away from the rotating spacestation.
 
@@ -35,12 +35,39 @@ Not just for lifts. This system could readily be used for other systems that mov
 In this case, the floor name might be _Spacestation_, and the button could be called: _"Spacestation" button_.
 
 
-## Limitations:
+## Call the lift
 
-Note that as implemented the player does not have to press a button to call the lift - the lift is automatically at whatever floor the player wants to get on at. You might want to have the lift entrances locked, and require the player to press a button to call the lift, which then unlocks the exit. Tick the "Lock exit after entering lift" box to have the exit lock when the player goes into the lift.
+Note that as implemented the player does not have to press a button to call the lift - the lift is automatically at whatever floor the player wants to get on at. You might want to have the lift entrances locked, and require the player to press a button to call the lift, which then unlocks the exit.
 
-Floors must be numbers (so no "ground" and "basement" I am afraid), as the system compares the current floor to the destination floor to decide if it is going up or down. However, you can give floors names as well.
+The library has support for setting this up, but you have to do some of it yourself. The problem is deciding when and what gets locked. If the player steps into the lift, does the door shut at that point, or only when the player goes to a different floor? When the player steps out of the lift, does the door close immediately, or does it wait for a few turns. These are decisions you need to make. However, the functions below should make this relatively easy to implement, by [overriding](https://github.com/ThePix/quest/wiki/Overriding-Functions) LeavingTheLift, and using LiftExit and LiftAllEntrances to get all the exits, and then locking them.
+
+
+## The `LeavingTheLift` Function
+
+The `LeavingTheLift` function is called when the player leaves the lift, after the leaving message is displayed (if there is one). It does nothing, but can be [overridden](https://github.com/ThePix/quest/wiki/Overriding-Functions) as required, for example to lock the lift doors as mentioned above.
+
+
+## Other Functions
+
+There are a number of other functions that can be used to find other parts of the lift system. All of them take an object as the only parameter; this can be either the lift itself or one of its buttons.
+
+* `LiftRoom` simply returs the room that is the lift.
+
+* `LiftExit` returns the exit from the lift room.
+
+* `LiftCurrentFloor` returns the room that the lift exit goes to, i.e., the floor the lift is currently at.
+
+* `LiftCurrentButton` returns the button that takes the lift to the current floor.
+
+* `LiftAllButtons` returns an object list of all the buttons in the lift (this will include any that are invisible or scenery).
+
+* `LiftCurrentEntrance` returns the exit from the current floor into the lift.
+
+* `LiftAllEntrances` returns an object list of all the exits into the lift. This is built from the buttons in the lift; if you have an exit to the lift without a corresponding button, it will get missed. If you have a button for a floor without an exit into the lift, it will throw an error.
+
+
+## Notes
 
 Do not start the player in the lift!
 
-Only have one exit on the lift itself.
+Only have one exit on the lift room itself.
