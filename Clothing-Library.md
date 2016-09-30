@@ -197,3 +197,24 @@ The WEAR and REMOVE commands, together with the WearGarments function will call 
 You can override the GarmentBonusMultiplier function to have the effects doubled or tripled in certain situations. By default it returns 1, but if the player should get double the effect, have it return 2.
 
 NPCs are not affected by garment bonuses.
+
+
+## A "Worn Clothing" Location
+
+If you feel the player's inventory is getting cluttered with what the player is wearing, an option is to create a container, perhaps called "Worn Clothing", on the player object, and to have anything worn go in there. If the container is open, the clothing will get listed, but if it is closed, they will be hidden.
+
+To get this to work successfully, you need create a new object on the player object, and give it a Boolean attribute called `wornclothinglocation` that is set to true. On the _Features_ tab, set it to be a container, then on the _Container_ tab, set it to be a container. On the _Inventory_ tab, untick the box so it cannot be dropped.
+
+At this point it should work fine, but there is some tidying up we can do to make it more slick (however, you should only do this if you do not have SHOW or HIDE as commands; if you do this will screw them up). On the Inventory tab, tick "Disable automatically generated display verb list", and in the list of _Inventory Verbs_, delete everything. Click _Add_ and type in "Hide".
+
+Now go to the verbs tab, and click _Add_ there. Again, type in "Hide" and set this to run a script, and paste this in:
+```
+  this.isopen = false
+  this.inventoryverbs = Split("Show", ";")
+```
+Click _Add_ there again, and this time type in "Show" and set this to run a script, and paste this in:
+```
+  this.isopen = true
+  this.inventoryverbs = Split("Hide", ";")
+```
+If you are using inventory limits, increase the maximum by one to allow for this new object.
