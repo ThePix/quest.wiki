@@ -109,11 +109,23 @@ Wearing something will automatically increase the player's inventory limit by 1,
 In Quest, the volume limit works more like a weight limit, and the player is still carrying the weight, so putting something on or taking it off does not affect the volume limit.
 
 
-## Starting Attire
+## Wearing and Removing Garments in Code (Starting Clothing)
 
-To have the player wearing clothes at the start, use the WearGarment function. This will ensure the item is in the player's inventory, and all its attributes properly set. You can do this in the start script of the game object.
+There are two functions, `WearGarment` and `RemoveGarment`, that you can use if you need to put garments on or take garment off the player in code (as opposed to the player doing it via the normal commands).
+
+For example, to have the player wearing clothes at the start, use the WearGarment function. This will ensure the item is in the player's inventory, and all its attributes properly set. You can do this in the start script of the game object.
 ```
   WearGarment (underpants)
+  WearGarment (trousers)
+  WearGarment (shirt)
+```
+The `RemoveGarment` function works similar;y, taking the garment to be removed as a parameter. To remove all garments (without any message to the player), do this:
+```
+  foreach (o, GetAllChildObjects(game.pov)) {
+    if (GetBoolean(o, "worn")) {
+      RemoveGarment (o)
+    }
+  }
 ```
 
 ## Checking
