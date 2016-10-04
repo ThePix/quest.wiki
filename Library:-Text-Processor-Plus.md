@@ -31,9 +31,9 @@ The expression must return a value, you will get an error otherwise. If the expr
 You can use `colour` to display the text in a different colour (you can also use `color` if you prefer that spelling). You `back` to change the background colour (highlighting).
 ```
   Some {back:red:text of a red background} here.
-  This text {colour:red:is in red}!")
-  Some text in {color:green:green} even with funny US spelling.")
-  Now text {back:red:{color:yellow:in yellow on red}} by nesting.")
+  This text {colour:red:is in red}!
+  Some text in {color:green:green} even with funny US spelling.
+  Now text {back:red:{color:yellow:in yellow on red}} by nesting.
 ```
 
 ## popup
@@ -42,7 +42,7 @@ Text inside a popup section will appear in blue. If the player clicks it, a popu
 
 In this example, it is used to explain an obscure term.
 ```
-  Acroos the street there is a {popup:TeleMat booth:TeleMat booths offer instant travel around the world; just step inside, type in your destination, and you will be instantly teleported there.}.")
+  Across the street there is a {popup:TeleMat booth:TeleMat booths offer instant travel around the world; just step inside, type in your destination, and you will be instantly teleported there.}.
 ```
 
 ## Clothing
@@ -65,3 +65,4 @@ Note that you can supply an NPC name, and have the text depend on what he or she
   Mary's legs are {bare:mary:legs:exposed}{covered:mary:legs:properly covered}.
   On her chest, Mary is wearing {covering:mary:chest}, and on her legs {covering:mary:legs}.
 ```
+Note that you cannot have additional text processor commands inside any clothing sections.
