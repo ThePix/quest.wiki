@@ -63,6 +63,8 @@ http://docs.textadventures.co.uk/quest/tutorial/
 
 [Shop Library](https://github.com/ThePix/quest/wiki/Shop-Library): Allow the player to buy and sell goods.
 
+[TextProcessorPlus](https://github.com/ThePix/quest/wiki/Library:-Text-Processor-Plus): Added functionality for the built-in text processor, including colour, popups and support for clothing.
+
 
 ## The User Interface (UI)
 
