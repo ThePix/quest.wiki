@@ -1,5 +1,7 @@
 This library gives some added features to the built-in Text Processor functionality.
 
+[TextProcessorPlus](https://github.com/ThePix/quest/blob/master/TextProcessorPlus.aslx)
+
 
 ## either
 
@@ -45,7 +47,7 @@ In this example, it is used to explain an obscure term.
 
 ## Clothing
 
-You can use this in conjuction with my ClothingLib, and get two extra functions. Note that this library must be above ClothingLib in the list. Three new directives are available.
+You can use this in conjuction with my [ClothingLib](https://github.com/ThePix/quest/blob/master/ClothingLib.aslx), and get two extra functions. Note that this library must be above ClothingLib in the list. Three new directives are available.
 
 _`bare`:_ This text is only seen if the given body part is exposed.
 
