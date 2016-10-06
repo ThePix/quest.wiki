@@ -199,6 +199,13 @@ You can override the GarmentBonusMultiplier function to have the effects doubled
 NPCs are not affected by garment bonuses.
 
 
+## Display Verbs
+
+The system automatically updates the display verbs for all clothing as garments are put on and taken off. Occasionally, you may want to add your own. For verbns that should be seen when the item is in the room, rather than the player's inventory, do this on the _Object_ tab as normal.
+
+For verbs that will be visible when the player has the item, set these on the _Wearables_ tab. There are two boxes, one for when the garment is just being carried and one for when it is worn (but only if it is the outmost garment). You can put as many verbs as you like, separated with semi-colons.
+
+
 ## A "Worn Clothing" Location
 
 If you feel the player's inventory is getting cluttered with what the player is wearing, an option is to create a container, perhaps called "Worn Clothing", on the player object, and to have anything worn go in there. If the container is open, the clothing will get listed, but if it is closed, they will be hidden.
