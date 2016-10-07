@@ -26,7 +26,7 @@ http://docs.textadventures.co.uk/quest/tutorial/
 
 [Using Functions](https://github.com/ThePix/quest/wiki/Using-and-Creating-Functions): Describes how to both use functions and how to create your own.
 
-[Wring Code](https://github.com/ThePix/quest/wiki/Writing-Code): A brief introduction to some of the concepts.
+[Writing Code](https://github.com/ThePix/quest/wiki/Writing-Code): A brief introduction to some of the concepts.
 
 [Using Verbs](https://github.com/ThePix/quest/wiki/Using-Verbs): Verbs are kind of an alternative to commands, and are easier to use if the command refers to a specific object or set of objects.
 
@@ -49,6 +49,8 @@ http://docs.textadventures.co.uk/quest/tutorial/
 [Light and Dark](https://github.com/ThePix/quest/wiki/Handling-Light-and-Dark): How to use the built-in light and darkness system in Quest.
 
 [Water](https://github.com/ThePix/quest/wiki/Handling-Water): How to handle water.
+
+[Keeping Score](https://github.com/ThePix/quest/wiki/Keeping-Score): How to keep score (and learn about status attributes too).
 
 
 ## Libraries (with tutorials on their use)
