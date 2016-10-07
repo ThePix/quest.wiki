@@ -82,28 +82,25 @@ This string list will keep a list of the achievements, and we can check that to 
     msg("Your score went up by " + inc + "!")
   }
 ```
-Whjat we will be sending this function is a string and a number. It will check if the string is already in the dictionary, and if it is not, it will get added, the score will be increased and the player informed.
+What we will be sending this function is a string and a number. It will check if the string is already in the dictionary, and if it is not, it will get added, the score will be increased and the player informed.
 
 Now go back to your JUMP command, and delete the exiting script, pasting in this instead:
 ```
   msg ("You jump into the air. Hurrah!")
   IncScore("You jumped", 5)
 ```
-If you go into the game
+If you go into the game, you will find that you get 5 points for jumping, but only the first time.
 
-If off-line, you can set these on the Attributes tab of the game object, but I will do it another way, so on-line users can do it too. Go to the Script tab of the game object, and paste in this code:
+You could have several things giving the same reward. Perhaps leaping a chasm also counts as a jump; in your LEAP command, just have exactly the same line of code. The score system will check whether "You jumped" is already in the list, and only hand out points if it is not.
+
+
+## A SCORE Command
+
+We can add a score command, to allow the player to see how much she has score and for what. Create a new command, and give is the pattern "score", then paste in this code:
 ```
-  game.ranks = "Serf;Peasant;Citizen;Peer;Lord;Monarch"
-  game.score_rank_list = Split(game.ranks, ";")
-  player.score = 0
-  game.score_max = 100
-  player.statusattributes = NewStringDictionary()
-  dictionary add (player.statusattributes, "score", "Score: !/" + max)
+  msg ("You have scored " + game.score + ".")
+  foreach (s, game.score_achievements) {
+    msg ("- " + s + " (" + DictionaryItem(game.score_achievements, s) + ")")
+  }
 ```
-This is setting up the starting values, and you may want to adjust these for your game. The first line defines the ranks the player can achieve. You can change this how you like, with more or less ranks as suits your game. Note that each rank is separated by a semi-colon, and there is a double quote at the start and end. The second line splits that list up in to a string list.
-
-The third line sets the current score is zero, and the fourth line sets the maximum score, and again you can set this to any value you like (above zero).
-
-The fifth line creates a new string list, and this will be used to store the player's achivements.
-
-The last two lines add the status variable. 
+The first line gives the total score, the next sets up a loop, going through the dictionary with the achievements listed. For each one, the achievement, plus points rewarded, is displayed.
