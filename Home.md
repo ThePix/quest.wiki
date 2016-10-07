@@ -63,6 +63,8 @@ http://docs.textadventures.co.uk/quest/tutorial/
 
 [Liquid Library](https://github.com/ThePix/quest/wiki/Liquid-Library): Allows you to handle liquids in your game, with the capability for them to be mixed to produce new liquids.
 
+[Shipwide Library](https://github.com/ThePix/quest/wiki/_new): Changes all the compass directions, to ship-style directions, port, starboard, forward and aft.
+
 [Shop Library](https://github.com/ThePix/quest/wiki/Shop-Library): Allow the player to buy and sell goods.
 
 [TextProcessorPlus](https://github.com/ThePix/quest/wiki/Library:-Text-Processor-Plus): Added functionality for the built-in text processor, including colour, popups and support for clothing.
