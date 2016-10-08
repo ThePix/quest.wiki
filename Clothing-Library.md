@@ -66,7 +66,7 @@ If you go to the Attributes tab, you can create a string attribute called "notre
 
 ## Appropriate clothing?
 
-You can [override](https://github.com/ThePix/quest/wiki/Overriding-Functions) a function called TestGarment if you want to check a garment can be worn, for example to ensure it is not too small for the player. TestGarment must return a boolean, and take a single parameter; the garment. It should return true if the garment can be worn. If it cannot, it should give a message to say that, and then return false.
+You can [override](https://github.com/ThePix/quest/wiki/Overriding-Functions) a function called `TestGarment` if you want to check a garment can be worn, for example to ensure it is not too small for the player. `TestGarment` must return a boolean, and take a single parameter; the garment. It should return true if the garment can be worn. If it cannot, it should give a message to say that, and then return false.
 ```
   if (GetBoolean(object, "toosmall")) {
     msg("That is too small for you!")
@@ -74,7 +74,9 @@ You can [override](https://github.com/ThePix/quest/wiki/Overriding-Functions) a 
   }
   return (true)
 ```
-TestGarment is called after the system has already determined that the object is wearable, is held and is not currently worn, so you can safely assume these are true.
+`TestGarment` is called after the system has already determined that the object is wearable, is held and is not currently worn, so you can safely assume these are true.
+
+There is a corresponding function `TestRemove` that is called before an item is removed. You can see how this might be used in the "No Public Nudity" section later.
 
 
 ## Scripts
@@ -232,3 +234,49 @@ Click _Add_ there again, and this time type in "Show" and set this to run a scri
   this.inventoryverbs = Split("Hide", ";")
 ```
 If you are using inventory limits, increase the maximum by one to allow for this new object.
+
+
+## No Public Nudity
+
+Let us suppose you want to ensure the player is modestly attired in public places. How might you do that? The first step is to decide what that means in game terms, and then to create a function, let us say, `IsDecent` that will test that, and return a Boolean as appropriate. How that works will depend on your game, but let us suppose there is a flag on the player "isfemale" that is true for female characters, and the important body slots are "lower" and "upper". We will also set an attribute, "private" on rooms that are private. The code might look like this:
+```
+if (player.isfemale and GetOuter("upper") = null) {
+  // Female player not decent if topless
+  return (false)
+}
+if (GetOuter("lower") = null) {
+  // Player not decent if nothing below the waist
+  return (false)
+}
+// Player decent
+return (true)
+```
+For exits from private locations to public locations, you need to set the exit to run a script, and have that check `IsDecent`:
+```
+if (IsDecent()) {
+  player.parent = this.to
+}
+else {
+  msg ("You can't go out there looking like that!")
+}
+```
+Finally, you need to [override](https://github.com/ThePix/quest/wiki/Overriding-Functions) the `TestRemove` function.
+```
+if (GetBoolean(player.parent, "private")) {
+  // Not a public area, so player can remove what he or she likes
+  return (true)
+}
+// Hypotherically, what would it be like without the item?
+object.worn = false
+if (IsDecent()) {
+  // Player would be decent, reset the flag and return true
+  object.worn = true
+  return (true)
+}
+else {
+  // Player would not be decent, give message and return false
+  msg ("You can't take that off!")
+  return (false)
+}
+```
+
