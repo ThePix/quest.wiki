@@ -52,6 +52,7 @@ http://docs.textadventures.co.uk/quest/tutorial/
 
 [Keeping Score](https://github.com/ThePix/quest/wiki/Keeping-Score): How to keep score (and learn about status attributes too).
 
+[Transit System](https://github.com/ThePix/quest/wiki/Transit-System): A simple way to move the player to different zones.
 
 ## Libraries (with tutorials on their use)
 
