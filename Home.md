@@ -80,6 +80,8 @@ For more complicated systems, no need to re-invent the wheel, just use a library
 
 NOTE: _If using the on-line editor you will be unable to add custom libraries._
 
+[Annotation Library](https://github.com/ThePix/quest/wiki/Annotation-Library): Adds a _Notes_ tab to room where you can store comments that the player will not see.
+
 [Clock Library](https://github.com/ThePix/quest/wiki/Clock-Library): This allows you to track and display time in your game. Time advances with each turn, rather than in real time. For advanced users, you can also schedule events.
 
 [Clothing Library](https://github.com/ThePix/quest/wiki/Clothing-Library): An updated version of the wearables library that should handler all your clothing needs.
