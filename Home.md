@@ -20,7 +20,9 @@ http://docs.textadventures.co.uk/quest/tutorial/
 
 [Publishing your game](https://github.com/ThePix/quest/wiki/Publishing-Quest-games-(inc.-size-limitations)): How to make your game available to the public.
 
-## Tutorials
+## General Tutorials
+
+How to do things like names and functions that apply to systems across most game.
 
 [Names and Aliases and ...](https://github.com/ThePix/quest/wiki/Names-and-aliases-and-...): The differences between the different types of names for objects and when to use them.
 
@@ -42,6 +44,11 @@ http://docs.textadventures.co.uk/quest/tutorial/
 
 [Types and Tabs](https://github.com/ThePix/quest/wiki/Using-Tabs-and-Types): Setting up tabs in a library can make it easier to add custom attributes to a set of similar objects.
 
+
+## Specific Tutorials
+
+How to set up specific systems for your game.
+
 [Dynamic Descriptions](https://github.com/ThePix/quest/wiki/Handling-Dynamic-Descriptions): How to create room descriptions that change to reflect how the game has progressed
 
 [Keys and Locks](https://github.com/ThePix/quest/wiki/Keys-and-Locks): How to lock chests and doors.
@@ -54,7 +61,11 @@ http://docs.textadventures.co.uk/quest/tutorial/
 
 [Transit System](https://github.com/ThePix/quest/wiki/Transit-System): A simple way to move the player to different zones.
 
-## Libraries (with tutorials on their use)
+## Libraries
+
+For more complicated systems, no need to re-invent the wheel, just use a library. Each of these is a tutorial, which will explain what you can do and how to do it, with a link to the library itself.
+
+NOTE: _If using the on-line editor you will be unable to add custom libraries._
 
 [Clock Library](https://github.com/ThePix/quest/wiki/Clock-Library): This allows you to track and display time in your game. Time advances with each turn, rather than in real time. For advanced users, you can also schedule events.
 
@@ -72,6 +83,8 @@ http://docs.textadventures.co.uk/quest/tutorial/
 
 
 ## The User Interface (UI)
+
+Quest allows you to make all sorts of changes to the user interface, some easier than others. Later parts tend to be more complicated than earlier ones.
 
 [UI Part 01: Basics](https://github.com/ThePix/quest/wiki/UI-Part-01:-Basics)
 
