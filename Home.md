@@ -8,7 +8,20 @@ If you are just starting with Quest, you are best starting with Alex's tutorial,
 
 http://docs.textadventures.co.uk/quest/tutorial/
 
-## Some Foundations
+## Contents
+
+[Some foundations](#foundations)
+
+[General tutorials](#general)
+
+[Specific tutorials](#specific)
+
+[Libraries](#libraries)
+
+[User Interface](#ui)
+
+
+## <a name="foundations"></a>Some Foundations
 
 [On-line vs Off-line editor](https://github.com/ThePix/quest/wiki/On-line-vs-Off-line-Editor): There are limitations to using the on-line editor; this explains them.
 
@@ -20,7 +33,7 @@ http://docs.textadventures.co.uk/quest/tutorial/
 
 [Publishing your game](https://github.com/ThePix/quest/wiki/Publishing-Quest-games-(inc.-size-limitations)): How to make your game available to the public.
 
-## General Tutorials
+## <a name="general"></a>General Tutorials
 
 How to do things like names and functions that apply to systems across most game.
 
@@ -45,7 +58,7 @@ How to do things like names and functions that apply to systems across most game
 [Types and Tabs](https://github.com/ThePix/quest/wiki/Using-Tabs-and-Types): Setting up tabs in a library can make it easier to add custom attributes to a set of similar objects.
 
 
-## Specific Tutorials
+## <a name="specific"></a>Specific Tutorials
 
 How to set up specific systems for your game.
 
@@ -61,7 +74,7 @@ How to set up specific systems for your game.
 
 [Transit System](https://github.com/ThePix/quest/wiki/Transit-System): A simple way to move the player to different zones.
 
-## Libraries
+## <a name="libraries"></a>Libraries
 
 For more complicated systems, no need to re-invent the wheel, just use a library. Each of these is a tutorial, which will explain what you can do and how to do it, with a link to the library itself.
 
@@ -82,7 +95,7 @@ NOTE: _If using the on-line editor you will be unable to add custom libraries._
 [TextProcessorPlus](https://github.com/ThePix/quest/wiki/Library:-Text-Processor-Plus): Added functionality for the built-in text processor, including colour, popups and support for clothing.
 
 
-## The User Interface (UI)
+## <a name="ui"></a>The User Interface (UI)
 
 Quest allows you to make all sorts of changes to the user interface, some easier than others. Later parts tend to be more complicated than earlier ones.
 
