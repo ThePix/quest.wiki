@@ -26,11 +26,13 @@ Can the player parry attacks? How does that work? What weapons can parry?
 
 Two important attributes of weapons are how often you hit with them and the damage they do. What is the difference between attacking with a dagger or a polearm or a flail? Are there situations where one weapon is better, and other situations where it is not?
 
-How do you handle ranged attacks? Can you shoot an arrow from an adjacent room perhaps? Does an attacker get a bonus if you are holding a bow?
+How do you handle ranged attacks? Can you shoot an arrow from an adjacent room perhaps? Does an attacker get a bonus if you are holding a bow? Will you track ammo?
 
 ### Positioning
 
 Is position significant or even tracked? In most adventure games the player is in a room, and not positioned any more than that, but traditional RPGs often take account of flanking, back-attack, higher ground. If you do track positioning, how does the player control where her character is? How does the game report it to her?
+
+Are you go to track the direction the player (and monsters) are facing?
 
 ### Injuries
 
@@ -53,3 +55,7 @@ Is there magic/pisions/etc.? How can magic affect combat; bonus to attack, to ar
 What about poison and venom?
 
 How do you handle special effects on the monsters, such as reflecting magic, exploding on death, rusting the player's weapon?
+
+### Companions
+
+Will the player be able to recruit a companion (or summon an elemental or raise a zombie, etc.) to aid him? How will you resolve whether a specific enemy targets the player or the companion?
