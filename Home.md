@@ -74,6 +74,9 @@ How to set up specific systems for your game.
 
 [Transit System](https://github.com/ThePix/quest/wiki/Transit-System): A simple way to move the player to different zones.
 
+[Keeping a Journal](https://github.com/ThePix/quest/wiki/Keeping-a-Journal): How to give the player a journal that both she and the game can write in.
+
+
 ## <a name="libraries"></a>Libraries
 
 For more complicated systems, no need to re-invent the wheel, just use a library. Each of these is a tutorial, which will explain what you can do and how to do it, with a link to the library itself.
