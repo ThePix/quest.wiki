@@ -91,6 +91,8 @@ NOTE: _If using the on-line editor you will be unable to add custom libraries._
 
 [Conversation Library](https://github.com/ThePix/quest/wiki/Conversations:-Library): Build dynamic conversations for your NPCs. Now you can also add consultables (computers, encyclopedeas, etc.) to your game.
 
+[Lift Library](https://github.com/ThePix/quest/wiki/Lift-Library): A system where the player enters a room and presses a button to move the room to a new location.
+
 [Liquid Library](https://github.com/ThePix/quest/wiki/Liquid-Library): Allows you to handle liquids in your game, with the capability for them to be mixed to produce new liquids.
 
 [Shipwide Library](https://github.com/ThePix/quest/wiki/Library:-Port-and-starboard): Changes all the compass directions, to ship-style directions, port, starboard, forward and aft.
