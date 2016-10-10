@@ -2,8 +2,7 @@ This library gives some added features to the built-in Text Processor functional
 
 [TextProcessorPlus](https://github.com/ThePix/quest/blob/master/TextProcessorPlus.aslx)
 
-
-## either
+## `either`
 
 Use "either" instead of "if" when you also have text for when the condition is false. Here is an example. If `game.weather` is over 5 the player is told it is sunny, otherwise she is told it is cloudy.
 ```
@@ -14,7 +13,15 @@ Use "either" instead of "if" when you also have text for when the condition is f
 Note that you cannot have additional text processor commands inside an `either` section.
 
 
-## eval
+## `either` and `or` error handling
+
+The `either` and `or` directives allow you to compare two values. Occasionally things go wrong, and one of those values may not be what you were expecting; perhaps an attribute has not been set or is a string. With this library in place, you will get an error that states what the problem is and where it is, rather than this, which is not helpful at all!
+```
+Error running script: Error evaluating expression 'ToDouble(ToString(value)) <= ToDouble(rhs)': Input string was not in a correct format.
+```
+
+
+## `eval`
 
 Use `eval` to display the result of a Quest expression. This could be the return value of a function, a calculation, etc.
 ```
@@ -26,9 +33,9 @@ Use `eval` to display the result of a Quest expression. This could be the return
 The expression must return a value, you will get an error otherwise. If the expression has double quotes, you will need to escape them (place a backslash before each one), as shown in the last example.
 
 
-## colour
+## `colour`
 
-You can use `colour` to display the text in a different colour (you can also use `color` if you prefer that spelling). You `back` to change the background colour (highlighting).
+You can use `colour` to display the text in a different colour (you can also use `color` if you prefer that spelling). Use `back` to change the background colour (highlighting).
 ```
   Some {back:red:text of a red background} here.
   This text {colour:red:is in red}!
@@ -36,7 +43,7 @@ You can use `colour` to display the text in a different colour (you can also use
   Now text {back:red:{color:yellow:in yellow on red}} by nesting.
 ```
 
-## popup
+## `popup`
 
 Text inside a popup section will appear in blue. If the player clicks it, a popup box will appear showing the rest of the text. The popup can be hidden by clicking it.
 
@@ -47,7 +54,7 @@ In this example, it is used to explain an obscure term.
 
 ## Clothing
 
-You can use this in conjuction with my [ClothingLib](https://github.com/ThePix/quest/blob/master/ClothingLib.aslx), and get two extra functions. Note that this library must be above ClothingLib in the list. Three new directives are available.
+You can use this in conjuction with my [ClothingLib](https://github.com/ThePix/quest/blob/master/ClothingLib.aslx), and get two extra functions. Note that this library must be above ClothingLib in the list in your game. Three new directives are available.
 
 _`bare`:_ This text is only seen if the given body part is exposed.
 
