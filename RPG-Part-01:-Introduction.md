@@ -23,7 +23,7 @@ The very first thing to do is to realise it is a lot of work. RPG games are both
 
 ## Designing a game system
 
-[RPG Part 02: Game design](https://github.com/ThePix/quest/wiki/RPG:-Game-Design)
+[RPG Part 02: Game design](https://github.com/ThePix/quest/wiki/RPG-Part-02:-Game-Design)
 
 ## Using a library
 
