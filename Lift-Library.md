@@ -47,6 +47,13 @@ The library has support for setting this up, but you have to do some of it yours
 The `LeavingTheLift` function is called when the player leaves the lift, after the leaving message is displayed (if there is one). It does nothing, but can be [overridden](https://github.com/ThePix/quest/wiki/Overriding-Functions) as required, for example to lock the lift doors as mentioned above.
 
 
+## Someone else pressing the button?
+
+If you want the lift to move for some reason other than the player pushing the button, invoke the `move` script on the relevant button. For example, if an NPC enters the lift and presses the button for the top floor:
+```
+  do(top_floor_button, "move")
+```
+
 ## Other Functions
 
 There are a number of other functions that can be used to find other parts of the lift system. All of them take an object as the only parameter; this can be either the lift itself or one of its buttons.
