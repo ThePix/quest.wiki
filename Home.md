@@ -76,6 +76,7 @@ How to set up specific systems for your game.
 
 [Keeping a Journal](https://github.com/ThePix/quest/wiki/Keeping-a-Journal): How to give the player a journal that both she and the game can write in.
 
+[Followers](https://github.com/ThePix/quest/wiki/Followers): How to have one or more characters follow the player.
 
 ## <a name="libraries"></a>Libraries
 
