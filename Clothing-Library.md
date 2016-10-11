@@ -209,7 +209,7 @@ NPCs are not affected by garment bonuses.
 
 ## Display Verbs
 
-The system automatically updates the display verbs for all clothing as garments are put on and taken off. Occasionally, you may want to add your own. For verbns that should be seen when the item is in the room, rather than the player's inventory, do this on the _Object_ tab as normal.
+The system automatically updates the display verbs for all clothing as garments are put on and taken off. Occasionally, you may want to add your own. For verbs that should be seen when the item is in the room, rather than the player's inventory, do this on the _Object_ tab as normal.
 
 For verbs that will be visible when the player has the item, set these on the _Wearables_ tab. There are two boxes, one for when the garment is just being carried and one for when it is worn (but only if it is the outmost garment). You can put as many verbs as you like, separated with semi-colons.
 
@@ -220,6 +220,8 @@ You can change the additional display verbs mid-game by modifying the `wornverbs
   pink_hat.invverbs = "Activate"
   SetVerbs
 ```
+You might also want to call `SetVerbs` in the start script of the game object so any garments in the player's inventory at the start are set up correctly.
+
 
 ## A "Worn Clothing" Location
 
