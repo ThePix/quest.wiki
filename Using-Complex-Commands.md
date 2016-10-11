@@ -46,7 +46,18 @@ If you are feeling brave, you could use a regular expression here (remember to s
 ```
   ^(tie|attach|fasten) (?<object_cord>.*) to (?<object_hook>.*)$
 ```
-The ^ at the start says Quest must match this to the start of the command, whilst the $ at the end says this must be the end of the command. The (tie|attach|fasten) tells Quest it has to match to one of these. (?<object_cord>.*) is equivalent to #object_cord#. Plain text, like "to", has to be matched exactly.
+* The ^ at the start says Quest must match this to the start of the command, whilst the $ at the end says this must be the end of the command.
+
+* The (tie|attach|fasten) tells Quest it has to match to one of these. One has to match exactly, but it does not matter which.
+
+* (?<object_cord>.*) is equivalent to #object_cord#; in a regex it is called a capture group, because it groups some characters together, and captures them for use elsewhere.
+
+* Plain text, like "to", has to be matched exactly.
+
+* If you need to match special characters, you can escape them with a backslash. Backslashes have a aspecial meaning in strings, so you then need to escape he backslash. To match a `*`, you therefore need to use `\\*`
+
+Quest uses .NET regex rules, and and a quick reference for .NET regex rules can be found here: 
+http://msdn.microsoft.com/en-us/library/az24scfc.aspx
 
 May be not much point in this example, but if you have variations in the joining word to handle too, you could be looking at a lot of combinations, so this way may be easier. For example:
 ```
