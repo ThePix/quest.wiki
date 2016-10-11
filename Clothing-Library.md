@@ -57,6 +57,12 @@ You can add specific messages for putting on and taking off items too. For the t
 
 > You pull on the trousers, one leg at a time.
  
+## Advanced features
+
+Tick the _Advanced features?_ box to show a selection of additional features, as described below.
+
+Tick the _Multistate?_ box to show options related to garments that can be in more than one state (such as a jacket that can be open or fastened), as described on [this page](https://github.com/ThePix/quest/wiki/Multistate-clothing).
+
 ## Removeable
 
 Untick this if you do not want the player to be able to remove the garment. This might be because the item is cursed, or you just want to prevent the player getting completely naked, and having to handle the reactions of the NPCs to a naked person.
@@ -266,7 +272,7 @@ if (GetBoolean(player.parent, "private")) {
   // Not a public area, so player can remove what he or she likes
   return (true)
 }
-// Hypotherically, what would it be like without the item?
+// Hypothetically, what would it be like without the item?
 object.worn = false
 if (IsDecent()) {
   // Player would be decent, reset the flag and return true
