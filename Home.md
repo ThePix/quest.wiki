@@ -80,6 +80,9 @@ How to set up specific systems for your game.
 
 [Ask a Question](https://github.com/ThePix/quest/wiki/Ask-a-Question): How to the player an open-ended question, such a riddle.
 
+[More Options for DROP](https://github.com/ThePix/quest/wiki/More-Options-For-DROP): Dropping items in some locations could result in them ending up elswwhere.
+
+
 ## <a name="libraries"></a>Libraries
 
 For more complicated systems, no need to re-invent the wheel, just use a library. Each of these is a tutorial, which will explain what you can do and how to do it, with a link to the library itself.
