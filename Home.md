@@ -1,4 +1,4 @@
-This site comprises tutorials and libraries written by me for Quest 5.
+This site comprises tutorials and libraries written by me for Quest 5 (in some cases older versions are also on the Quest documentation site; note that only material written by myself is reproduced here unless otherwise attributed).
 
 Quest is software designed for creating and playing text adventures, and its main site is here:
 
@@ -77,6 +77,8 @@ How to set up specific systems for your game.
 [Keeping a Journal](https://github.com/ThePix/quest/wiki/Keeping-a-Journal): How to give the player a journal that both she and the game can write in.
 
 [Followers](https://github.com/ThePix/quest/wiki/Followers): How to have one or more characters follow the player.
+
+[Ask a Question](https://github.com/ThePix/quest/wiki/Ask-a-Question): How to the player an open-ended question, such a riddle.
 
 ## <a name="libraries"></a>Libraries
 
