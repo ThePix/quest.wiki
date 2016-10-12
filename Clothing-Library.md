@@ -190,11 +190,11 @@ Note that ListVisibleFor has some limitations, as it can only guess at what is v
 
 ## Bonuses and Penalties
 
-This feature is for garments that give bonuses when worn. Bonuses (and penalties) are set in the "Wearing gives a bonus to these attributes" box. In there you can list any attributes on the player character that get increased when the garment is worn. If there is more than one, separate them with commas (and no spaces). By default, the increase is 1, but you can specify other values too, so you can use a minus to give a penalty.
+This feature is for garments that give bonuses when worn. Bonuses (and penalties) are set in the "Wearing gives a bonus to these attributes" box. In there you can list any attributes on the player character that get increased when the garment is worn. If there is more than one, separate them with semi-colons (and no spaces). By default, the increase is 1, but you can specify other values too, so you can use a minus to give a penalty.
 
 For example:
 ```
-  protection,charisma+2,agility-1
+  protection;charisma+2;agility-1
 ```
 When the player puts on this garment, his protection will increase by 1, his charisma by 2 and his agility will drop by 1. When the garment is removed, the bonuses are all lost.
 
