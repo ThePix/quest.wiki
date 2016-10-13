@@ -77,6 +77,7 @@ That will handle any of these:
 
 > using the hook take the hat
 
+There is more on regular expressions [here](https://github.com/ThePix/quest/wiki/Pattern-Matching-with-Regular-Expressions).
 
 ## Script
 
