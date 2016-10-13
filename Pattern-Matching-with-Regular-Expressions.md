@@ -73,6 +73,15 @@ If there is a tie for the highest match strength, it will give priority to the c
 Note that verb objects are actually a type of command, so when the game iterates through all the commands, that includes verbs. A verb object is really just a command with some specific behaviour, which is to run a certain script on the given object.
 
 
+## A Note About Patterns
+
+You can use a "command pattern" for your command, instead of a regular expression. A command pattern is really just a short hand for a regex, and will get converted into a regex when the game starts. Here is a comparison
+```
+  regex = "^put (?<object1>.*) on (?<object2>.*)$"
+  pattern "put #object1# on #object2#"
+```
+
+
 ## What About Object Matching?
 
 None of the above has paid any attention to what objects are present in the game or are within reach. All these functions do is match text. I could have used this as the regex, the result would be the same (except the dictionary returned from `Populate` would contain different keys).
