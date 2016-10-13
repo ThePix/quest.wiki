@@ -14,6 +14,8 @@ http://docs.textadventures.co.uk/quest/tutorial/
 
 [General tutorials](#general)
 
+[Commands (And Verbs)](#commands)
+
 [Specific tutorials](#specific)
 
 [Libraries](#libraries)
@@ -43,6 +45,15 @@ How to do things like names and functions that apply to systems across most game
 
 [Writing Code](https://github.com/ThePix/quest/wiki/Writing-Code): A brief introduction to some of the concepts.
 
+[Change Scripts](https://github.com/ThePix/quest/wiki/Using-Change-Scripts): Change scripts fire when the attribute they are tracking changes.
+
+[Object Types](https://github.com/ThePix/quest/wiki/Using-Object-Types): Types are a good way to give the same properties to a set of similar objects.
+
+[Types and Tabs](https://github.com/ThePix/quest/wiki/Using-Tabs-and-Types): Setting up tabs in a library can make it easier to add custom attributes to a set of similar objects.
+
+
+## <a name="commands"></a>Commands (And Verbs)
+
 [Using Verbs](https://github.com/ThePix/quest/wiki/Using-Verbs): Verbs are kind of an alternative to commands, and are easier to use if the command refers to a specific object or set of objects.
 
 [Display and Inventory Verbs](https://github.com/ThePix/quest/wiki/Using-Display-and-Inventory-Verbs-Successfully): These are the commands displayed with you click on an object in the right pane or on its hyperlink. A good game should show only those that are applicable.
@@ -52,12 +63,6 @@ How to do things like names and functions that apply to systems across most game
 [Commands with Unusual Scope](https://github.com/ThePix/quest/wiki/Commands-with-unusual-scopes): Quest looks for objects in the current room and player inventory, but occasionally you want a command to refer to an object in another location.
 
 [Pattern Matching](https://github.com/ThePix/quest/wiki/Pattern-Matching-with-Regular-Expressions): How does Quest match commands and how can you use regular expressions?
-
-[Change Scripts](https://github.com/ThePix/quest/wiki/Using-Change-Scripts): Change scripts fire when the attribute they are tracking changes.
-
-[Object Types](https://github.com/ThePix/quest/wiki/Using-Object-Types): Types are a good way to give the same properties to a set of similar objects.
-
-[Types and Tabs](https://github.com/ThePix/quest/wiki/Using-Tabs-and-Types): Setting up tabs in a library can make it easier to add custom attributes to a set of similar objects.
 
 
 ## <a name="specific"></a>Specific Tutorials
