@@ -51,6 +51,8 @@ How to do things like names and functions that apply to systems across most game
 
 [Commands with Unusual Scope](https://github.com/ThePix/quest/wiki/Commands-with-unusual-scopes): Quest looks for objects in the current room and player inventory, but occasionally you want a command to refer to an object in another location.
 
+[Pattern Matching](https://github.com/ThePix/quest/wiki/Pattern-Matching-with-Regular-Expressions): How does Quest match commands and how can you use regular expressions?
+
 [Change Scripts](https://github.com/ThePix/quest/wiki/Using-Change-Scripts): Change scripts fire when the attribute they are tracking changes.
 
 [Object Types](https://github.com/ThePix/quest/wiki/Using-Object-Types): Types are a good way to give the same properties to a set of similar objects.
