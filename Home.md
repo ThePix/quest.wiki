@@ -89,6 +89,8 @@ How to set up specific systems for your game.
 
 [More Options for DROP](https://github.com/ThePix/quest/wiki/More-Options-For-DROP): Dropping items in some locations could result in them ending up elswwhere.
 
+[Cheating](https://github.com/ThePix/quest/wiki/Cheating): Creating a CHEAT command to make debugging easier.
+
 
 ## <a name="libraries"></a>Libraries
 
