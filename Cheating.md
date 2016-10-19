@@ -54,3 +54,5 @@ CHEAT SET Mary.parent = lounge
 CHEAT SET bronze sword.inventoryverbs = Split("Lookat;Drop;Destroy", ";")
 
 So the first one moves you to another room, the second puts an item in your inventory, the third sets an attribute just as in normal Quest code.
+
+If you want to try to understand how the code works, read the [pattern matching](https://github.com/ThePix/quest/wiki/Pattern-Matching-with-Regular-Expressions) page, which covers it to some degree.
