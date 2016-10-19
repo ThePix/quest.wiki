@@ -16,7 +16,7 @@ So what does that regex mean? We will look at this in detail later, but the rege
 The rest of the regex is simple text and this needs to match exactly.
 
 
-## `IsRegexMatch`
+### `IsRegexMatch`
 
 The `IsRegexMatch` function will return true if there is a match and false if not. For our example, the first string is a match, the words (and spaces) of "put" and "on" match exactly, and hat and table match the capture groups. The second return false, because "in" does not match "on".
 ```
@@ -26,7 +26,7 @@ IsRegexMatch(regex, s2)
 => false
 ```
 
-## `GetMatchStrength`
+### `GetMatchStrength`
 
 The `GetMatchStrength` will return an indication of how good the match is, or throw an error if it is not a match. The strength is simply the number of characters that are matched outside of the capture groups. For `s1`, these are "put " and " on ", a total of eight characters.
 ```
@@ -36,7 +36,7 @@ GetMatchStrength(regex, s2)
 => Error running script: Error evaluating expression ...
 ```
 
-## `Populate`
+### `Populate`
 
 The `Populate` will return a dictionary containing the capture groups, or throw an error if it is not a match. Each entry in the dictionary will have the name of the capture group paired with the matched text.
 ```
@@ -46,7 +46,7 @@ Populate(regex, s2)
 => Error running script: Error evaluating expression ...
 ```
 
-## The "cache ID" parameter
+### The "cache ID" parameter
 
 All the above functions take an optional third parameter, the "cache ID". If you supply a cache ID, the regex will be saved under that name. The next time you use that cache ID for any of the above functions, Quest will ignore the regex you supply, and use the one it created earlier instead.
 
@@ -73,7 +73,7 @@ If there is a tie for the highest match strength, it will give priority to the c
 Note that verb objects are actually a type of command, so when the game iterates through all the commands, that includes verbs. A verb object is really just a command with some specific behaviour, which is to run a certain script on the given object.
 
 
-## A Note About Patterns
+### A Note About Patterns
 
 You can use a "command pattern" for your command, instead of a regular expression. A command pattern is really just a short hand for a regex, and will get converted into a regex when the game starts. Here is a comparison
 ```
@@ -82,7 +82,7 @@ You can use a "command pattern" for your command, instead of a regular expressio
 ```
 
 
-## What About Object Matching?
+### What About Object Matching?
 
 None of the above has paid any attention to what objects are present in the game or are within reach. All these functions do is match text. I could have used this as the regex, the result would be the same (except the dictionary returned from `Populate` would contain different keys).
 ```
@@ -90,7 +90,7 @@ regex = "put (?<bill>.*) on (?<ben>.*)"
 ```
 Once a command has been selected as the best match, it is only then that Quest will attempt to match the text to the objects present. At this point it will complain if we use "bill" and "ben"; all capture group names _in commands_ must start "object", "exit" or "text", so Quest knows what it is supposed to be matching them to.
 
-## Text matching
+### Text matching
 
 Text will match anything, and so is useful if you want to relate a command to an object outside the normal scope. How to do that is covered [here](https://github.com/ThePix/quest/wiki/Commands-with-unusual-scopes). You could also use text matching for open-ended commands, such as SAY, as is done in the basic tutorial. You then need to work out what you will do with the text.
 
@@ -113,7 +113,7 @@ If you want to use any regex option that has a backslash you need to remember to
 So what can we put into a regular expression? There is a variety of options allowing you to specify your template as broadly or as narrowly as you want.
 
 
-## Classes
+### Classes
 
 You can match against a class of characters. For example, `\d` will match a single digit.
 ```
@@ -132,7 +132,7 @@ You can also set up you own class using square backets. Some examples:
 [a-mA-M]    Any letter from A to M, upper or lower
 ```
 
-## Quantifiers
+### Quantifiers
 
 You can control how many of a thing can be matched using ?, + and *. To illustrate, let us start with this: 
 ```
@@ -152,10 +152,33 @@ You can also use curly braces to specify a specific number or range:
 [aeiou]{4} Exactly 4 vowels
 ```
 
-## Anchors
+### Anchors
 
 Anchors allow to to specify where in the string the match must be. In the previous example, the number could be anywhere in the string. Perhaps you require them to be at the beginning or end?
 ```
 regex = "^help$"
 ```
 The `^` and `$` are special codes that must match the start of the string and the end respectively, and they appear in most built in Quest commands. \A and \z do the same. \b must match the boundary between alphanumerics and non-alphanumerics.
+
+
+## Other Applications
+
+here is some code that will handle a string like this:
+```
+  player.health = 60
+```
+It uses a regex to first confirm the string is in the right format, and then to split it into the three important parts.
+```
+regex = "(?<object>.+)\\.(?<attribute>\\S+)\\s*=\\s*(?<value>.+)"
+if (not IsRegexMatch(regex, text)) {
+  error ("Sorry, wrong format")
+}
+dict = Populate(regex, text)
+obj = GetObject(StringDictionaryItem(dict, "object"))
+if (obj = null) {
+  error ("Sorry, object not recognised")
+}
+att = StringDictionaryItem(dict, "attribute")
+value = Eval(StringDictionaryItem(dict, "value"))
+set (obj, att, value)
+```
