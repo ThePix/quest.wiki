@@ -90,6 +90,14 @@ regex = "put (?<bill>.*) on (?<ben>.*)"
 ```
 Once a command has been selected as the best match, it is only then that Quest will attempt to match the text to the objects present. At this point it will complain if we use "bill" and "ben"; all capture group names _in commands_ must start "object", "exit" or "text", so Quest knows what it is supposed to be matching them to.
 
+## Text matching
+
+Text will match anything, and so is useful if you want to relate a command to an object outside the normal scope. How to do that is covered [here](https://github.com/ThePix/quest/wiki/Commands-with-unusual-scopes). You could also use text matching for open-ended commands, such as SAY, as is done in the basic tutorial. You then need to work out what you will do with the text.
+
+You can limit the text that will be matched. In this example, a cheat command is set up; the player (presumably the author while testing) can type CHEAT followed by either MOVE, SET or GET, followed by further text. Quest will hand two variables to the command's script, `text1` and `text2`.
+```
+^cheat (?<text1>move|set|get) (?<text2>.+)$
+```
 
 ## More on Regex
 
