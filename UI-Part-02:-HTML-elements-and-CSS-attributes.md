@@ -72,3 +72,47 @@ The status bar at the top has a blue border. If you want to remove it, do this (
 ```
  JS.eval("$('#status').css('border', 'none');")
 ```
+
+## Awkward Attributes (The Command Bar)
+
+Some attributes are difficult to change, and the usual technique just does not work. A good example is the border of the command bar. The element's ID is `txtCommand`, and it has `border` and `outline` properties, but if you set them to "none", it does not work. Why not? No idea.
+
+However, there is a way around. If you go into full code view (press F9), you can add an attribute to the XML of the game object that includes CSS.
+```
+    <css><![CDATA[
+      <style>
+        #txtCommand {
+          outline:none;
+          border: none;
+        }
+      </style>
+    ]]></css>
+```
+Be careful how you do that; I would suggest pasting it below this line:
+```
+    <firstpublished>2016</firstpublished>
+```
+You can output that in game.start, and it should now make the required change.
+```
+JS.addText (game.css)
+```
+
+### Inventory Items
+
+This technique will also allow you to change how inventory items are displayed. They do not have IDs, they uses classes instead, `ui-selectee` (for all objects in the list), `ui-selected` (for the selected one) and `ui-selecting` (for the selected one whilst clicked). The difference is that only one element on the page can have a specific ID but any number can have a class. You specify a class by using a `.`, rather than a `#`.
+
+This example will alter the background colour when an item is selected.
+```
+    <css><![CDATA[
+      <style>
+        .ui-selected {
+          background-color: darkblue;
+          color: white;
+        }
+        .ui-selecting {
+          background-color: blue;
+          color: white;
+        }
+      </style>
+    ]]></css>
+```
