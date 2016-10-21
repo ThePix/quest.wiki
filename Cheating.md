@@ -1,3 +1,5 @@
+Note: _The on-line editor seems to have problems with complicated regex code, and will likely get confused and throw an error when you try to paste in this code, so this may be restricted to the off-line editor._
+
 Sometimes when you are testing your game it is useful to be able quickly get to a certain room, get an object or variously change the game state, withut having to go through the whole game, no matter how cool it is.
 
 Here is a CHEAT command that will do all that! Just remember to delete it from your game before release.
