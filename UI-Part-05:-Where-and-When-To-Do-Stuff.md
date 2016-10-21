@@ -1,6 +1,6 @@
 When changing the styles of existing elements, put the code in the `InitUserInterface` function. However, if you are adding new elements that may not work.
 
-To add a new element, you need to output the HTML code, and Quest only offers one way to do that - using the `msg` command (there are also some `OutputXxx` functions, but they are also essentially the same). We have no control where the text will appear in the HTML source, it will go at the end of the output section.
+To add a new element, you need to output the HTML code, and Quest only offers one way to do that - using the `JS.addText` command (there are also some `OutputXxx` functions as well as the `msg` command, but ultimately they all use `JS.addText`). We have no control where the text will appear in the HTML source, it will go at the end of the output section.
 
 All the HTML code will get saved when the player clicks the save button, because it is part of the output text. For this reason it may be better in `game.start`, rather than `InitUserInterface` - if it is in `InitUserInterface`, when the player resumes play from a save, the HTML code will be added a second time, and that can stop some things working.
 
