@@ -182,3 +182,4 @@ att = StringDictionaryItem(dict, "attribute")
 value = Eval(StringDictionaryItem(dict, "value"))
 set (obj, att, value)
 ```
+Note: _The on-line editor seems to have problems with complicated regex code, and will likely get confused and throw an error at the first line above, so this may be restricted t the off-line editor._
