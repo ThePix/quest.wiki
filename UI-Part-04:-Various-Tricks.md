@@ -127,3 +127,13 @@ Now you can set all the CSS for one element in one line, like this:
   SetCss ("inventoryLabel", "font-family:Bubblegum Sans;font-size:12pt;color:maroon")
 ```
 The first parameter is the element ID (cannot use the class by the way). The second parameter is the CSS, in the standard HTML format, with a colon between the attribute name and its value, and semi-colon between each pair.
+
+If you want to set a group of elements to the same look, put the CSS in a string first:
+```
+  labels = "font-family:Bubblegum Sans;font-size:12pt;color:maroon"
+  SetCss ("inventoryLabel", labels)
+  SetCss ("Inventory2Label", labels)
+  SetCss ("compassLabel", labels)
+  SetCss ("placesObjectsLabel", labels)
+  SetCss ("gamePanesFinished", labels + ";margin-left:77px;background:transparent")
+```
