@@ -119,26 +119,28 @@ NOTE: _If using the on-line editor you will be unable to add custom libraries._
 
 ## <a name="ui"></a>The User Interface (UI)
 
-Quest allows you to make all sorts of changes to the user interface, some easier than others. Later parts tend to be more complicated than earlier ones.
+Quest allows you to make all sorts of changes to the user interface. Some changes can be made on the _Display_ and _Interface_ tabs of the game object, but there is a huge amount you can do besides that, using code.
 
-[UI Part 01: Basics](https://github.com/ThePix/quest/wiki/UI-Part-01:-Basics)
+NOTE: _You can experiment with this on-line, but as the _InitUserInterface_ function cannot be overridden in the on-line editor, most changes to the interface will disappear when the player loads a saved game._
 
-[UI Part 02: HTML elements and CSS attributes](https://github.com/ThePix/quest/wiki/UI-Part-02:-HTML-elements-and-CSS-attributes)
+[UI Part 01: Basics](https://github.com/ThePix/quest/wiki/UI-Part-01:-Basics): The basics of using code to change the interface.
 
-[UI Part 03: Fonts](https://github.com/ThePix/quest/wiki/UI-Part-03:-Fonts)
+[UI Part 02: HTML elements and CSS attributes](https://github.com/ThePix/quest/wiki/UI-Part-02:-HTML-elements-and-CSS-attributes): A selection CSS attributes and the values they take.
 
-[UI Part 04: Various Tricks](https://github.com/ThePix/quest/wiki/UI-Part-04:-Various-Tricks)
+[UI Part 03: Fonts](https://github.com/ThePix/quest/wiki/UI-Part-03:-Fonts): Special considerations if using multiple fonts.
 
-[UI Part 05: Where and When To Do Stuff](https://github.com/ThePix/quest/wiki/UI-Part-05:-Where-and-When-To-Do-Stuff)
+[UI Part 04: Various Tricks](https://github.com/ThePix/quest/wiki/UI-Part-04:-Various-Tricks): How to move the panes around, change some of the more obstinate elements, and other tricks.
 
-[UI Part 06: An interface with no command bar](https://github.com/ThePix/quest/wiki/UI-Part-06:-An-interface-with-no-command-bar)
+[UI Part 05: Where and When To Do Stuff](https://github.com/ThePix/quest/wiki/UI-Part-05:-Where-and-When-To-Do-Stuff): A note about when the code needs to go to ensure your game looks the same when a saved game is loaded.
 
-[UI Part 07: Adding CSS directly to your game](https://github.com/ThePix/quest/wiki/UI-Part-07:-Adding-CSS-directly-to-your-game)
+[UI Part 06: An interface with no command bar](https://github.com/ThePix/quest/wiki/UI-Part-06:-An-interface-with-no-command-bar): A work in progress currently!
 
-[UI Part 08: Adding a status box](https://github.com/ThePix/quest/wiki/UI-Part-08:-Adding-a-status-box)
+[UI Part 07: Adding CSS directly to your game](https://github.com/ThePix/quest/wiki/UI-Part-07:-Adding-CSS-directly-to-your-game): A work in progress currently!
 
-[UI Part 09: Images](https://github.com/ThePix/quest/wiki/UI-Part-09:-Images)
+[UI Part 08: Adding a status box](https://github.com/ThePix/quest/wiki/UI-Part-08:-Adding-a-status-box): A work in progress currently!
 
-[UI Part 10: Creating images on the fly](https://github.com/ThePix/quest/wiki/UI-Part-10:-Creating-images-on-the-fly)
+[UI Part 09: Images](https://github.com/ThePix/quest/wiki/UI-Part-09:-Images): How to control how images are displayed.
 
-[UI Part 11: Enhanced compass rose](https://github.com/ThePix/quest/wiki/UI-Part-11:-Enhanced-compass-rose)
+[UI Part 10: Creating images on the fly](https://github.com/ThePix/quest/wiki/UI-Part-10:-Creating-images-on-the-fly): Use SVG to generate images in Quest code.
+
+[UI Part 11: Enhanced compass rose](https://github.com/ThePix/quest/wiki/UI-Part-11:-Enhanced-compass-rose): Add extra buttons to the compass rose.
