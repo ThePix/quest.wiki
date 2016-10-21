@@ -108,3 +108,22 @@ This will give a background that fades from colour1 at the top to colour2 at the
   JS.eval ("$('body').css('background-image', '-webkit-linear-gradient(top,  " + colour1 + ", " + colour2 + ")');")
   JS.eval ("$('body').css('background-attachment', 'fixed');")
   JS.eval ("$('body').css('background-position', 'left bottom');")
+
+## Easier attribute setting
+
+If you are doing a lot of this in your game, you might find it easier to have a custom function to make it easier. Add a new function as normal, and call it `SetCss`, leave it with no return type, but give it two parameters, `id` and `css`. Paste in this code:
+```
+    foreach (s, Split(css, ";")) {
+      l = Split(s, ":")
+      att = StringListItem(l, 0)
+      list remove (l, att)
+      value = Join(l, ":")
+      JS.eval ("$('#" + id +"').css('" + att + "', '" + value + "')")
+      msg ("$('#" + id +"').css('" + att + "', '" + value + "')")
+    }
+```
+Now you can set all the CSS for one element in one line, like this:
+```
+  SetCss ("inventoryLabel", "font-family:Bubblegum Sans;font-size:12pt;color:maroon")
+```
+The first parameter is the element ID (cannot use the class by the way). The second parameter is the CSS, in the standard HTML format, with a colon between the attribute name and its value, and semi-colon between each pair.
