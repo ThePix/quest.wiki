@@ -76,9 +76,11 @@ I am not even going to try to explain that! Just go back to GUI view, and check 
 
 So here are the parameters again:
 
-func: A string that gives the name of the custom function to call for your command
-scope: An object list from which to get objects
-text: The text variable from command
+**func**: A string that gives the name of the custom function to call for your command
+
+**scope**: An object list from which to get objects
+
+**text**: The text variable from command
 
 
 ## How is it used?
