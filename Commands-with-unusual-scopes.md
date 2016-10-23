@@ -14,7 +14,7 @@ One solution is to not have the hat in the shop in the first place. The problem 
 
 ## A new function
 
-To get this to work, we are going to create a new function. The function is general, you just need one, and all your commands of unusual scope can use it. To create a new function, click _Functions _in the pane on the left, then click A__dd above the list of functions on the right.
+To get this to work, we are going to create a new function. The function is general, you just need one, and all your commands of unusual scope can use it. To create a new function, click _Functions_ in the pane on the left, then click _Add_ above the list of functions on the right.
 
 Give it the name `ProcessScopeCommand`. Set the return type to `Boolean`, and give it three parameters: func, scope, text.
 
