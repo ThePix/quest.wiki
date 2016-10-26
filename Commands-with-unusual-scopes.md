@@ -72,7 +72,7 @@ on ready {
 I am not even going to try to explain that! Just go back to GUI view, and check there is no red, to ensure you copied it right.
 
 
-## About the function
+### About the function
 
 So here are the parameters again:
 
@@ -110,13 +110,13 @@ The important part of the script is this:
 We are telling `ProcessScopeCommand` that (if it matches an object), it should call a function called `BuyFunction` (we will have to create that later). The `GetDirectChildren` function returns the contents of a room, so this is the scope that the command will use; an onbject list of the shop's stock. The `text` variable is what the player typed.
 
 
-## A custom buy function
+### A custom BUY function
 
-Finally, we need a function that does the buying, the BuyFunction. This is specific to your game, so this is just an example. You can call it whatever you like, but obviously it has to match the name you use in the command. You must set the return type to Boolean, and it must have exactly one parameter; the item the player wants to buy.
+Finally, we need a function that does the buying, the BuyFunction. This is specific to your game, so this is just an example. You can call it whatever you like, but obviously it has to match the name you use in the command. You must set the return type to Boolean, and it must have exactly one parameter, object, the item the player wants to buy.
 
 The function will only be called if the object is in the scope list, in this case in the shop's stock, so no need to check that.
 
-Let us suppose the player has an attribute `money` and the items in the shop all have an attribute, `cost`. The scipt in the function might look like this:
+Let us suppose the player has an attribute `money` and the items in the shop all have an attribute, `cost`. The script in the function might look like this:
 ```
 if (object.price > player.money) {
   msg("You can't afford that.")
@@ -129,3 +129,73 @@ else {
 return (true)
 ```
 Note that the function should return true if it has handled the situation, whether successfully or not, as in this case. It should return false if it does not handle the situation.
+
+## Phone a Friend
+
+Another example might be using a telephone to phone someone. We can use the same function, but obviously need a new command. Here is the command pattern (in this case three options are allowed):
+```
+  call #text#;phone #text#; telephone #text#
+```
+The script might look like this (I am assuming a mobile phone the player must have in her inventory; a landline would be handled by checking the current room as before):
+```
+if (not mobile_phone.parent = player) {
+  msg ("You do not have a phone!")
+}
+else {
+  f = ProcessScopeCommand ("PhoneAFriend", player.contacts, text)
+}
+```
+Note that we assign the result of ProcessScopeCommand to a variable, _f_, but do nothing with it. In this case ProcessScopeCommand will always be returning _true_ so no need to do anything, buit Quest can get awkward if the return value is not used.
+
+The list of options is `player.contacts`. The is a list of objects, which can be set up in the `game.start` script (even if off-line; you cannot add objects lists on the _Attributes_ tab). In this instance, the player starts with Michael and Mary in her contacts:
+```
+player.contacts = NewObjectList()
+list add(player.contacts, Mary)
+list add(player.contacts, Michael)
+```
+With the shop it was easier to store all the things in one room, and then use the contents of that for the ProcessScopeCommand. This time, there is a good chance Mary and Michael have to be in specific places in the game so the player can meet them in person, so it is better so keep a list. If the player makes new friends, they can give their number to the player, and we can add them to the object list, `player.contacts`. You could make it possible for the player to see a list of contacts too.
+
+### Custom function
+
+Now we need the PhoneAFriend function. The slick way to do this is to have the function call a script on that character, and have the script do the work. That way you can tailor each script to the character. If you later add another character, just add the script to that character, and have the character added to the contacts some how.
+
+Add a function in the normal way, set it to return a Boolean, and give it a single parameter, object. Paste in this script.
+```
+if (HasScript(object, "phoneafriend")) {
+  do (object, "phoneafriend")
+}
+else {
+  msg ("You try to phone " + GetDisplayName(object) + ", but it goes straight to ansaphone.")
+}
+return (true)
+```
+What the script does is check if the object has the relevant script. If it does, it runs that, otherwise it gives a default message. Finally it returns a value, to confirm to the requirements for _ProcessScopeCommand_.
+
+
+### Adding a Script
+
+So now we need a script called "phoneafriend" for each character who might appear in the list of contacts. If off-line, go to the _Attributes_ tab, and click _Add_ in the "Attributes" section, type in "phoneafriend", and set its type to script.
+
+If you are using the on-line editor, you cannot do that, but there is a way around that, though it is hack. Go to the _Verbs_ tab, and click _Add_ there. You can then type in "phoneafriend", and set it to "Run a script". This will give you a "phoneafriend" script attribute just as before. However, it will also create a verb object that you will never see, but does mean a player could type PHONEAFRIEND MARY as a command so this is not ideal (and this is why I choose an odd, lengthy script name).
+
+What goes in the script? Anything you like!
+```
+msg ("You phone Mary; 'Oh it's you! she exclaims before hanging up.")
+```
+
+### Contacts
+
+For completeness Here is a quick script for a CONTACTS command:
+```
+if (not mobile_phone.parent = player) {
+  msg ("You do not have a phone!")
+}
+else {
+  s = "You look through your contacts on your phone."
+  foreach (o, player.contacts) {
+    s = s + " " + GetDisplayName(o) + "."
+  }
+  msg (s)
+}
+```
+
