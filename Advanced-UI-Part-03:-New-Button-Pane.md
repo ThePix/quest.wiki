@@ -1,4 +1,4 @@
-We are going to build on the ideas in the [previous page](https://github.com/ThePix/quest/wiki/Advanced-UI-Part-02:-New-Status-Pane) to build a new button pane.
+We are going to build on the ideas in the [previous page](https://github.com/ThePix/quest/wiki/Advanced-UI-Part-02:-New-Status-Pane) to build a new button pane. This could be used instead of a command bar, to allow the player to complete the game without having to type anything.
 
 You can see what we are heading towards here:
 
