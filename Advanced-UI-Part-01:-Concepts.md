@@ -1,3 +1,5 @@
+You really need some idea of how XML/HTML are formatted. If you are unsure, there is a decent guide [here](http://www.xmlnews.org/docs/xml-basics.html).
+
 ## Web Pages
 
 To really get to grips with the UI you have to understand how it is represented in the computer. To do that it is best to focus on the web player. The principles are the same, but playing on-line nicely separates the two parts.
