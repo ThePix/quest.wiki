@@ -133,18 +133,13 @@ NOTE: _You can experiment with this on-line, but as the_ InitUserInterface _func
 
 [UI Part 04: Various Tricks](https://github.com/ThePix/quest/wiki/UI-Part-04:-Various-Tricks): How to move the panes around, change some of the more obstinate elements, and other tricks.
 
-The remaining parts are a work-in-progress; there is useful stuff there, but it needs tiding up.
-
 [UI Part 05: Where and When To Do Stuff](https://github.com/ThePix/quest/wiki/UI-Part-05:-Where-and-When-To-Do-Stuff): A note about when the code needs to go to ensure your game looks the same when a saved game is loaded.
 
-[UI Part 06: An interface with no command bar](https://github.com/ThePix/quest/wiki/UI-Part-06:-An-interface-with-no-command-bar): A work in progress currently!
+[Advanced UI Part 01: Concepts](https://github.com/ThePix/quest/wiki/Advanced-UI-Part-01:-Concepts): Understanding how Quest handles the display.
 
-[UI Part 07: Adding CSS directly to your game](https://github.com/ThePix/quest/wiki/UI-Part-07:-Adding-CSS-directly-to-your-game): A work in progress currently!
+[Advanced UI Part 02: New Status Pane](https://github.com/ThePix/quest/wiki/Advanced-UI-Part-02:-New-Status-Pane): Adding a new feature that can be updated from your game, including an indicator.
 
-[UI Part 08: Adding a status box](https://github.com/ThePix/quest/wiki/UI-Part-08:-Adding-a-status-box): A work in progress currently!
-
-
-[UI Part 11: Enhanced compass rose](https://github.com/ThePix/quest/wiki/UI-Part-11:-Enhanced-compass-rose): Add extra buttons to the compass rose.
+[Advanced UI Part 03: New Button Pane](https://github.com/ThePix/quest/wiki/Advanced-UI-Part-03:-New-Button-Pane): Adding a feature the player can click to make something happen in the game world.
 
 ## <a name="images"></a>Images
 
