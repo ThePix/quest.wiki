@@ -1,6 +1,7 @@
 We are going to build on the ideas in the [previous page](https://github.com/ThePix/quest/wiki/Advanced-UI-Part-01:-Concepts) to build a new status pane.
 
 You can see what we are heading towards here:
+
 http://textadventures.co.uk/games/view/em15b32xd0o-y-ysvgrtcg/deeper
 
 ## Simple Status Box
