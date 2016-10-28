@@ -141,6 +141,8 @@ NOTE: _You can experiment with this on-line, but as the_ InitUserInterface _func
 
 [Advanced UI Part 03: New Button Pane](https://github.com/ThePix/quest/wiki/Advanced-UI-Part-03:-New-Button-Pane): Adding a feature the player can click to make something happen in the game world.
 
+[Advanced UI Part 04: Dialogue Panels](https://github.com/ThePix/quest/wiki/Advanced-UI-Part-04:-Dialogue-Panels): Adding a dialogue panel suitable for character creation to your game.
+
 ## <a name="images"></a>Images
 
 [Images Part 01: Basic techniques](https://github.com/ThePix/quest/wiki/Images-Part-01:-Basic-techniques): Aligning images, transparency, overlapping...
