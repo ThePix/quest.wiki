@@ -1,0 +1,55 @@
+This continues from [this page](https://github.com/ThePix/quest/wiki/CombatLib-Part-01:-Introduction), and assumes you have installed the libraries in your game.
+
+In this part we will equip the player.
+
+
+## Shield
+
+Shields are easy. Create a new object and go to the _Combat_ tab.  Select "Shield" and the options for shield will appear. Besides cost, there is just "Protection", which is the bonus to the player's defence when the shield is equipped.
+
+
+## Weapon
+
+Weapons are a bit more tricky, in that there are a lot of attributes.
+
+
+### Basic Attributes
+
+The first is the attack bonus. This value is added to the player's score when determining if the attack is successful, and should probably be zero in most cases, perhaps 1 for particularly fine weapons, even as high as 2 for magical weapons.
+
+The next three define the weapon's damage characteristic. In table-top RPGs like D&D, this might be described as 3d6+2 for a big sword. This means that on a successful hit, three six-sided dice are rolled, and 2 is added to that total to give the damage. CombatLib does just the same, and so we have three attributes: Damage dice number; damage dice sides; and damage bonus.
+
+Note that armour reduces the damage for _each_ damage dice. If the target has an armour of 3, and is attached with a sword that does 3d6+2 damage, the armour will reduce the damage by 9 (but to a minimum of 1), as three dice are rolled. This means that a sword doing d12 damage will be better against armour type 3 than a sword doing 3d6 damage, but the latter will be better against unarmoured foes. This allows you to tune weapon damage to a weapon type, and lets the player make tactical choices about the weapon she uses.
+
+
+### Elements
+
+You can, optionally, set the weapon to have a magical element associated with it. This turns it into a magical sword! Due to limitations in the GUI, you will be presented with a full list of every object in the game, so you will need to be careful to pick out the magical elements. These are:
+
+> Fire and frost
+
+> Law and chaos
+
+> Divine and necrotic
+
+> Rainbow and shadow
+
+Elements are paired with their opposite. A fire sword will do double damage against a creature of frost, but only half damage against a creature of fire. All magical weapons can damage insubstantial foes.
+
+
+### Other options
+
+The rest of the options are to cover more unusual weapon, and can be left to the defaults for most weapons. Hopefully they are self-explanatory.
+
+
+## Armour
+
+Armour is a bit odd as it needs to be set up on the _Wearables_ tab. That said, you should set it to be Merchandise on the _Combat_ tab, and give it a price.
+
+So on the _Wearables_ tab, set it so it can be worn. You will also need to tick the "Advanced features" box. The two bits you need to fill in are the "Wear Slots" and the "Protection".
+
+The protection is just a number, from 0 for no protection, ordinary clothing, to 5 for full plate or perhaps even higher for magical armour.
+
+For the wear slots, you need to add each location that the armour protects. These must be from this list, and must be typed in exactly, all in lower case: head, torso, shoulders, arms, hands, legs, feet. A piece of armour can cover more than one location (and you can add other locations, they just will not count towards the protection).
+
+More on ClothingLib [here](https://github.com/ThePix/quest/wiki/Clothing-Library).
