@@ -56,6 +56,11 @@ For the wear slots, you need to add each location that the armour protects. Thes
 More on ClothingLib [here](https://github.com/ThePix/quest/wiki/Clothing-Library).
 
 
+## Testing
+
+If you go in to the game, you should be able to use the STATUS command to see your current status, and the figures should changed when you wear armour, and equip a sword and shield.
+
+
 ## Next...
 
 In the [next part](https://github.com/ThePix/quest/wiki/CombatLib-Part-03:-Basic-Monsters) we will add a simple monster, and you will actually see some combat!
