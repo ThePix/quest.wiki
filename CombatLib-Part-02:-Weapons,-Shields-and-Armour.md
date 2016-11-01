@@ -5,7 +5,8 @@ In this part we will equip the player.
 
 ## Shield
 
-Shields are easy. Create a new object and go to the _Combat_ tab.  Select "Shield" and the options for shield will appear. Besides cost, there is just "Protection", which is the bonus to the player's defence when the shield is equipped.
+Shields are easy. Create a new object and go to the _Combat_ tab.  Select "Shield" and the options for shield will appear. Besides cost, there is just "Protection", which is the bonus to the player's defence when the shield is equipped. I suggest 1 for a small shield, up to 3 for a large shield.
+
 
 
 ## Weapon
@@ -19,7 +20,7 @@ The first is the attack bonus. This value is added to the player's score when de
 
 The next three define the weapon's damage characteristic. In table-top RPGs like D&D, this might be described as 3d6+2 for a big sword. This means that on a successful hit, three six-sided dice are rolled, and 2 is added to that total to give the damage. CombatLib does just the same, and so we have three attributes: Damage dice number; damage dice sides; and damage bonus.
 
-Note that armour reduces the damage for _each_ damage dice. If the target has an armour of 3, and is attached with a sword that does 3d6+2 damage, the armour will reduce the damage by 9 (but to a minimum of 1), as three dice are rolled. This means that a sword doing d12 damage will be better against armour type 3 than a sword doing 3d6 damage, but the latter will be better against unarmoured foes. This allows you to tune weapon damage to a weapon type, and lets the player make tactical choices about the weapon she uses.
+Note that armour reduces the damage for _each_ damage dice (unlike D&D). If the target has an armour of 3, and is attached with a sword that does 3d6+2 damage, the armour will reduce the damage by 9 (but to a minimum of 1), as three dice are rolled. This means that a sword doing d12 damage will be better against armour type 3 than a sword doing 3d6 damage, but the latter will be better against unarmoured foes. This allows you to tune weapon damage to a weapon type, and lets the player make tactical choices about the weapon she uses.
 
 
 ### Elements
@@ -53,3 +54,8 @@ The protection is just a number, from 0 for no protection, ordinary clothing, to
 For the wear slots, you need to add each location that the armour protects. These must be from this list, and must be typed in exactly, all in lower case: head, torso, shoulders, arms, hands, legs, feet. A piece of armour can cover more than one location (and you can add other locations, they just will not count towards the protection).
 
 More on ClothingLib [here](https://github.com/ThePix/quest/wiki/Clothing-Library).
+
+
+## Next...
+
+In the [next part](https://github.com/ThePix/quest/wiki/CombatLib-Part-03:-Basic-Monsters) we will add a simple monster, and you will actually see some combat!
