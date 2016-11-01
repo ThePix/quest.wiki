@@ -1,6 +1,6 @@
-This continues from [this page](https://github.com/ThePix/quest/wiki/CombatLib-Part-02:-Weapons,-Shields-and-Armour), and assumes you have installed the libraries in your game.
+This continues from [this page](https://github.com/ThePix/quest/wiki/CombatLib-Part-02:-Weapons,-Shields-and-Armour), and assumes you have installed the libraries in your game, and you know how to add basic equipment to the game.
 
-In this part we will create some simple monsters.
+In this part we will create a simple monster.
 
 ## A Goblin
 
@@ -20,14 +20,6 @@ Its defence is how hard it is to hit. A level 1 creature that is particularly fa
 
 XP is the number of experience points this creature is worth, and will be added to the player's total when it dies. CombatLib does not actually do anything with XP - this is just a facility that users can tap into if desired - so we will leave it at 0.
 
-### Attack Description
-
-The next field is the attack description. The % will be replaced by the creature's name, and to this, the result will be appended. The default is "% swings at you", and so the player might see this:
-
-> Goblin swings at you and misses.
-
-Undate it as you like or leave the default.
-
 ### Attack Stats
 
 The attack stats are exactly the same as for the weapon that we did earlier, and for the goblin we can leave them at the defaults. In all cases they should increase by one about every three levels.
@@ -36,9 +28,3 @@ The attack stats are exactly the same as for the weapon that we did earlier, and
 
 We are now in a position to test the combat. Go into the game, pick up your shield and weapon, and attack that goblin!
 
-
-## Element
-
-You can, optionally, associate the creature with a magical element, just as with a sword. For the goblin that is not necessary.
-
-## Other Options
