@@ -28,3 +28,6 @@ The attack stats are exactly the same as for the weapon that we did earlier, and
 
 We are now in a position to test the combat. Go into the game, pick up your shield and weapon, and attack that goblin!
 
+## Next..
+
+In the [next part](https://github.com/ThePix/quest/wiki/CombatLib-Part-04:-More-Options-For-Monsters) we will look at other options for monsters.
