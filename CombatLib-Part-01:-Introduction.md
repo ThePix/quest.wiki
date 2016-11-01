@@ -30,14 +30,27 @@ CombatLib is designed for a fantasy world. Combat is melee-based and there is sc
 
 ## Basic Usage
 
-You need to add the three libraries to your game, ensuring that CombatLib is _after_ the other two.
+Before adding CombatLib to your game, you need to first add both [ShopLib.aslx](https://github.com/ThePix/quest/blob/master/ShopLib.aslx) and [ClothingLib](https://github.com/ThePix/quest/blob/master/ClothingLib.aslx).
 
-If you reload your game, you show now see for your item that there are three new tabs, _Wearable_, _Descriptions_ and _Combat_. The _Wearables_ tab is from ClothingLib, and is discussed [elsewhere](https://github.com/ThePix/quest/wiki/Clothing-Library). We will look at the _Descriptions_ later. For now, take a look at the _Combat_ tab.
+Once they are installed, download CombatLib. Because it is so big, CombatLib is actually a number of files, packaged in a .zip file. To add to your game, you will need to extract all those files into your game folder (your game folder is probably in a folder called "Quest" in your personal documents folder, and will have the same name as your game). You should find eight .xml files plus CombatLib.aslx itself (if you open CombatLib.aslx in a text editor, it will explain what each file does). Once all the files are there, you can then add CombatLib.aslx to your game as normal. This will then include all the other files for you.
+
+If you reload your game, you show now see for an item that there are three new tabs, _Wearable_, _Descriptions_ and _Combat_.
+
+It is also necessary to initialise the combat system when the game starts. In the `game.start` script, just add this line:
+```
+CombatInitialise
+```
 
 ## Merchandise
 
 Let us start with merchandise, because it is the easiest. Merchandise is anything in the game world that can be bought and sold, but has no use in the game. Stuff the player can pick up and sell, but do nothing else with.
 
-Create a new object, give it a suitable name, then go to the _Combat_ tab. Click on the Type drop-down list and you will see a host of options that you can now create for your game.  Select "Merchandise" and the option for merchandise will appear - you can set the cost.
+So let us create a silver goblet. Create a new object, give it a suitable name, then go to the _Combat_ tab. Click on the `Type` drop-down list and you will see a host of options that you can now create for your game.  Select "Merchandise" right at the bottom and the option for merchandise will appear. Set the cost of the goblet.
 
-This attribute will also appear for many of the other options.
+This attribute will also appear for many of the other options, by the way.
+
+Go into the game, and you should see the goblet there, and be able to pick it up. Okay, not too impressive yet, but it is a start...
+
+## Next...
+
+In [part 2](https://github.com/ThePix/quest/wiki/CombatLib-Part-02:-Weapons,-Shields-and-Armour) we will add some equipment for the player.
