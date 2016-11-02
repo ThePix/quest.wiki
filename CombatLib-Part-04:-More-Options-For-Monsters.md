@@ -70,4 +70,4 @@ If you prefer, you can give the monster your own "searchbody" script; this will 
 
 ## Next...
 
-In the next part we will look at creating monsters with multiple attacks, and create a goblin shaman.
+In the [next part](https://github.com/ThePix/quest/wiki/CombatLib-Part-05:-Multi-Attack-Monsters) we will look at creating monsters with multiple attacks, and create a goblin shaman.
