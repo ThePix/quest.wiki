@@ -65,3 +65,7 @@ shaman dagger.level = 0
 Weaken.level = 0
 shaman stomp.level = 99
 ```
+
+## Next...
+
+In the [next part](https://github.com/ThePix/quest/wiki/CombatLib-Part-06:-Further-Options-for-Monsters) we will look at some further options for monsters.
