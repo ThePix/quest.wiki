@@ -1,31 +1,27 @@
-This continues from [this page](https://github.com/ThePix/quest/wiki/CombatLib-Part-02:-Weapons,-Shields-and-Armour), and assumes you have installed the libraries in your game.
+This continues from [this page](https://github.com/ThePix/quest/wiki/CombatLib-Part-06:-Further-Options-for-Monsters), and assumes you have installed the libraries in your game, have some basic equipment and three goblins in your game.
 
 In this part we will create some spells.
 
-In CombatLib spells can only be cast by the player. If you want an enemy to cast spells, you should do it as an attack instead, and this will; be described in a later section.
+In CombatLib spells can only be cast by the player - if you want an enemy to cast spells, you should do it as an attack instead, as discussed earlier.
 
 ## Spell Level and Single Use
 
-All spells should have a level attribute. To be able to learn or cast the spell, the player needs an intelligence play magic bonus equal to or greater than twice the level of the spell. Set the level to zero to allow any player to use it.
+All spells should have a level attribute. To be able to learn or cast the spell, the player needs an intelligence plus magic bonus equal to or greater than twice the level of the spell. Set the level to zero to allow any player to use it.
+
+For our tutorial game, we will therefore go to the player object, and on the _Attributes_ tab, add a new integer attribute called "intelligence" and set it to 10.
 
 For any spell, you can choose to set it to be single use. When the player casts it, the spell is destroyed and cannot be used again.
 
 
 ## Attack Spells
 
-Attack spells are easy. Select "Attack Spell" from the list, assign an element and a level. As with swords, the element list will include every object in the game.
+Attack spells are easy. We will create a _Fireball_ spell. Create the object as normal, then on the _Combat_ tab select "Attack Spell" from the list. Assign an element and a level. As with swords and monsters, the element list will include every object in the game. For _Fireball_ we obviously need "Fire". Set the level to 4.
 
-> Fire and frost
-
-> Law and chaos
-
-> Divine and necrotic
-
-> Rainbow and shadow
-
-Note that attack spells will affect every creature in the current location except the player; doing damage equal to 1.5 times the spell level. Creatures associated with the opposed element will take four times the normal damage, whilst creatures associated with the element will take zero damage.
+Note that attack spells will affect every creature in the current location except the player; doing damage equal to 1.5 times the spell level, so 6 hit points for this spell. Creatures associated with the opposed element will take four times the normal damage, whilst creatures associated with the element will take zero damage.
 
 You can change the way the damage is calculated by setting the `elementaldamage` attribute of the `game` object. This should be set to 100 times the damage multiplier (so the default is 150).
+
+Go into the game, and get the spell, LEARN it, then CAST it in the room with the goblins.
 
 
 ## Banishing Spells
