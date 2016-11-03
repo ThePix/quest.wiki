@@ -110,60 +110,6 @@ player.armourbonus = player.armourbonus - 2
 
 If you use ConvLib.aslx to handle conversations, you have the infrastructure for a _Talk To Animals_ spell built in. The _Conversation_ tab has a box to tick if a character is an animal. In the scripts of the spell, you just need to set `player.talktoanimals` to `true` in the first, and back to `false` in the second.
 
-### Shape-changing
+## Next...
 
-Nevermind talking to animals, perhaps the spell transforms the player into an animal!
-
-Give the spell a status, perhaps "Wolfform". The people in the world can use `player.status` to decide if they want to talk or not. Perhaps you could check `player.status` to see if the player can get through certain doors.
-
-When the player takes the form of a wolf, all her things will fall to the ground. To make this happen, tick the "Cannot hold anything during attack". You can also create a special weapon to use when the player attacks in this form; like us suppose we call it "wolfbite". This is done such like a sword, but should be placed somewhere the player will never get to. You can then select "wolfbite" from the Special attack list.
-
-You might want to create scripts to describe the transformation process.
-
-## Instant Spells
-
-Instant spells happen instantly, obvious, like the attack spell and banishing spell. This option allows you to configure any such spell.
-
-### Cancel Spell
-
-On-going spells last until another spell is cast, but you can terminate a spell earlier with the _Cancel_ spell. This is the easiest instant spell, as it has no script!
-
-### Unlock
-
-The player can use this to unlock any exit in the room (so use carefully!). Here is the script:
-```
-flag = False
-foreach (ex, ScopeExits ()) {
-  if (GetBoolean (ex, "locked") and (Instr(ex.name, "guard") = 0)) {
-    ex.locked = False
-    flag = True
-    msg ("...The door " + ex.alias + " magically unlocks!")
-  }
-}
-if (not flag) {
-  msg ("...There were no doors locked")
-}
-``` 
-### Mark, Teleport and Returning
-
-This is a set of spells to magically move the player. The _Mark_ spell just saves the current room as the destination for a future teleport.
-```
-player.teleportdestination = player.parent
-```
-The _Teleport_ spell moves the player instantly to he marked location:
-```
-if (not HasObject(player, "teleportdestination")) {
-  msg ("You need to cast <i>Mark</i> to set a destination for <i>Teleport</i>.")
-}
-else if (player.parent = player.teleportdestination) {
-  Print ("You feel as though you are being turned inside out, suddenly you are... in the same place.")
-}
-else {
-  Print ("You feel as though you are being turned inside out, suddenly you are elsewhere...")
-  player.parent = player.teleportdestination)
-}
-```
-While _Returning_ takes the player to a specific location.
-```
-player.parent = temple_courtyard
-```
+In the [next part](https://github.com/ThePix/quest/wiki/CombatLib-Part-08:-More-Magic), we will create a spell to transform the player into a wolf, and then look at some instant effect spells.
