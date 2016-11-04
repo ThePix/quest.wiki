@@ -58,7 +58,7 @@ It is faster when you are debugging too!
 
 Obviously in your game you should put in your own defaults.
 
-## Commutating with Quest
+## Communicating with Quest
 
 The next step is to get the data into your game. As with the buttons, this will be done with the special JavaScript function `ASLEvent`, which is provided by Quest. A complication here is that that can only take two paramters; the name of the Quest function to use, and a string. Either we need to use it numerous times, once for each value, or use it once but send it all the data in a single string. We will be doing the latter.
 
