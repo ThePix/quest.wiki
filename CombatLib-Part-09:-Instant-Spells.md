@@ -91,4 +91,4 @@ You can have instant spells do anything you like, but you may need to think abou
 
 ## Next...
 
-In the [next part]() we will look at magic items.
+In the [next part](https://github.com/ThePix/quest/wiki/CombatLib-Part-10:-Magic-Items) we will look at magic items.
