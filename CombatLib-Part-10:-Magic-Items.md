@@ -39,4 +39,4 @@ You can have the player unable to hold anything for the duration of the effect, 
 
 ## Next...
 
-In the [next part]() we will look at ..?
+In the [next part](https://github.com/ThePix/quest/wiki/CombatLib-Part-11:-Character-Creation) we will look at the character creation process.
