@@ -16,7 +16,7 @@ The basic point of character creation is to assign values to the four primary at
 
 > Player can assign points to the attributes
 
-I prefer the last option. It gives the most flexibility, but is fairest too - there is no point in the player restarting the game twenty times trying to get the best attributes she can.
+For any system that involves randomly generated attributes there is the distinct possibility the player will just restart the game every time she gets a poor or average character generated. I therefore prefer the last option, as it is not at all random, but gives the most flexibility, and this page will look at how to handle that, though you can put in your own system of course.
 
 ## Simple
 
