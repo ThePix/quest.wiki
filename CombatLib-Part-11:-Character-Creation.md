@@ -1,6 +1,6 @@
 This continues from [this page](https://github.com/ThePix/quest/wiki/CombatLib-Part-10:-Magic-Items), and assumes you have installed the libraries in your game, have some basic equipment, three goblins and some simple spells in your game.
 
-In this part we will look at how to handle character creation and levelling.
+In this part we will look at how to handle character creation and leveling.
 
 ## Considerations
 
@@ -187,5 +187,7 @@ The simple way to handle leveling is to allow the player to raise a single attri
   LevelUp
 ```
 
+## Next...
 
+In the [next part](https://github.com/ThePix/quest/wiki/CombatLib-Part-12:-More-on-Weapons) we will look at some more esoteric options for weapons.
 
