@@ -107,3 +107,13 @@ If you do use it, you need to also remember to call it whenever the player's sta
 ### `MakeMeDead (object monster)`
 
 This is called when the monster dies, and you could use it to update the user interface to highlight that.
+
+## Commands
+
+These help commands should be overridden to make them specific to your game:
+
+> credits
+
+> hints
+
+> version
