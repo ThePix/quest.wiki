@@ -1,0 +1,1 @@
+This continues from [this page](https://github.com/ThePix/quest/wiki/CombatLib-Part-12:-Crafting-Blade-Venoms-and-Potions), and assumes you have installed the libraries in your game, have some basic equipment, three goblins and some simple spells in your game.
