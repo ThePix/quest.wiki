@@ -189,5 +189,5 @@ The simple way to handle leveling is to allow the player to raise a single attri
 
 ## Next...
 
-In the [next part](https://github.com/ThePix/quest/wiki/CombatLib-Part-11:-Crafting-Blade-Venoms-and-Potions) we will look at some more esoteric options for weapons.
+In the [next part](https://github.com/ThePix/quest/wiki/CombatLib-Part-12:-Crafting-Blade-Venoms-and-Potions) we will look at some more esoteric options for weapons.
 
