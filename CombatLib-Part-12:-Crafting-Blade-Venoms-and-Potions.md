@@ -57,3 +57,7 @@ else {
 You will notice this is almost the same as the `brew` script for the venom, except this one clones a healing potion. In a real game you should give it a unique set of ingredients. You will also need to create a healing potion somewhere that the player cannot get to so that there is a prototype that can be cloned; it must be called "healing potion" (create a healing potion by selecting "Healing potion" on the _Combat_ tab).
 
 Obviously you can do this for any potion; just create a prototype, and reference that in the script.
+
+## Next
+
+In the [next part](https://github.com/ThePix/quest/wiki/CombatLib-Part-13:-Friend-or-Foe%3F) we will look at friends and foes...
