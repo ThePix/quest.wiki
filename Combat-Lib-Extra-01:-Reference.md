@@ -71,8 +71,34 @@ Change these to do something different in your game.
 
 ### `OkayToLearn (object spell)`
 
-This will be called when the player tries to learn a spell, and must return a Boolean. If it return true, the spell can be learnt, if false it cannot. You should give a message saying why not in the latter case.
+This will be called when the player tries to learn a spell, and must return a Boolean. If it returns true, the spell can be learnt, if false it cannot. You should give a message saying why not in the latter case.
 
+This could be used to limit the player to a certain number of spells. For instance:
+```
+if (player.intelligence <= ListCount(GetDirectChildren(spells_known))) {
+  msg("You do not have the intelligence to learn another spell.")
+  return (false)
+}
+else {
+  return (true)
+}
+```
+
+### `OkayToCast (object spell)`
+
+This will be called when the player tries to cast a spell, and must return a Boolean. If it retursn true, the spell can be cast, if false it cannot. You should give a message saying why not in the latter case.
+
+You could use this to check if the player has enough power points or mana to cast a spell. Note that this is the last check, so it would be safe to also reduce the player's mana in the same function.
+```
+if (player.mana < spell.level) {
+  msg("You do not have enough mana for that spell.")
+  return (false)
+}
+else {
+  player.mana = player.mana - spell.level
+  return (true)
+}
+```
 
 ### 'DisplayMoney (int money)'
 
