@@ -1,7 +1,3 @@
-On [this page](https://github.com/ThePix/quest/wiki/RPG-Part-02:-Game-Design) I discussed some of the design considerations for making an RPG-style game. On this page I will look at how I addressed them in CombatLib, and the basics of using CombatLib in your own game.
-
-NOTE: _This is a work in progress, and while I write the tutorials, CombatLib may be subject to change._
-
 CombatLib can be downloaded here:
 
 You will also need these libraries:
