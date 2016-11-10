@@ -10,7 +10,7 @@ All spells should have a level attribute. To be able to learn or cast the spell,
 
 For our tutorial game, we will therefore go to the player object, and on the _Attributes_ tab, add a new integer attribute called "intelligence" and set it to 10.
 
-For any spell, you can choose to set it to be single use. When the player casts it, the spell is destroyed and cannot be used again.
+For any spell, you can choose to set it to be single use. When the player casts it, the spell is destroyed and cannot be used again. This allows you to change the magic system into "[Vancian Magic](https://github.com/ThePix/quest/wiki/Combat-Lib-Extra-02:-Vancian-Magic)" or "fire-and-forget".
 
 Spells the player knows are stored in a location called `spells_known`. The player can see a list of those spells by typing SPELLS.
 
