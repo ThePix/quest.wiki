@@ -60,6 +60,14 @@ More on ClothingLib [here](https://github.com/ThePix/quest/wiki/Clothing-Library
 
 If you go in to the game, you should be able to use the STATUS command to see your current status, and the figures should changed when you wear armour, and equip a sword and shield.
 
+## Ranged Weapons
+
+CombatLib does not handle ranged weapons any differently to melee weapons, and the reason for this is that I cannot think of a good way to handle them. The issue is that position is far more important for ranged weapons, when shooting across a huge field should be more difficult than shooting someone in a broom cupboard with you, where the player and her foes should have the option of taking cover, if cover is available, where you should be able to shoot from one location to another. The only support CombatLib does offer is with ammo.
+
+### Ammo
+
+If you set an integer attribute on a weapon called "ammo", the player will be unable to use the weapon when its value is zero or less.
+
 
 ## Next...
 
