@@ -13,8 +13,8 @@ female (Boolean)
 status (string)
 equipped (object)
 shield (object or null)
+currentspell (object or null)
 hitpoints
-currentspell (object)
 defence
 armour10
 money
@@ -41,6 +41,8 @@ Check the "dead" attribute of a monster to see if it is dead. To kill a monster,
 ```
 Current health is stored in "hitpoints", as with the player. Its original value will be in "fullhits", but note this will only exist after the monster has lost some hits.
 ```
+dead (boolean)
+target (object or null)
 hitpoints
 defence
 level
