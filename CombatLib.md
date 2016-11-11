@@ -1,6 +1,6 @@
 On [this page](https://github.com/ThePix/quest/wiki/RPG-Part-02:-Game-Design) I discussed some of the design considerations for making an RPG-style game. One approach is to use CombatLib, a library of types and functions where most of the hard work is done for you. Even a ready-built library is not trivial as there is a lot in it, and this series of pages will walk you through the process.
 
-NOTE: _This is a work in progress, and while I write the tutorials, CombatLib may be subject to change._
+This is the library used in my own game, [Deeper](http://textadventures.co.uk/games/view/em15b32xd0o-y-ysvgrtcg/deeper); take a look if you want to see how combat will play out.
 
 1 [Introduction](https://github.com/ThePix/quest/wiki/CombatLib-Part-01:-Introduction)
 
@@ -32,3 +32,5 @@ NOTE: _This is a work in progress, and while I write the tutorials, CombatLib ma
 [Reference](https://github.com/ThePix/quest/wiki/Combat-Lib-Extra-01:-Reference)
 
 [Vancian Magic](https://github.com/ThePix/quest/wiki/Combat-Lib-Extra-02:-Vancian-Magic)
+
+You can download a demon [here](https://github.com/ThePix/quest/blob/master/combat_test.aslx), but you will need all the library files as described in [Part 1](https://github.com/ThePix/quest/wiki/CombatLib-Part-01:-Introduction). This includes 20 spells, over 40 weapons and over 100 monsters.
