@@ -3,10 +3,20 @@ This continues from [this page](https://github.com/ThePix/quest/wiki/CombatLib-P
 In this part we will equip the player.
 
 
+## Merchandise
+
+Let us start with merchandise, because it is the easiest. Merchandise is anything in the game world that can be bought and sold, but has no use in the game. Stuff the player can pick up and sell, but do nothing else with.
+
+So let us create a silver goblet. Create a new object, give it a suitable name, then go to the _Combat_ tab. Click on the `Type` drop-down list and you will see a host of options that you can now create for your game.  Select "Merchandise" right at the bottom and the option for merchandise will appear. Set the cost of the goblet.
+
+This attribute will also appear for many of the other options, by the way.
+
+Go into the game, and you should see the goblet there, and be able to pick it up. Okay, not too impressive yet, but it is a start...
+
+
 ## Shield
 
 Shields are easy. Create a new object and go to the _Combat_ tab.  Select "Shield" and the options for shield will appear. Besides cost, there is just "Protection", which is the bonus to the player's defence when the shield is equipped. I suggest 1 for a small shield, up to 3 for a large shield.
-
 
 
 ## Weapon
