@@ -2,6 +2,8 @@ On [this page](https://github.com/ThePix/quest/wiki/RPG-Part-02:-Game-Design) I 
 
 This is the library used in my own game, [Deeper](http://textadventures.co.uk/games/view/em15b32xd0o-y-ysvgrtcg/deeper); take a look if you want to see how combat will play out.
 
+### Tutorial
+
 1 [Introduction](https://github.com/ThePix/quest/wiki/CombatLib-Part-01:-Introduction)
 
 2 [Weapons, Shields and Armour](https://github.com/ThePix/quest/wiki/CombatLib-Part-02:-Weapons,-Shields-and-Armour)
@@ -28,9 +30,10 @@ This is the library used in my own game, [Deeper](http://textadventures.co.uk/ga
 
 13 [Friend or Foe?](https://github.com/ThePix/quest/wiki/CombatLib-Part-13:-Friend-or-Foe%3F)
 
+### Appendices
 
-[Reference](https://github.com/ThePix/quest/wiki/Combat-Lib-Extra-01:-Reference)
+[Reference](https://github.com/ThePix/quest/wiki/CombatLib-Extra-01:-Reference)
 
-[Vancian Magic](https://github.com/ThePix/quest/wiki/Combat-Lib-Extra-02:-Vancian-Magic)
+[Vancian Magic](https://github.com/ThePix/quest/wiki/CombatLib-Extra-02:-Vancian-Magic)
 
-You can download a demon [here](https://github.com/ThePix/quest/blob/master/combat_test.aslx), but you will need all the library files as described in [Part 1](https://github.com/ThePix/quest/wiki/CombatLib-Part-01:-Introduction). This includes 20 spells, over 40 weapons and over 100 monsters.
+You can download a demo [here](https://github.com/ThePix/quest/blob/master/combat_test.aslx), but you will need all the library files as described in [Part 1](https://github.com/ThePix/quest/wiki/CombatLib-Part-01:-Introduction). This includes 20 spells, over 40 weapons and over 100 monsters.
