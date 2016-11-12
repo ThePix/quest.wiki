@@ -32,6 +32,8 @@ Actually, it does not unlock all doors. Those that are guarded will still be loc
 
 ### Mark, Teleport and Returning
 
+NOTE: _Moving the player to rooms not linked by an exit when the map is displayed will cause an error. These spells should only be used if yiu do not use the map feature._
+
 This is a set of spells to magically move the player. The are all created as before, but with different scripts pasted in.
 
 The _Mark_ spell just saves the current room as the destination for a future teleport.
