@@ -65,3 +65,5 @@ For once, the on-line editor wins when it comes to spell-checking, as long as yo
 If off-line, one technique is to open the source code in a text editor that has a spell-checker, such as _Notepad++_ (which can be downloaded for free). The source code can look intimidating, and you need to be careful only to correct text that will be seen, not code or XML. With Notepad++ you can set the language to XML, which will help.
 
 Before doing this, it is best to quit Quest altogether, and then create a back-up of your file.
+
+More on spell checking [here](https://github.com/ThePix/quest/wiki/Spell-Checking).
