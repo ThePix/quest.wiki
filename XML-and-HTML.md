@@ -70,3 +70,39 @@ By default elements that hold Quest attributes are strings, but the type attribu
 HTML is the mark-up language used on web pages to control how a browser will display the page.
 
 Like XML, HTML is derived from SGML, a markup language developed 30 years ago, and uses the same scheme of tags. There are differences, but recent versions of HTML have become more XML like, and the differences are not worth discussing here. If you follow the rules for XML when writing HTML you will a step ahead of the game.
+
+### Simple Formatting
+
+HTML has some tags to display text in bold, underline or italic:
+```
+HTML has some tags to display text in <b>bold</b>, <u>underline</u> or <i>italic</i>.
+Also <strike>strike-through</strike>.
+And <b><i>combinations</i></b> too, but remember they have to nest!
+```
+
+### Line breaks
+
+HTML ignores line breaks and collapses all white space (spaces, tabs and returns) into a single space. If you want to have a line break, use the `<br/>` element. As with XML, the slash indicates this is an empty element (no content, no end tag). In fact HTML is not as strict as XML, and `<br>` will work too.
+
+That said, where possible I would recommend breaking paragraphs into separate `msg` statement in your code, and let Quest add the line breaks for you.
+
+### More style options
+
+For more involved styling, you are better using CSS. This can be associatedwith a section of HTML using `span` and `div` elements. Use `span` for a section within a single line, and use `div` for a section that includes several sections.
+
+Whichever you use, give it a `style` attribute, and use CSS as the value. Here is an example that sets both the foreground and background colour. Note that CSS attributes take a colon between the name and the value, and each pair is separated by a semi-colon (and the US spelling of "color").
+```
+How to do <span style="color:white;background-color:black">reverse video</span>.
+```
+CSS offers a huge range of options, see [here](http://www.w3schools.com/cssref/) for example. It can be quite fussy in the values allowed.
+
+### CDATA
+
+HTML is not compatible with XML. If you have HTML in your strings or scripts, Quest will get confused when opening your file, will try to interpret the HTML as XML, and throw an error. The solution is to put the HTML (and any test with a `<` in it) inside a CDATA section. A CDATA section is just something tagged as not XML.
+
+Generally Quest does this for you. If you are coding directly in the XML, perhaps in a library, you need to start and end the text with `<![CDATA[` and `]]>` respectively. For example:
+```
+  <take type="script"><![CDATA[
+    msg("You can't take <i>that</i>!")
+  ]]></take>
+```
