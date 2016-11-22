@@ -115,6 +115,7 @@ This will give a background that fades from colour1 at the top to colour2 at the
   JS.eval ("$('body').css('background-image', '-webkit-linear-gradient(top,  " + colour1 + ", " + colour2 + ")');")
   JS.eval ("$('body').css('background-attachment', 'fixed');")
   JS.eval ("$('body').css('background-position', 'left bottom');")
+```
 
 ## Easier attribute setting
 
