@@ -1,4 +1,4 @@
-## The "Continue" link and Saved text
+## The "Continue" link and "Saved" text
 
 You can change in the colour of hyperlinks on the Display tab of the game object, but it does not affect the "Continue" message when the game waits for the player to press a button, because that is actually part of the command line, not the output text. However, you can change it with JQuery, like this:
 ```
@@ -86,6 +86,13 @@ These lines of code will turn the grid/map on and off respectively in game.
 ```
   JS.eval ("$('#gridPanel').css('display', 'block')")
   JS.eval ("$('#gridPanel').css('display', 'none')")
+```
+
+## Moving the screen to the bottom
+
+Sometimes when you dislay something on the screen, Quest fails to scroll down for. You can force that with this:
+```
+  JS.scrollToEnd()
 ```
 
 ## Sticking the command bar to the bottom of the screen.
