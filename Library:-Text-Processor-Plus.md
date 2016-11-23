@@ -15,11 +15,19 @@ Note that you cannot have additional text processor commands inside an `either` 
 
 ## `either` and `or` error handling
 
-The `either` and `or` directives allow you to compare two values. Occasionally things go wrong, and one of those values may not be what you were expecting; perhaps an attribute has not been set or is a string. With this library in place, you will get an error that states what the problem is and where it is, rather than this, which is not helpful at all!
-```
-Error running script: Error evaluating expression 'ToDouble(ToString(value)) <= ToDouble(rhs)': Input string was not in a correct format.
-```
+The `either` and `or` directives allow you to compare two values. Occasionally things go wrong, and one of those values may not be what you were expecting; perhaps an attribute has not been set or is a string. With this library in place, the system handles missing attributes smoothly, and even allows you to check for null.
 
+In these examples, `player.home` does not exist (or is set to `null` - in Quest that is the same thing).
+```
+  You head off{if player.home=castle:, back to the castle}.
+  You wonder where to go{if player.home=null:, now you have no home}.
+```
+The player will see:
+```
+  You head off.
+  You wonder where to go, now you have no home.
+```
+For equality operators, like '<' and '>=', you will get an error message if one side does not work out to a number. However, unlike the original version, the error will tell you what the problem is!
 
 ## `eval`
 
