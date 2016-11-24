@@ -145,6 +145,8 @@ NOTE: _You can experiment with this on-line, but as the_ InitUserInterface _func
 
 [Advanced UI Part 04: Dialogue Panels](https://github.com/ThePix/quest/wiki/Advanced-UI-Part-04:-Dialogue-Panels): Adding a dialogue panel suitable for character creation to your game.
 
+[Advanced UI Part 05: Enhanced Compass Pane](https://github.com/ThePix/quest/wiki/Advanced-UI-Part-05:-Enhanced-Compass-Pane): Instead of putting buttons in a new pane, add them to the compass pane!
+
 ## <a name="images"></a>Images
 
 [Images Part 01: Basic techniques](https://github.com/ThePix/quest/wiki/Images-Part-01:-Basic-techniques): Aligning images, transparency, overlapping...
