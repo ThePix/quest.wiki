@@ -1,6 +1,6 @@
 Note: _The on-line editor seems to have problems with complicated regex code, and will likely get confused and throw an error when you try to paste in this code, so this may be restricted to the off-line editor._
 
-Sometimes when you are testing your game it is useful to be able quickly get to a certain room, get an object or variously change the game state, withut having to go through the whole game, no matter how cool it is.
+Sometimes when you are testing your game it is useful to be able quickly get to a certain room, get an object or variously change the game state, without having to go through the whole game, no matter how cool it is.
 
 Here is a CHEAT command that will do all that! Just remember to delete it from your game before release.
 
@@ -49,11 +49,15 @@ switch (LCase(text1)) {
 ```
 Now you can do:
 
-CHEAT MOVE My bedroom
-CHEAT GET lantern
-CHEAT SET player.health=60
-CHEAT SET Mary.parent = lounge
-CHEAT SET bronze sword.inventoryverbs = Split("Lookat;Drop;Destroy", ";")
+> CHEAT MOVE My bedroom
+
+> CHEAT GET lantern
+
+> CHEAT SET player.health=60
+
+> CHEAT SET Mary.parent = lounge
+
+> CHEAT SET bronze sword.inventoryverbs = Split("Lookat;Drop;Destroy", ";")
 
 So the first one moves you to another room, the second puts an item in your inventory, the third sets an attribute just as in normal Quest code.
 
