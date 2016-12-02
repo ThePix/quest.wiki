@@ -1,5 +1,4 @@
-Note: _This is currently under construction. The library is good, as far as I know, but these instructions may require some work yet._
-
+Note: _This is only usable off-line as custom libraries are not allowed in the on-line editor._
 
 Sometimes the existing save game mechanism is not what you want; perhaps you want a system that preserves saved game across updates to the game.
 
