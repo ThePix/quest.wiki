@@ -118,7 +118,9 @@ NOTE: _If using the on-line editor you will be unable to add custom libraries._
 
 [TextProcessorPlus](https://github.com/ThePix/quest/wiki/Library:-Text-Processor-Plus): Added functionality for the built-in text processor, including colour, popups and support for clothing.
 
-[CombatLib](https://github.com/ThePix/quest/wiki/CombatLib): A comprehensive library for magic and melee in a fantasy RPG. A sereies of tutorials will take you through how to create your own monsters, spells and equipment.
+[CombatLib](https://github.com/ThePix/quest/wiki/CombatLib): A comprehensive library for magic and melee in a fantasy RPG. A series of tutorials will take you through how to create your own monsters, spells and equipment.
+
+[Save and Load](https://github.com/ThePix/quest/wiki/Save-and-Load-Library): An alternative save/load system.
 
 
 ## <a name="ui"></a>The User Interface (UI)
