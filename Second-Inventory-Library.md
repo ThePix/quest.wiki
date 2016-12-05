@@ -1,10 +1,13 @@
 Let us suppose you want to give the player a spell book, and this will appear on the right hand side as a second inventory panel, listing the spells known. How would you go about that?
 
 The library code was originally written by Jay Nabonne on a 
-[forum post](http://textadventures.co.uk/forum/samples/topic/3789/adding-a-second-inventory-object-pane). I have updated it slightly and this tutorial is for that updated file. I am awaiting permission from Jay to upload it; he only visits the forum occasionally. This document refers to the unavailable library file, so is not much help as yet!
+[forum post](http://textadventures.co.uk/forum/samples/topic/3789/adding-a-second-inventory-object-pane). I have updated it slightly and this tutorial is for that updated file. 
 
+[Library](https://github.com/ThePix/quest/blob/master/InvPane2.aslx)
 
 ## Basic Set-up
+
+First [add the library](https://github.com/ThePix/quest/wiki/Using-Libraries) to your game.
 
 We need somewhere to store the spells, so create a new room, called "Spell book". Add a couple of objects to it; these will be the spells. This is just about making them appear in the second inventory, so we will do nothing more with them.
 
