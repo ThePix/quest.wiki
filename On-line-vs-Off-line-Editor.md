@@ -15,7 +15,9 @@ The attributes tab allows you to readily set attributes, status attributes and t
 
 ## Attributes
 
-Everything you set for an object or room is an attribute. The built-in ones are text field, tick boxes, etc. on each tab, but you can set as many other as you like. Off-line you can do that on the Attributes tab. On-line, there is no Attributes tab; you will need to set them the start script of the game object. It is certainly doable, but will become more of a pain as your game grows and your game script gets bigger and bigger. You will not be able to add scripts this way (as far as I know).
+Everything you set for an object or room is an attribute. The built-in ones are text field, tick boxes, etc. on each tab, but you can set as many other as you like. Off-line you can do that on the Attributes tab. On-line, there is no Attributes tab; you will need to set them the start script of the game object. It is certainly doable, but will become more of a pain as your game grows and your game script gets bigger and bigger.
+
+To add scripts, you can use the `=>` operator.
 
 
 ## Status Attributes
@@ -31,7 +33,7 @@ There is a corresponding dictionary for attributes on the game object.
 
 ## Types
 
-You cannot create custom types on-line. Even if you could, the absence of the Attributes tab means you could not assignthem to objects.
+You cannot create custom types on-line. Even if you could, the absence of the Attributes tab means you could not assign them to objects.
 
 The work-around is to not use types, and most people do not, even with the off-line editor. Personally, I would not be without them.
 
