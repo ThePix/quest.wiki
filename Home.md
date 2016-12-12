@@ -89,7 +89,9 @@ How to set up specific systems for your game.
 
 [Ask a Question](https://github.com/ThePix/quest/wiki/Ask-a-Question): How to the player an open-ended question, such a riddle.
 
-[More Options for DROP](https://github.com/ThePix/quest/wiki/More-Options-For-DROP): Dropping items in some locations could result in them ending up elswwhere.
+[More Options for DROP](https://github.com/ThePix/quest/wiki/More-Options-For-DROP): Dropping items in some locations could result in them ending up elsewhere.
+
+[Enhanced Wait](https://github.com/ThePix/quest/wiki/Enhanced-Waiting): Allow the player to wait an arbirary number of turns, but interrupt the waiting if necessary.
 
 [Cheating](https://github.com/ThePix/quest/wiki/Cheating): Creating a CHEAT command to make debugging easier.
 
