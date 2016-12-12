@@ -108,7 +108,9 @@ A lot of regex options start with a backslash, and this is a bit of a problem, b
 ```
 msg("Here is a single backslash: \\")
 ```
-If you want to use any regex option that has a backslash you need to remember to use two! An important use of backslashes is to match against a character that has some special meaning. For example, to match a question mark, the standard way is to use `\?`. In quest you will need to use `\\?`.
+If you want to use any regex option that has a backslash _in your code_ you need to remember to use two! An important use of backslashes is to match against a character that has some special meaning. For example, to match a question mark, the standard way is to use `\?`. In quest you will need to use `\\?`.
+
+However, for pattern-matching _in a command_, you do not need the extra backslash.
 
 So what can we put into a regular expression? There is a variety of options allowing you to specify your template as broadly or as narrowly as you want.
 
@@ -182,4 +184,4 @@ att = StringDictionaryItem(dict, "attribute")
 value = Eval(StringDictionaryItem(dict, "value"))
 set (obj, att, value)
 ```
-Note: _The on-line editor seems to have problems with complicated regex code, and will likely get confused and throw an error at the first line above, so this may be restricted t the off-line editor._
+Note: _The on-line editor seems to have problems with complicated regex code, and will likely get confused and throw an error at the first line above, so this may be restricted to the off-line editor._
