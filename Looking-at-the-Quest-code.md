@@ -51,3 +51,7 @@ A bit of research reveals `IsLoadingChanged` has been removed from the current v
 Do _Test - Run_ to run the unit tests; for me it said all 85 passed.
 
 Then press F5 to start the editor up, loaded a simple game, and run it.
+
+## What does what?
+
+See [here](http://docs.textadventures.co.uk/quest/developers.html)
