@@ -1,14 +1,18 @@
-## The "Continue" link and "Saved" text
+## The "Continue" link
 
 You can change in the colour of hyperlinks on the Display tab of the game object, but it does not affect the "Continue" message when the game waits for the player to press a button, because that is actually part of the command line, not the output text. However, you can change it with JQuery, like this:
 ```
   JS.eval ("$('#txtCommandDiv a').css('color', 'orange');")
 ```
-The message that says the game is saved is also odd. It prints in the foreground colour set on the _Display_ tab of the game object (and there is no way to change that colour through JQuery/CSS as it has no class or ID).
 
-We can change the other CSS attributes by changing the attributes of the containing DIV, divOutput (this will, in a sense, affect all output, as everything goes inside divOutput, but generally other output is later modified). This example will make the saved message appear in the same font as the default:
+## The "Saved" text
+
+The message that says the game is saved is also odd, in that is has no ID so cannot be changed through JQuery/CSS. The off-line version will set it to be the current default colour, but nothing else, while the on-line version will not even do that.
+
+The solution is to change the style of a container element, however, even that is problematic as they may not exist yet when 'InitUserInterface' fires, so I suggest setting style properties on the body element (this is not an id, so has no # before it.
 ```
-  JS.eval ("$('#divOutput').css('font-family', 'georgia,serif');")
+  JS.eval ("$('body').css('color', 'orange');")
+  JS.eval ("$('body').css('font-family', 'georgia,serif');")
 ```
 
 ## Reordering the Panes
