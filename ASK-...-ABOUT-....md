@@ -6,7 +6,7 @@ Interactive fiction has broadly three ways for the player to talk to NPCs.
 
 > ASK ... ABOUT ...
 
-If you want to use TALK TO/SPEAK TO and are using the off-lione editor, you might want to look at the ConvLib. However, this page is about using ASK.
+If you want to use TALK TO/SPEAK TO and are using the off-line editor, you might want to look at the [ConvLib](https://github.com/ThePix/quest/wiki/Conversations:-Library). However, this page is about using ASK.
 
 This is something built in to Quest, but it does need to be turned on. On the _Features_ tab of the game object, tick the "Ask/Tell" box. You should now find there is an _Ask/Tell_ tab for the objects in your game.
 
