@@ -81,6 +81,8 @@ How to set up specific systems for your game.
 
 [Keeping Score](https://github.com/ThePix/quest/wiki/Keeping-Score): How to keep score (and learn about status attributes too).
 
+[ASK ... ABOUT ...](https://github.com/ThePix/quest/wiki/ASK-...-ABOUT-...): Using and enhancing the built-in ASK command.
+
 [Transit System](https://github.com/ThePix/quest/wiki/Transit-System): A simple way to move the player to different zones.
 
 [Keeping a Journal](https://github.com/ThePix/quest/wiki/Keeping-a-Journal): How to give the player a journal that both she and the game can write in.
