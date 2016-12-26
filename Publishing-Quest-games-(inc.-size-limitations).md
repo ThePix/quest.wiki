@@ -56,6 +56,10 @@ Beta-testing is getting other people to play your game so bugs and typos can be 
 
 You can upload a game to Text Adventures in the normal way for beta-testing, but keep its visibility to private. If working on-line, there is a "Publish Update" button in your list of games, allowing you to publish updates during the testing process. If working off-line, there is an "Upload a new file" link on the _Edit_ page.
 
+One thing you _must_check is saving the game. For some reason when you save, Quest does a particularly thorough check of the game code, and the save will fail if it finds an error (on-line it will not tell you it has failed, by the way, it will just not do anything). Do not release your game until it will successfully save.
+
+You should also ensure the UI looks the same when you load a saved game.
+
 When it is ready for release, go to "View/Edit Game Listing", and change the visibility to public. Remember to thank your beta-testers.
 
 ## Spell checking
