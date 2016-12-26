@@ -17,12 +17,12 @@ The attributes tab allows you to readily set attributes, status attributes and t
 
 Everything you set for an object or room is an attribute. The built-in ones are text field, tick boxes, etc. on each tab, but you can set as many other as you like. Off-line you can do that on the Attributes tab. On-line, there is no Attributes tab; you will need to set them the start script of the game object. It is certainly doable, but will become more of a pain as your game grows and your game script gets bigger and bigger.
 
-To add scripts, you can use the `=>` operator.
+To add scripts, you can use the `->` operator.
 
 
 ## Status Attributes
 
-Status attributes are the attributies whose values appear in a box on the right side during the game. They can be set up very easily off-line, using the Attributes tab. If you are on-line, you will need to create the dictionary yourself, and then add the attributes to it. Here is an example:
+Status attributes are the attributes whose values appear in a box on the right side during the game. They can be set up very easily off-line, using the Attributes tab. If you are on-line, you will need to create the dictionary yourself, and then add the attributes to it. Here is an example:
 ```
   player.strength = 2
   player.statusattributes = NewStringDictionary()
@@ -48,13 +48,13 @@ You cannot add new libraries to your game on-line. As a creator of libraries, I 
 With the online editor, you can see a code view for individual scripts, but not for the whole game. Seeing the whole code is useful when creating custom types and custom libraries, neither of which you can do anyway. Other than that, it is a good way to mess up your code, so really this is not a drawback.
 
 
-## No Overriding Functions and Commands
+## No Overriding Functions (and Commands?)
 
 Overriding is replacing one thing with some with the same name, but a different script. Not a problem for commands, give it a different name, but the same matching pattern
 
-This is, however, a big deal for functions. You may not find you want to do it that often, but one function that is designed to be overridden in InitUserInterface. By default is does nothing, but it can be changed to modify the user interface.
+This is, however, a big deal for functions. You may not find you want to do it that often, but one function that is designed to be overridden in `InitUserInterface`. By default is does nothing, but it can be changed to modify the user interface.
 
-You might think putting all your fancy formatting code in the start script would be a work around, but that only gets appeared when the game starts. If the screen is cleared or the player loads a saved game, none of that formatting will get applied.
+You might think putting all your fancy formatting code in the start script would be a work around, but that only gets applied when the game starts. If the the player loads a saved game, none of that formatting will get applied.
 
 
 ## No Walk-Throughs
