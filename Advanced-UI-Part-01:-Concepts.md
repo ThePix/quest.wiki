@@ -71,7 +71,7 @@ The `JS.addText` is used by both `OutputTextRaw` and `OutputTextRawNoBr`. Both a
 ```
     <span style="font-family:Playball;color:Maroon;font-size:12pt;"> </span><br>
 ```
-We also have `OutputText` and 'OutputTextNoBr`, which use the text processor to modify the text, before calling `OutputTextRaw` and `OutputTextRawNoBr` respectively.
+We also have `OutputText` and `OutputTextNoBr`, which use the text processor to modify the text, before calling `OutputTextRaw` and `OutputTextRawNoBr` respectively.
 
 Finally we have `msg`, which, as far as I know, just calls `OutputText`. The `msg` command is a holdover from the original Quest 5.0, which did not use JavaScript, and is kept for backwards compatibility.
 
