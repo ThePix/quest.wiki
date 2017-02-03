@@ -31,16 +31,21 @@ Status attributes are the attributes whose values appear in a box on the right s
 There is a corresponding dictionary for attributes on the game object.
 
 
+## Verb Definitions
+
+You may not realise it, but there are verb objects as well as verb attributes. The verb objects define how the verb works; what synonyms can be used, the response when an object is not recognised. This gets done automatically in both versions, but in the off-line version, you can edit them later. Very important if you make a mistake!
+
+
 ## Types
 
 You cannot create custom types on-line. Even if you could, the absence of the Attributes tab means you could not assign them to objects.
 
-The work-around is to not use types, and most people do not, even with the off-line editor. Personally, I would not be without them.
+The work-around is to not use types, and most people do not, even with the off-line editor.
 
 
 ## No Libraries
 
-You cannot add new libraries to your game on-line. As a creator of libraries, I think that is a big draw back. If the library is just functions and commands, you can copy each of them into your game file, but most (possibly all) have custom types, so that is not going to work. This is a big problem.
+You cannot add new libraries to your game on-line. As a creator of libraries, I think that is a big draw back. If the library is just functions and commands, you can copy each of them into your game file, but most (possibly all) have custom types, so that is not going to work.
 
 
 ## No Full Code View
@@ -66,4 +71,4 @@ The walk-through facility offers a quickly way to get through the first half of 
 
 In the off-line editor, you can type anything into the alias box of an exit, rather than selecting a compass direction. The exit will then appear in the object list, and can be clicked on to take the player to the exit's destination.
 
-On-line, that is not an option; the control does not allow typing your own alias. The work around here is to give the exit a name, and then to assign an alias to it in the game start script (as with Attributes above).
+On-line, that is not an option; the control does not allow typing your own alias. The work around here is to give the exit a name, and then to assign an alias to it in the game start script (as with Attributes above). This has the potential to be a nightmare if you have more than a handful.
