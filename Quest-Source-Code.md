@@ -62,3 +62,15 @@ Press F5 to start the web player. It will open a new tab in your browser with th
 http://localhost:52426/Play.aspx?id=1 
 
 Do Shift-F5 to stop the web player.
+
+## Running the web editor
+
+This is similar to the web player. 
+
+Copy WebEditorSettings.default.xml to a new file called WebEditorSettings.xml. Now sure what setting to use.
+
+Set WebEditor as the Startup project in VS by right-clicking it in Solution Explorer.
+
+Press F5 to start the web editor. It will open a new tab in your browser with the TextAdventures home page, but you can then go here to create a new game:
+
+http://localhost:50212/Create/New
