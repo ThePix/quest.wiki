@@ -1,0 +1,64 @@
+This describes how I got the Quest source code to compile and run on my Windows 7 PC. It should be the same for any Windows version, and it might _help_ if you are trying to do this on Mac or Linux.
+
+## Download
+
+I downloaded Quest from Github. Go to this address and over on the right is a "Clone or download" button. Download the ZIP and unpack it somewhere convenient.
+
+[https://github.com/textadventures/quest](https://github.com/textadventures/quest)
+
+You also need to download Visual Studio Community 2015, which is free from Microsoft.
+
+Double-click Quest.sln, and this should open the Quest solution up in Visual Studio.
+
+## Compiling
+
+I then had to get Nuget working (following instructions [here](http://docs.nuget.org/ndocs/consume-packages/package-restore)). Use the following command in the Visual Studio Package Manager Console (_Tools > NuGet Package Manager > Package Manager Console_):
+```
+Update-Package –reinstall
+```
+When asked if I wanted to replace stuff I said no to all (L). I then closed the Nunet command line.
+
+At this point I tried to compile (_Build - Build Solution_),  had 25 errors, and a few warning. 23 errors in the Editor project, apparently because the EditorControls project was not referenced.
+
+I right clicked the Editor project, and opened up the properties, going to the references section. In the list of imported namespaces, I ticked TextAdventures.Quest.Controls
+
+Similarly for GameBrowser, I right clicked the Editor project, and opened up the properties, going to the references section. This time I had to add TextAdventures.Utility to the list of important namespaces. This solved the last 2 errors.
+
+For the GameBrowser project, still in the properties, going to the code analysis section, following advice [here](http://stackoverflow.com/questions/33637211/vs2015-warning-msb3884-could-not-find-rule-set-file), for the rule set, I selected browse, and then opened this file:
+```
+C:\Program Files (x86)\Microsoft Visual Studio 14.0\Team Tools\Static Analysis Tools\Rule Sets\MinimumRecommendedRules.ruleset
+```
+I did the same for IASL and Quest projects. This solved three warnings. At this point I thought it was good enough!
+
+## Unit Tests
+
+To run the unit tests, I did _Test - Run - All tests_, all 85 passed.
+
+## Running Quest
+
+Press F5 to start the editor up. You should be able to load a game, edit it and and run it.
+
+## Running the web player
+
+You need to first create a settings file. Copy WebPlayerSettings.default.xml to a new file called WebPlayerSettings.xml, and change the settings to reflect the files on your system. These setting worked for me for a test game called test5:
+```
+<appSettings>
+  <add key="GameFolder" value="C:\Users\pixie\Documents\Quest Games\test5\"/>
+  <add key="LibraryFolder" value="C:\Users\pixie\Documents\quest-master\WorldModel\WorldModel\Core\"/>
+
+  <add key="LogConfig" value="C:\Users\pixie\Documents\Quest Games\log\logging.xml"/>
+
+  <add key="SessionManagerType" value="WebPlayer.DebugSessionManager, WebPlayer"/>
+  <add key="FileManagerType" value="WebPlayer.DebugFileManager, WebPlayer"/>
+  <add key="GameSaveFolder" value="C:\Users\pixie\Documents\Quest Games\test5\"/>
+  <add key="DebugFileManagerFile" value="C:\Users\pixie\Documents\Quest Games\test5\test5.aslx"/>
+  <add key="DebugFileManagerSaveFile" value="C:\Users\pixie\Documents\Quest Games\test5\test.quest-save"/>
+</appSettings>
+```
+Set WebPlayer as the Startup project in VS by right-clicking it in Solution Explorer.
+
+Press F5 to start the web player. It will open a new tab in your browser with the TextAdventures home page, but you can then go here to load up your test game:
+ 
+http://localhost:52426/Play.aspx?id=1 
+
+Do Shift-F5 to stop the web player.
