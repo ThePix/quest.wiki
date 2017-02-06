@@ -56,9 +56,14 @@ http://textadventures.co.uk/forum/samples/topic/4013/online-multiplayer-w-node-j
 Note that this is not well supported, and I am not aware of anyone actually using it. You are pretty much on your own here!
 
 
-## Trouble-shooting common problems
+## Making money from your game
 
-### Get an error opening any game in Quest
+Firstly, do not expect to get rich, whatever you do.
+
+I have no experience of this, but a starting point is [this thread](http://textadventures.co.uk/forum/quest/topic/0pxjjixixkkta8hlbh4c2a/can-i-make-money-for-my-work).
+
+
+## Get an error opening any game in Quest
 ```
 System.InvalidOperationException: An error occurred while creating the form. For more information, see Exception.InnerException. 
 ...
@@ -79,3 +84,11 @@ Follow these steps:
 1. Simply delete the Recent key (right-click on the word "Recent" and then choose "Delete" from the popup menu. Choose yes to confirm).
 
 Note that when you open Quest, the "recent" list on the Play tab will be empty until you begin playing games anew. 
+
+## Trouble-shooting common problems
+
+### Room description appears twice
+
+This can happen if you move the player in script on the room. Say you want to turn a player back from an exit. You might think it is a good to set up the script that runs on the destination room so it moves the player back to the original room. What happens is that the player is moved twice, and so Quest thinks it has to show the room description twice - and to add to the confusion, it does it for the current room, which will be where the player ends up.
+
+The solution is to avoid moving the player on any of the built-in room scripts. In the example above, the script should be on the exit that goes to the destination, without moving the player at all.
