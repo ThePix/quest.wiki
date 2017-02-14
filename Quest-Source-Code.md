@@ -67,10 +67,18 @@ Do Shift-F5 to stop the web player.
 
 This is similar to the web player. 
 
-Copy WebEditorSettings.default.xml to a new file called WebEditorSettings.xml. Now sure what setting to use.
+Copy WebEditorSettings.default.xml to a new file called WebEditorSettings.xml, and uncomment the last two lines. Point DebugFileManagerFile to a Quest file on your PC. Here is an example (last few lines only):
+```
+  <!-- OR, when debugging, use the Debug Plugins -->
+  <add key="FileManagerType" value="WebEditor.Services.DebugEditorFileManager, WebEditor"/>
+  <add key="DebugFileManagerFile" value="C:\Users\pixie\Documents\Quest Games\test5\test5.aslx"/>
+</appSettings>
+```
 
 Set WebEditor as the Startup project in VS by right-clicking it in Solution Explorer.
 
-Press F5 to start the web editor. It will open a new tab in your browser with the TextAdventures home page, but you can then go here to create a new game:
+Press F5 to start the web editor. It will open a new tab in your browser with the TextAdventures home page, but you can then go here to edit a new game:
 
-http://localhost:50212/Create/New
+http://localhost:50212/Edit/Game/1
+
+
