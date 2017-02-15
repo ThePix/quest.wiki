@@ -99,4 +99,4 @@ Save the project.
 
 ### Notes
 
-i found that occasionally a build would take forever, and then have a load of errors about being unable to copy files, because they are locked. This seems to be because Visual Studio has locked them, and the solution is to wait a few minutes and try again.
+I found that occasionally a build would take forever, and then have a load of errors about being unable to copy files, because they are locked. This seems to be because Visual Studio has locked them, and I have tried to do a build or run too soon after the last run. The solution is to wait a few minutes and try again.
