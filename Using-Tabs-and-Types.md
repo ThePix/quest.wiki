@@ -2,6 +2,7 @@ So you know all about types, from the Using Types page, right? Let us do some mo
 
 Also, you will need to put this code in your own library. Quest will quietly delete your custom tabs from the main game file!
 
+By the way, if you are ever creating a tab for the web player, be aware that you need to give attributes default values; you will get an error if the attribute does not exist.
 
 ## More Types
 
