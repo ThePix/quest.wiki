@@ -1,4 +1,4 @@
-This describes how I got the Quest source code to compile and run on my Windows 7 PC. It should be the same for any Windows version, and it might _help_ if you are trying to do this on Mac or Linux.
+This describes how I got the Quest source code to compile and run on my Windows 7 PC. It should be the same for any Windows version, and it _might_ help if you are trying to do this on Mac or Linux.
 
 ## Download
 
@@ -81,4 +81,18 @@ Press F5 to start the web editor. It will open a new tab in your browser with th
 
 http://localhost:50212/Edit/Game/1
 
+## Adding new files
 
+Visual Studio tracks files in a solution, and if you just drag a file into the folder, Visual Studio will fail to realise it is there. Either use _File - New - File_ from inside the IDE, or, if you have dragged a file into the folder, right click the folder, and select _Add - Existing File_.
+
+Quest .aslx files need to go in this folder (or a subfolder):
+
+```
+C:\Users\pixie\Documents\quest-master\WorldModel\WorldModel\Core
+```
+
+Once the file is there, and Visual Studio has noted it is there, you can click on it in the list, and will see the properties in the box below. Set _Copy to Output Directory_ to "Copy always", so the file is copied to the various directories across the project.
+
+At least one directory is handled differently, and you need the files added (as links) by hand; this is the "Core" folder inside "WebEditor". As before, right click the folder, and select _Add - Existing File_. Select the file(s), then from the dropdown under the "Add" button, select "Add as link". The file(s) should now appear in the list, with the same icon as the others, which is different to the icons for the master files.
+
+Save the project.
