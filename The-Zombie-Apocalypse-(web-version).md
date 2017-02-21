@@ -1,4 +1,4 @@
-If you want to create a technically complex game - and any game involving combat will be complex - you should use the desktop version of the editor if you can. Sometimes, however, you simply cannot. Here, then, is how to create the zombie apocalypse on the web version.
+If you want to create a technically complex game - and any game involving combat will be complex - you should use the desktop version of the editor if you can. Sometimes, however, that is not an option. Here, then, is how to create the zombie apocalypse on the web version.
 
 It does not have to be the zombie apocalypse, but the limitations of the web version lend themselves to a game with a limited variety of monsters. In a zombie apocalypse, you expect a lot of zombies and not much else.
 
@@ -54,7 +54,7 @@ create ("crittert" + game.crittercount)
 obj = GetObject("critter" + game.crittercount)
 ```
 
-This is the creation process. This creates a new object, with the given name. That name has to be unique, so the first six lines track how many zombies have already been created, and if this is the first, we also need to add the count to the game object. So, first, does the "crittercount" attribute already exist? If so, increment it by one, otherwise create it and set it to 1. Nown we can create the zombie with its unique name, critter1, critter2, etc. Then we can get that object and assign it to the local variable `obj` (I am keeping it general as you might not be doing zombies).
+This is the creation process. This creates a new object, with the given name. That name has to be unique, so the first six lines track how many zombies have already been created, and if this is the first, we also need to add the count to the game object. So, first, does the "crittercount" attribute already exist? If so, increment it by one, otherwise create it and set it to 1. Now we can create the zombie with its unique name, critter1, critter2, etc. Then we can get that object and assign it to the local variable `obj` (I am keeping it general as you might not be doing zombies).
 
 ```
 obj.parent = room
@@ -112,6 +112,8 @@ SpawnZombie(this)
 ```
 
 When you go in game, two zombies should be there. Try looking at them - there is not much else they can do yet.
+
+You can add any number of zombies to any number of rooms in this way. You can also have new zombies spawn when something happens, such as the player entering a new region or setting off a car alarm.
 
 ### Not only zombies
 
@@ -181,7 +183,7 @@ else {
 
 If the object the player wants to attack has no dead attribute, it is not something that can be attacked. If the dead attribute is true, it is already dead. Otherwise, we do the attack, with the `DoAttack` function, either with the current weapon, which we will store in the equipped attribute, or bare handed.
 
-So now we need a `DoAttack` script. The zombies will be using this later, by the way. It has no return type, but three parameters; attacker, weapon and target. Here is the code:
+So now we need a `DoAttack` function. The zombies will be using this later, by the way. It has no return type, but three parameters; "attacker", "weapon" and "target". Here is the code:
 
 ```
 roll = GetRandomInt(1, 20) + weapon.attack - target.defence
@@ -251,15 +253,15 @@ else {
 
 Now we determine the result. If the roll was over 15, it was a critical, and does three times damage, over 10 it was a hit.
 
-You may choose to adjust these numbers, or to have a totally different way to resolve combat; hopefully this gives an idea as to how to do that.
+You may choose to adjust these numbers, or to have a totally different way to resolve combat; hopefully this gives an idea as to how to do that. We will modify this function later, and you might want to finish this tutorial before making any significant changes.
 
-
+A big advantage of having all attacks use this one function is that changes need only be done once. If you decide criticals will only do double damage, one change in this function will affect everything in your game.
 
 
 Weapons
 -------
 
-We need a weapon to attack the zombies. We will just do one for now, but you will want several in your game. If you were using the desktop version, you would set attributes on the Attributes tab, and use verbs to interact, set up on a weapon type. On the web version, we need to set attributes in the start script, and are better off using commands, as you can have a single command to handle all the weapons.
+We need a weapon to attack the zombies. We will just do one for now, but you may want several in your game. If you were using the desktop version, you would set attributes on the Attributes tab, and use verbs to interact, set up on a weapon type. On the web version, we need to set attributes in the start script, and are better off using commands, as you can have a single command to handle all the weapons.
 
 We will add a spade; give it a description, such as "Good for whacking zombies", and tick that it can be picked up on the _Inventory_ tab. On the _Object_ tab, give it an "Alias to display..." - "Spade" (this is so we can flag it as equipped later; if you are not using the game panes, this is not required). At the bottom, in the inventory verbs, remove "Use" and add "Equip".
 
@@ -270,7 +272,7 @@ spade.damage = "1d6"
 spade.attack = 3
 ```
 
-The player will equip and unequip weapons to use them, and the best way to do that is with commands, as we can set two to handle all weapons. Create a new command, with the pattern:
+The player will equip and unequip weapons to use them, and the best way to do that is with commands, as we can set two commands to handle all weapons. Create a new command, with the pattern:
 
 > equip #object#
 
@@ -291,10 +293,10 @@ else if (object = player.equipped) {
 }
 else {
   if (player.equipped = null) {
-    msg ("You equip your spade.")
+    msg ("You equip your " + GetDisplayAlias(object) + ".")
   }
   else {
-    msg ("You put away your " + GetDisplayAlias(player.equipped) + " and equip your spade.")
+    msg ("You put away your " + GetDisplayAlias(player.equipped) + " and equip your " + GetDisplayAlias(object) + ".")
     list add (player.equipped.inventoryverbs, "Equip")
     list remove (player.equipped.inventoryverbs, "Unequip")
   }
@@ -305,7 +307,11 @@ else {
 }
 ```
 
-This follows a standard format for commands, which is a series of tests to check if it can be done, and a final section where the action is performed. The player can only equip weapons, and a weapon is something that has a "damage" attribute, but no "dead" attribute, so we check that that is the case, and then check the player is carrying the object, and it is not already equipped. If all is well, the object is equipped, which may involve unequipping something else.
+This follows a standard format for commands, which is a series of tests to check if it can be done, and a final section where the action is performed.
+
+How do we know whether the object is a weapon? We could have a flag that we set on every weapon, but there is no need; if it has a damage attribute, it is either a weapon or zombie, and if it has no dead attribute, it must be a weapon.
+
+So the player can only equip weapons, and we check that that is the case, and then check the player is carrying the object, and it is not already equipped. If all is well, the object is equipped, which may involve unequipping something else.
 
 Create a second command, with the pattern:
 
@@ -326,7 +332,7 @@ else {
 }
 ```
 
-Now go into the game, grab the spade and smack some zombies with it!
+Now go into the game, grab that spade and smack some zombies with it!
 
 Zombie attack!
 --------------
@@ -350,7 +356,7 @@ Now go in game and those zombies will fight back!
 ...But not for a typo
 ---------------------
 
-When the zombies fought back, you might have found that they do so even if the player mistypes something. That seems to give the zombies an unfair advantage, so let's change it so they only attack if Quest has understood the command (even if it was then not possible).
+When the zombies fought back, you might have found that they do so even if you mistyped something. That seems to give the zombies an unfair advantage, so let's change it so they only attack if Quest has understood the command (even if Quest then says no).
 
 In the game start script, add this code:
 
@@ -433,11 +439,11 @@ player.parent = this.to
 Firearms
 --------
 
-New we will add a second weapon, a pistol. The pistol will have ammo, and will need to be reloaded. The first thing to do is to create the pistol, just as we did the spade. Here is a description that will display the ammo:
+Now we will add a second weapon, a pistol. The pistol will have ammo, and will need to be reloaded. The first thing to do is to create the pistol, just as we did the spade. Here is a description that will display the ammo:
 
 > Good for shooting zombies. Ammo: {pistol.ammo}/{pistol.ammomax}
 
-Once you have done that, go to the start script of he game object. You should have this for spade:
+Once you have done that, go to the start script of he game object. You should have this for spade (and perhaps something for the pistol already):
 
 ```
 spade.damage = "1d6"
@@ -484,7 +490,7 @@ else {
 }
 ```
 
-As you can see, we have a few more things to check; is it a firearm (i.e., does it have an "ammo" attribute), are there any bullets in it? If all is well, we call the same `DoAttack`, but wih a new parameter that flags this as a firearm attack. This means we have to update `DoAttack`, giving it a new paramter, "firearm", and this new code (the first 9 lines are new, the next six edited, the rest are the same):
+As you can see, we have a few more things to check; is it a firearm (i.e., does it have an "ammo" attribute), are there any bullets in it? If all is well, we call the same `DoAttack`, but with a new parameter that flags this as a firearm attack. This means we have to update `DoAttack`, giving it a new parameter, "firearm", and this new code (the first 9 lines are new, the next six edited, the rest are the same):
 
 ```
 if (firearm) {
@@ -521,7 +527,7 @@ else {
 }
 ```
 
-Finally, we need to change other places where we used DoAttack so they have the new parameter (which should be false). In the attack command, the last but one line now needs to be:
+Finally, we need to change other places where we used DoAttack so they have the new parameter (which should be `false`). In the attack command, the last but one line now needs to be:
 
 ```
 DoAttack (player, player.equipped, object, false)
@@ -533,7 +539,7 @@ In the turn script, the sixth line needs to be this:
 DoAttack (obj, obj, player, false)
 ```
 
-Finally, the tenth line of SpawnZombie should be changed to:
+Finally, the tenth line of SpawnZombie (and any other spawn functions) should be changed to:
 
 ```
 obj.displayverbs = Split("Look at;Attack;Shoot", ";")
