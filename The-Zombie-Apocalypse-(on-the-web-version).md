@@ -299,11 +299,12 @@ else {
     msg ("You put away your " + GetDisplayAlias(player.equipped) + " and equip your " + GetDisplayAlias(object) + ".")
     list add (player.equipped.inventoryverbs, "Equip")
     list remove (player.equipped.inventoryverbs, "Unequip")
+    player.equipped.listalias = Replace(player.equipped.listalias, " (equipped)", "")
   }
   player.equipped = object
   list add (object.inventoryverbs, "Unequip")
   list remove (object.inventoryverbs, "Equip")
-  object.listalias = object.listalias + " (equiped)"
+  object.listalias = object.listalias + " (equipped)"
 }
 ```
 
@@ -328,7 +329,7 @@ else {
   player.equipped = null
   list add (object.inventoryverbs, "Equip")
   list remove (object.inventoryverbs, "Unequip")
-  object.listalias = Replace(object.listalias, " (equiped)", "")
+  object.listalias = Replace(object.listalias, " (equipped)", "")
 }
 ```
 
@@ -577,6 +578,54 @@ else {
 }
 ```
 
+### Status attributes
 
+It would be good if the player can see at a glance how she is doing. We can use status attributes to do that. The first step (for the web version), is to give the player a string dictionary, called "statusattributes". Then we can add the attributes we want to track.
+
+We should display both the weapon and the current ammo, if the weapon is a firearm, and these need to be done as strings, so first we will create a function that sets `player.equippedname` to the name of the current weapon, and `player.ammonote`, which will give the current and maximum ammo for a firearm.
+
+Call the function `WeaponUpdate`, no parameters or return type, and paste in the code:
+
+```
+if (player.equipped = null) {
+  player.equippedname = "-"
+  player.ammonote = "-"
+}
+else {
+  player.equippedname = Replace (player.equipped.listalias, " (equipped)", "")
+  if (not HasAttribute(player.equipped, "ammo")) {
+    player.ammonote = "-"
+  }
+  else {
+    player.ammonote = player.equipped.ammo + "/" + player.equipped.ammomax
+  }
+}
+```
+
+Now go to the game start script. We want to call that function, then add the dictionary to the player, and then add each attribute that we are interested in.
+
+```
+WeaponUpdate
+player.statusattributes = NewStringDictionary()
+dictionary add (player.statusattributes, "hitpoints", "Hit points: !")
+dictionary add (player.statusattributes, "ammo", "Spare ammo: !")
+dictionary add (player.statusattributes, "equippedname", "Weapon: !")
+dictionary add (player.statusattributes, "ammonote", "Ammo: !")
+```
+
+The exclamation mark indicates where the number will go, by the way. Finally, we need to call `WeaponUpdate` anywhere the weapon can change or the ammo can change:
+
+- equip command
+- unequip command
+- reload command
+- shootfunction
+
+In each case, we need to insert the function as the penultimate line (the last line being just a curly brace). For example, `equip` will end like this:
+
+```
+  object.listalias = object.listalias + " (equipped)"
+  WeaponUpdate
+}
+```
 
 
