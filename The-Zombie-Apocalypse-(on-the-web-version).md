@@ -173,15 +173,19 @@ if (not HasBoolean(object, "dead")) {
 else if (object.dead) {
   msg ("That one is already dead.")
 }
-else if (player.equipped = null) {
-  DoAttack (player, player, object)
-}
 else {
-  DoAttack (player, player.equipped, object)
+  if (player.equipped = null) {
+    DoAttack (player, player, object)
+  }
+  else {
+    DoAttack (player, player.equipped, object)
+  }
 }
 ```
 
 If the object the player wants to attack has no dead attribute, it is not something that can be attacked. If the dead attribute is true, it is already dead. Otherwise, we do the attack, with the `DoAttack` function, either with the current weapon, which we will store in the equipped attribute, or bare handed.
+
+There is a standard format for commands, which is a series of `if/else` tests to catch situations where the command cannot be done (with an appropriate message), and a final section where the action is performed, once we know it can be, and this is what you can see here.
 
 So now we need a `DoAttack` function. The zombies will be using this later, by the way. It has no return type, but three parameters; "attacker", "weapon" and "target". Here is the code:
 
@@ -308,7 +312,7 @@ else {
 }
 ```
 
-This follows a standard format for commands, which is a series of tests to check if it can be done, and a final section where the action is performed.
+Again, this follows the standard format for commands; a series of tests to catch when it cannot be done, and a final section where the action is performed.
 
 How do we know whether the object is a weapon? We could have a flag that we set on every weapon, but there is no need; if it has a damage attribute, it is either a weapon or zombie, and if it has no dead attribute, it must be a weapon.
 
