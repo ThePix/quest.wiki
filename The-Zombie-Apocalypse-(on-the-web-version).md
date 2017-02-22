@@ -20,7 +20,7 @@ else {
 create ("crittercount" + game.crittercount)
 obj = GetObject("crittercount" + game.crittercount)
 obj.parent = room
-obj.displayverbs = Split("Look at;Attack", ";")
+obj.displayverbs = Split("Look at;Attack;Shoot", ";")
 obj.dead = false
 obj.changedhitpoints => {
   if (this.hitpoints < 1) {
