@@ -5,11 +5,10 @@ As part of the development of Quest 5.7, I have looked at doing unit testing in 
 
 It is usual practice in unit testing to reset the system after each test. That is not practical in Quest, so you need to be aware that the game state will potentially change. If you add a new test at the start and this moves an object, for example, then that might impact on other tests. You need to design your tests with this in mind, and it is good practice after a set of tests to chanmge back anything you have changed.
 
-Let us start with a simple example. Here are the unit tests for the `FormatList` function.
+Basic Testing
+--------------
 
-The first two lines remove the usual script from the player, which allows us to silently move the player. It can be helpful to set up tests in different rooms, and to move the player to the relevant room as required. These two lines are only required once for all your tests. The final line calls `Results`, which gives a summary of the tests. Again, this should only be called once, after all the tests are done.
-
-The tests themselves start with a line calling `Testing`, which gives this section a title and will make it easier to find which test is failing. The next line sets up a variable that can be used in the test, and the next two lines that use `Assert` are the actual tests. Each `Assert` has two parameters; the expected value and the actual value returned from the function. In this example, list is then set to a new value, and a further test done.
+Let us start with a simple example. Here are the unit tests for the new `FormatList` function.
 
 
 ```
@@ -24,11 +23,18 @@ Assert ("nothing", FormatList(list, ",", "and", "nothing"))
 Results
 ```
 
+The first two lines remove the usual script from the player, which allows us to silently move the player. It can be helpful to set up tests in different rooms, and to move the player to the relevant room as required. These two lines are only required once for all your tests. The final line calls `Results`, which gives a summary of the tests. Again, this should only be called once, after all the tests are done.
+
+The tests themselves start with a line calling `Testing`, which gives this section a title and will make it easier to find which test is failing. The next line sets up a variable that can be used in the test, and the next two lines that use `Assert` are the actual tests. Each `Assert` has two parameters; the expected value and the actual value returned from the function. In this example, list is then set to a new value, and a further test done.
+
 Run it and you will see this:
 
 > ... 
 > 
 > No failures!
+
+What happens when a test fails?
+-------------------------------
 
 What do you see if a test fails? Try it with this code (with an extra line added almost at the end):
 
@@ -54,6 +60,9 @@ This is the output.
 
 For each test, it prints a dot if it passes or an F if it fails. Then, at the end, all the failures are listed. It says it is in `Format` list because that was the last `Testing` call. Then it tells you what it expected and what it found (with the types if they do not match).
 
+Adding more tests
+-----------------
+
 Here are some more tests added, now testing `CloneObjectAndMoveHere` as well (and the failing test removed).
 
 ```
@@ -72,6 +81,9 @@ Assert (room, cl.parent)
 Assert ("tiger", cl.alias)
 Results
 ```
+
+Testing commands
+----------------
 
 You can test commands too, using `AssertCommand`. Again this takes two parameters, but in this case the first is the command, as the player would type it, and the second is the text that will be printed (specifically the last text sent to `msg` or `OutputText`). Here is a section of the testing for wearables, showing this in action.
 
@@ -109,6 +121,30 @@ Assert ("You are in the room", ProcessText("You are in the {=player.parent.name}
 Assert ("You are in the Room", ProcessText("You are in the {=CapFirst(player.parent.name)}"))
 ```
 
+Matching text
+-------------
+
+You can use `AssertMatch` to test if a string matches a regular expression. A discussion of regular expressions is beyond the scope of this page, but essentually we are matching against a template rather than a specific string. In the examples below, `^` matches the start of the string, `$` the end, and `\\w` matches any letter or number. The first six assertions will pass, the last three will fail (note that `tiger` is an object).
+
+```
+Testing ("AssertMatch")
+AssertMatch("tiger", tiger.name)
+AssertMatch("^tiger$", tiger.name)
+AssertMatch("tiger", "I see a tiger.")
+AssertMatch("t\\w\\wer", "I see a tiger.")
+AssertMatch("t\\w\\wer", "I see a tamer.")
+AssertMatch("t\\w\\wer$", "I see a tiger")
+
+AssertMatch("tiger", tiger)
+AssertMatch("t\\w\\wer", "I see a tigey.")
+AssertMatch("t\\w\\wer$", "I see a tiger.")
+```
+
+You can use `AssertCommandMatch` to match against the output of a command.
+
+In use
+------
+
 I suggest adding no more than 5 new tests at a time. If you have a failure, you will know it is one of those, and it will not be too tricky to find. If you have a lot of tests and one starts to fail, and you cannot work out which one, add some commands like this in you tests, and you will see "@1" in the output. Where the "F" is in relation to "@1" will help you identify the failure.
 
 ```
@@ -120,7 +156,9 @@ Assert ("You are in the Room", ProcessText("You are in the {=CapFirst(player.par
 Unit Testing Framework
 ----------------------
 
-Use this as the basis for yor own unit tests.
+Use this as the basis for your own unit tests. Add the file to your game's folder, and then add your library files to this game. You can then test all your library code.
+
+This will not get added to your game when you publish, by the way!
 
 ```
 <!--Saved by Quest 5.6.6108.15891-->
@@ -169,11 +207,17 @@ Use this as the basis for yor own unit tests.
       <inherit name="editor_player" />
     </object>
   </object>
+  <function name="Testing" parameters="s">
+    game.testingtitle = s
+  </function>
   <function name="OutputText" parameters="text">
     game.lastoutputtext = ProcessText(text)
     if (not GetBoolean(game, "hideoutput")) {
       OutputTextRaw (game.lastoutputtext)
     }
+  </function>
+  <function name="AssertOutput" parameters="s">
+    Assert (s, game.lastoutputtext)
   </function>
   <function name="Assert" parameters="expected, actual"><![CDATA[
     if (not TypeOf(expected) = TypeOf(actual)) {
@@ -186,6 +230,29 @@ Use this as the basis for yor own unit tests.
       Result (null)
     }
   ]]></function>
+  <function name="AssertMatch" parameters="expected, actual"><![CDATA[
+    if (not "string" = TypeOf(actual)) {
+      Result (">" + actual + "< (" + TypeOf(actual) + ") was expected to match >" + expected + "< (" + TypeOf(expected) + ")")
+    }
+    else if (not IsRegexMatch(expected, actual)) {
+      Result (">" + actual + "< was expected to match >" + expected + "<")
+    }
+    else {
+      Result (null)
+    }
+  ]]></function>
+  <function name="AssertCommand" parameters="com, s">
+    game.hideoutput = true
+    HandleSingleCommand (com)
+    game.hideoutput = false
+    Assert (s, game.lastoutputtext)
+  </function>
+  <function name="AssertCommandMatch" parameters="com, s">
+    game.hideoutput = true
+    HandleSingleCommand (com)
+    game.hideoutput = false
+    AssertMatch (s, game.lastoutputtext)
+  </function>
   <function name="AssertIn" parameters="list, actual"><![CDATA[
     if (not ListContains(list, actual)) {
       Result (">" + actual + "< expected to be in " + list)
@@ -233,18 +300,6 @@ Use this as the basis for yor own unit tests.
     msg (" ")
     msg (" ")
     finish
-  </function>
-  <function name="Testing" parameters="s">
-    game.testingtitle = s
-  </function>
-  <function name="AssertOutput" parameters="s">
-    Assert (s, game.lastoutputtext)
-  </function>
-  <function name="AssertCommand" parameters="com, s">
-    game.hideoutput = true
-    HandleSingleCommand (com)
-    game.hideoutput = false
-    Assert (s, game.lastoutputtext)
   </function>
 </asl>
 
