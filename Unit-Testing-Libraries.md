@@ -1,7 +1,7 @@
 Unit testing is a standard procedure in software development; the coder makes an _assertion_ about what is expected from a section of code. 
 A unit test, then, is a bit of code that runs a method or function and then tests the output or state against expected values, and generally unit testing will run through a set of unit tests, flagging any that do not give the expected results.
 
-As part of the development of Quest 5.7, I have looked at doing unit testing in Quest. This is most applicable to libraries; you can have your game in one file and your unit tests in another, and both use the same set of libraries. With that in mind, this is not a library, as such, but a game file. To use it, add your library to this file, and then add your tests.
+As part of the development of Quest 5.7, I have looked at doing unit testing in Quest. This is most applicable to libraries; you can have your game in one file and your unit tests in another, and both use the same set of libraries. With that in mind, this is not a library, as such, but a game file. To use it, add your library to this file, and then add your tests (requires Quest 5.7).
 
 It is usual practice in unit testing to reset the system after each test. That is not practical in Quest, so you need to be aware that the game state will potentially change. If you add a new test at the start and this moves an object, for example, then that might impact on other tests. You need to design your tests with this in mind, and it is good practice after a set of tests to chanmge back anything you have changed.
 
@@ -152,6 +152,13 @@ Assert ("You are in the room", ProcessText("You are in the {=player.parent.name}
 OutputTextRawNoBr ("@1")
 Assert ("You are in the Room", ProcessText("You are in the {=CapFirst(player.parent.name)}"))
 ```
+
+When you create unit tests, you should think about testing your functions and commands as widely as possible. Test the full range of inputs to a function, and if necessary test what happens if an object is sent instead of a string, etc. if that is a possibility.
+
+For commands, try to test a range of forms and synonyms (DON HAT, PUT ON CAP, PUT CAP ON, etc.), and in particular test when the command will fail. If the player needs to be holding a certain item, test what happens when that is not the case, for example. What happens if the player does it twice?
+
+You will need to add objects and rooms to your unit test game to get this to work. You may find it convenient to have one room for each command or set of commands. Remember that each command will potentially change the state of the game world (eg, the player is now wearing the cap).
+
 
 Unit Testing Framework
 ----------------------
