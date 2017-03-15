@@ -1,7 +1,7 @@
 Did you know you can create images in code? It is a technique called Scalable Vector Graphics (SVG) and is XML, just like Quest, and gets interpreted by the browser, just like Quest.
 
 There is a tutorial on SVG here (I would advise getting familiar with XML first):
-[http://www.w3schools.com/svg/](http://www.w3schools.com/svg/)
+[https://www.w3schools.com/graphics/svg_intro.asp](https://www.w3schools.com/graphics/svg_intro.asp)
 
 This is the example on the first page; it draws a green circle.
 ```
