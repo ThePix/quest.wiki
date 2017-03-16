@@ -65,6 +65,8 @@ I have no experience of this, but a starting point is [this thread](http://texta
 
 ## Get an error opening any game in Quest
 ```
+Sorry an error has occurred in quest:
+
 System.InvalidOperationException: An error occurred while creating the form. For more information, see Exception.InnerException. 
 ...
 ```
