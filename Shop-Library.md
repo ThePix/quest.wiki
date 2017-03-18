@@ -118,17 +118,23 @@ Your shop keepers will want to make a profit, which means selling at a higher pr
 ```
   return (price / 2)
 ```
-Not for the faint-hearted, but you can also do this for each item by setting up a delegate function of the item, `sellingprice` or `buyingprice`. The type in this case is `script_returns_price`, and you really need to do this in full code view. In this example (from Deeper), if the player has the status "Merchant's Tongue", she can sell the item for 25% extra.
+
+You could have a shop offer a discount too. Use this code in BuyingPrice, and if the shop has an int attribute called "discount", the player will buy stuff at a discount. For 15% off, set discount to 15.
+
 ```
-  <sellingprice type="script_returns_price">
-    if (game.pov.status = "Merchant's Tongue") {
-      rate = 125
-    }
-    else {
-      rate = 100
-    }
-    return (this.price * (rate - game.pov.parent.markup) / 200)
-  </sellingprice>
+  if (HasInt(player.parent, "discount")) {
+    return (price * (100 - player.parent.discount) / 100)
+  }
+  return (price)
+```
+
+Adapted from Deeper, if the player has the status (i.e., spell) "Merchant's Tongue", she can sell the item for 25% extra if `SellingPrice` has this code:
+
+```
+  if (players.status = "Merchant's Tongue") {
+    return (price * (125) / 100)
+  }
+  return (price)
 ```
 
 ### Inventory limits
