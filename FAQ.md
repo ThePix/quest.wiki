@@ -42,3 +42,19 @@ I have no experience of this, but a starting point is [this thread](http://texta
 This can happen if you move the player in script on the room. Say you want to turn a player back from an exit. You might think it is a good to set up the script that runs on the destination room so it moves the player back to the original room. What happens is that the player is moved twice, and so Quest thinks it has to show the room description twice - and to add to the confusion, it does it for the current room, which will be where the player ends up.
 
 The solution is to avoid moving the player on any of the built-in room scripts. In the example above, the script should be on the exit that goes to the destination, without moving the player at all.
+
+## Reserved words
+
+### Items/Rooms called K1, K2, etc.
+
+Quest automatically assigns name anything you do not name yourself (for example, most of the exits in your game will have no name). It will name the first one K1, the second K2, and so on. What this means is that if you name anyhing in your game 'K' following by a number you are in danger of having a name collision!
+
+### 'e' and 'pi'
+
+You will probably never need them in a text adventure, but `e` and `pi` are both mathematical constants. Quest will happily let you assign a value to them, but will ignore the assignment.
+
+```
+e = GetExitByLink (room, room2)
+msg (e)
+-> 2.71828182845905
+```
