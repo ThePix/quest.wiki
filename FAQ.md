@@ -43,6 +43,15 @@ This can happen if you move the player in script on the room. Say you want to tu
 
 The solution is to avoid moving the player on any of the built-in room scripts. In the example above, the script should be on the exit that goes to the destination, without moving the player at all.
 
+### Error when player moves
+
+Occasionally you may see this error:
+
+> Error running script: Error evaluating expression '(not GetBoolean(game.pov.parent, "visited")) and HasScript(game.pov.parent, "beforefirstenter")': GetBoolean function expected object parameter but was passed 'null'
+
+This happens when the player's "parent" attribute is set to null, and can happen if you try to move the player to a variable that has not been set (and Quest will think an object name you have mis-spelled to be a variable).
+
+
 ## Reserved words
 
 ### Items/Rooms called K1, K2, etc.
