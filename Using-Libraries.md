@@ -3,15 +3,15 @@ In a Quest game, libraries are used to add things to your game. By default, your
 To see what these libraries add to your game, go to the bottom left of the Quest GUI, click on Filter, and select Show Library Elements. You will see a shed load of stuff appears in the hierarchy on the left. Everything in grey has come from a library, and if you click on it, Quest will tell you what library in a yellow banner across the top. Core.aslx adds most of the functions, all the types, commands and verbs, while English.aslx adds the templates (some of the more fundamental functions and all script commands are built-in).
 
 
-##How to Add a Library to Your Game
+## How to Add a Library to Your Game
 
-You can only use custom libraries only in the off-line editor. If you are creating your game in the browser version, this feature is not available.
+_You can only use custom libraries only in the off-line editor. If you are creating your game in the browser version, this feature is not available._
 
 There are several libraries available that you might want to add to your game. They are a quick way to add extra features without you doing too much work. Libraries for handling clothing, conversation and combat are good examples, but other exist (not necessarily starting with the letter 'C'!).
 
-To download a library for GitHub, go to its page, and right click the RAW button, then select "Save link as..."
+To download a library from GitHub, go to its page, and right click the RAW button, then select "Save link as..."
 
-To add a library, go the bottom of the left pane in the GUI, and expand Advanced, then click on Included Libraries. Click Add, and navigate to the library. Quest will copy the file to your game folder, and add a line of code to your game so the library is part of it. If the library includes enhancements to the GUI, such as new tabs (and the three mentioned all do), save your game, close it, and re-open it, so the GUI gets updated, and the new tabs will appear.
+To add a library, go the bottom of the left pane in the GUI, and expand Advanced, then click on Included Libraries. Click Add, and navigate to the library (it is probably in your "Downloads" folder). Quest will copy the file to your game folder, and add a line of code to your game so the library is part of it. If the library includes enhancements to the GUI, such as new tabs (and the three mentioned all do), save your game, close it, and re-open it, so the GUI gets updated, and the new tabs will appear.
 
 By the way, if you are adding my Combat library, it is contained in several files; you will need to ensure they are all in your game directory; Quest will not do that for you.
 
