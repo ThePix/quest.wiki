@@ -210,29 +210,65 @@ This gets called only when the action is successful; for text that is part of th
 
 ## Reactions
 
-You can bring characters to life more by having them react to what the player is doing. A character's reactions are like a mini-script, and have to be formated exactly to work. It is not trivial, and for this reason must first be activated. Go to the _Attributes_ tab of the game object, create a new Boolean attribute called "showreactions" and set it to true.
+You can bring characters to life more by having them react to what the player is doing. A character's reactions are like a mini-script, and have to be formatted exactly to work. It is not trivial, and for this reason must first be activated. Go to the _Attributes_ tab of the game object, create a new Boolean attribute called "showreactions" and set it to true.
 
 You should now find that characters have a _Reactions_ tab, with a big text area.
 
-Each character can have a set of reactions. Each reaction will fire only once in a game, and will fire the first time the reaction's condition is true AND the character is in the same room as the player.
+Each character can have a set of reactions. Each reaction will fire only once in a game, and will fire the first time the reaction's condition is true AND the character is in the same room as the player. A character will only ever have one reaction in any turn.
 
-Each reaction is described by four or more lines. The first line must be a @ on a line on its own; this indicates the start of the reaction. The second line is the name of the reaction, whilst the third is the condition. All subsequent lines are what will happen.
+Each reaction is described by four or more lines, composed thus:
 
-The condition should be standard Quest code that will evaluate to true or false (you can use "this" as normal to refer to the character).
+1. The first line must be a @ on a line on its own; this indicates the start of the reaction.
 
-The "what will happen" lines can be of various types, depending on the first character, however, most text (anything beginning with a letter or number) will be printed directly to screen.
+2. The second line is the name of the reaction. You can give a set of reactions the same name; only one will ever be used.
 
-Special characters can be used to change attributes, run scripts, etc.
+3. Third is the condition. The condition should be standard Quest code that will evaluate to true or false (you can use "this" as normal to refer to the character).
 
--  If the line starts ~ then the rest of the line should be the name of another reaction for this character; that reaction will be removed along with this one.
+4. The four and all subsequent lines are "what will happen". You can use these to change the game world (to a limited extent) and to display text. These  lines can be of various types, depending on the first character, however, most text (anything beginning with a letter or number) will be printed directly to screen.
 
--  If the line starts # it si ignored; use for comments
+If the line starts ~ then the rest of the line should be the name of another reaction for this character; that reaction will be removed along with this one.
 
--  If the line starts with &, then a script is run
+If the line starts with &, then a script is run. The line should be in the format:
 
-- If the line starts with =, + or - then the given attribute is set to, incremented or decremented by the given amount.
+> & mary excitedscript
 
+You can use "this" to stand in for the character the reaction is attached to.
 
+> & this excitedscript
 
+If the line starts with =, + or - then the given attribute is set to, incremented or decremented by the given amount. As before, "this" is supported. You can use strings with =, but + and - are restricted to ints.
 
+Here is an example, with five reactions. The first will fire immediately, and is just text. The second will fire when the player is wearing a plain hat, and the third when wearing a fancy hat. However, the third will delete the second, so if the plain puts on the fancy hat first, the second reaction will never be seen. The last two have the same name, so only one will ever fire.
+
+```
+@
+greeting
+true
+'Hi!' says Mary
+
+@
+plain hat
+# ghhjhj
+plain_hat.worn
+'Oh, you are wearing a hat,' says Mary.
+& this testscript
+
+@
+fancy hat
+fancy_hat.worn
+'Wow, what a fancy hat,' says Mary.
+~ plain hat
+
+@
+trophy
+player.won_competition and trophy.parent = player
+'Cool trophy,' says Mary.
+
+@
+trophy
+player.won_competition
+'Hey I heard you won the completion,' says Mary.
+= this alias "Happy Mary"
++ Mary happiness 5
+```
 
