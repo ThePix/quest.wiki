@@ -20,9 +20,9 @@ Once you have included the library in your game, the first thing we  need is som
 
 We will start by giving Mary two topics. The player can ask what she was doing the previous evening, and how well she knew Dr Black. Each topic is an object, and needs to be inside Mary. Right click Mary, and select "Add object". Give the object a suitable name (I like to start with the character name, so perhaps "mary alibi"), then select Mary from the dropdown box, and click Okay.
 
-On the Setup tab, type in the Alias box type in what the player will see as a menu choice, perhaps: "Where were you last night?". Quest cannot cope with apostrophes or quotes in menu choices, so make sure what you type here does not include either!
+On the _Setup_ tab, type in the Alias box type in what the player will see as a menu choice, perhaps: "Where were you last night?". Quest prior to version 5.7 cannot cope with apostrophes or quotes in menu choices, so make sure what you type here does not include either!
 
-Now go to the Conversation tab, set it to be a "Starting Conversation Topic", and type stuff in the conversation box. Let us say, for example, that Mary says that she was playing pool with Clive.
+Now go to the _Conversation_ tab, set it to be a "Starting Conversation Topic", and type stuff in the conversation box. Let us say, for example, that Mary says that she was playing pool with Clive.
 
 Do the same to create a topic allowing the player to ask how well she knows the doctor.
 
@@ -56,6 +56,13 @@ Topics are flagged as not visible, so will not appear in room descriptions.
 This does mean that in theory you could put all your topics in rooms rather than in the appropriate character, and that would work, as long as they never move around. Personally, I think it is better to keep them connected to the character as much as possible.
 
 
+## Adding more topics
+
+Often you will want new topics for a character to became available as a result of the player seeing or doing something. Use the `ShowTopic` function to do this.
+
+The corresponding `HideTopic` function can be used to hide a topic that is no longer available.
+
+
 ## Repeating topics
 
 By default, topics are hidden after they are seen, but you can stop that for a specific topic by unticking the "Automatically hide" checkbox.
@@ -65,12 +72,29 @@ Sometimes you might want a topic to keep appearing in the list. Perhaps the char
 
 ## Animals and gags
 
-You can flag a character as an animal, by ticking "Can only talk with this character if player.talktoanimals is true". As the text says, the player will only be able to converse if the flag player.talktoanimals is true.
-
 If either the player or the character cannot speak for some reason, you can add a string to the relevant one called "gagstring". If the player attempts to talk, this message will be displayed instead.
 ```
   player.gagstring = "You can't talk now; your mouth is full of gob-stoppers!"
 ```
+Set the attribute to null to allow conversation again.
+```
+  player.gagstring = null
+```
+In previous versions you could flag a character as an animal. The current version has a function called PlayerCannotTalkTo, which can be used to stop the player talking in some situations, and we will set it up to do the same. The function takes a single parameter, an object called "char", and returns a Boolean.
+
+Click [here](Overriding-Functions) for how to over-ride a function.
+
+Paste in this code:
+    if (GetBoolean(char, "animal") and not GetBoolean(game.pov, "talktoanimals")) {
+      msg ("You spend a few minutes talking to " + GetDisplayName(object) + ", but something seems to be missing from the conversation... like any indication the creature understands a word you say.")
+      return (true)
+    }
+    return (false)
+
+If you are writing your own custom function, it will need to test for any situation where the player cannot speak, and it that is the case, it must give a message saying why, and then return `true`. Otherwise, it should just return `false`.
+
+To get the code above to work, you should flag every animal by giving it an "animal" attribute set to `true`. If the player has some special effect that allows her to talk to animals, set "talktoanimals" on the player to true.
+
 
 ## Active Conversations
 
@@ -88,7 +112,7 @@ A new feature is the "consultable" type. Use this for encyclopedias and computer
 
 Topics are set up exactly as with conversations. In this case you probably want to untick the "Automatically hide" checkbox for each one.
 
-At its simplest, that is all there is to, however, you might want to change the "consult" script to fit your system, for example to check if the computer is turned on and connected to the internet. 
+At its simplest, that is all there is to it, however, you might want to change the "consult" script to fit your system, for example to check if the computer is turned on and connected to the internet. 
 
 Go to the object's Attributes tab, and find _consult_ (it will be in grey). Click on _Make editable copy_, and then you can modify it as you wish.
 
@@ -99,7 +123,7 @@ The important bit is this line, which will handle the topics:
 However, you may want to test first that the computer is switched on for example (the keyword _this_ refers to the object the script is attached to, by the way).
 ```
   if (not this.switchedon) {
-    msg("You wonder if you should turn o the computer to use it.")
+    msg("You wonder if you should turn on the computer to use it.")
   }
   else {
     Converse(this, "Consult ")
@@ -123,7 +147,7 @@ Hiding topics is useful when a player's actions stops that being an option. For 
 
 ## Tracking status
 
-Setting something to be a _Character_ will automatically give is an integer attribute called _state_, set to zero. This is not used by the conversation system, but can be useful for you when you are tracking the state of a character.
+Setting something to be a _Character_ will automatically give it an integer attribute called _state_, set to zero. This is not used by the conversation system, but can be useful for you when you are tracking the state of a character.
 
 Every topic has an integer attribute called _count_, set to zero. This will be increased by one each time the topic is seen, so gives a quick way to check if the player has seen it yet.
 
@@ -134,8 +158,6 @@ There is a function called TopicTest that will do some basic testing. You can ad
 
 * Topics without aliases
 
-* Topics with apostophes or quotes in the alias
-
 * Topics that try to display new topics that do not exist
 
 Delete it from game.start before publishing!
@@ -143,9 +165,16 @@ Delete it from game.start before publishing!
 
 ## Alternative Topic Placement
 
-Rather than having the topics inside the character, you can create a new room, and put them all in there. The new room must be named exavtly the same, but with "_topics" appended. You may find this more convenient, especially if the character is carrying several items anyway.
+Rather than having the topics inside the character, you can create a new room, and put them all in there. The new room must be named exactly the same, but with "_topics" appended. You may find this more convenient, especially if the character is carrying several items anyway.
 
 Note that you cannot have some topics in the character and some in the topics object. However, you can use one for one character and the other for another.
+
+
+## Topics That Expire
+
+There is a time and place for everything, and what may be a witty retort on moment is a sad and bitter comment ten minutes later. To have topics expire, you must set up a turn script, and have it call `IncConvTime` (no parameters).
+
+For topics, tick the checkbox to have it expire, and then put the number of turns it will be until it disappears.
 
 
 ## More customisation
@@ -156,7 +185,6 @@ These are the dynamic templates it uses:
 ```
 	<dynamictemplate name="NoSpeakTopics">"You wonder what you can talk to " + GetDisplayName(object) + " about..."</dynamictemplate>
 	<dynamictemplate name="NoConsultTopics">"You wonder what you can look up with " + GetDisplayName(object) + "."</dynamictemplate>
-	<dynamictemplate name="CannotTalkToAnimals">"You spend a few minutes talking to " + GetDisplayName(object) + ", but something seems to be missing from the conversation... like any indication the creature understands a word you say."</dynamictemplate>
 ```
 
 **AddExtraTopics** You can use this as a way to add extra topics, for example if you want all your characters to have some standard topics, add them this way.
@@ -179,4 +207,32 @@ This gets called only when the action is successful; for text that is part of th
     msg(s)
   </function>
 ```
+
+## Reactions
+
+You can bring characters to life more by having them react to what the player is doing. A character's reactions are like a mini-script, and have to be formated exactly to work. It is not trivial, and for this reason must first be activated. Go to the _Attributes_ tab of the game object, create a new Boolean attribute called "showreactions" and set it to true.
+
+You should now find that characters have a _Reactions_ tab, with a big text area.
+
+Each character can have a set of reactions. Each reaction will fire only once in a game, and will fire the first time the reaction's condition is true AND the character is in the same room as the player.
+
+Each reaction is described by four or more lines. The first line must be a @ on a line on its own; this indicates the start of the reaction. The second line is the name of the reaction, whilst the third is the condition. All subsequent lines are what will happen.
+
+The condition should be standard Quest code that will evaluate to true or false (you can use "this" as normal to refer to the character).
+
+The "what will happen" lines can be of various types, depending on the first character, however, most text (anything beginning with a letter or number) will be printed directly to screen.
+
+Special characters can be used to change attributes, run scripts, etc.
+
+-  If the line starts ~ then the rest of the line should be the name of another reaction for this character; that reaction will be removed along with this one.
+
+-  If the line starts # it si ignored; use for comments
+
+-  If the line starts with &, then a script is run
+
+- If the line starts with =, + or - then the given attribute is set to, incremented or decremented by the given amount.
+
+
+
+
 
