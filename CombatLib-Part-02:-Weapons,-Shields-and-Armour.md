@@ -26,9 +26,9 @@ Weapons are a bit more tricky, in that there are a lot of attributes.
 
 ### Basic Attributes
 
-The first is the attack bonus. This value is added to the player's score when determining if the attack is successful, and should probably be zero in most cases, perhaps 1 for particularly fine weapons, even as high as 2 for magical weapons.
+The first is the **attack bonus**. This value is added to the player's score when determining if the attack is successful, and should probably be zero in most cases, perhaps 1 for particularly fine weapons, even as high as 2 for magical weapons.
 
-The next three define the weapon's damage characteristic. In table-top RPGs like D&D, this might be described as 3d6+2 for a big sword. This means that on a successful hit, three six-sided dice are rolled, and 2 is added to that total to give the damage. CombatLib does just the same, and so we have three attributes: Damage dice number; damage dice sides; and damage bonus.
+The next three define the weapon's damage characteristic. In table-top RPGs like D&D, this might be described as 3d6+2 for a big sword. This means that on a successful hit, three six-sided dice are rolled, and 2 is added to that total to give the damage. CombatLib does just the same, and so we have three attributes: **damage dice number**; **damage dice sides**; and **damage bonus**.
 
 Note that armour reduces the damage for _each_ damage dice (unlike D&D). If the target has an armour of 3, and is attached with a sword that does 3d6+2 damage, the armour will reduce the damage by 9 (but to a minimum of 1), as three dice are rolled. This means that a sword doing d12 damage will be better against armour type 3 than a sword doing 3d6 damage, but the latter will be better against unarmoured foes. This allows you to tune weapon damage to a weapon type, and lets the player make tactical choices about the weapon she uses.
 
@@ -45,7 +45,7 @@ You can, optionally, set the weapon to have a magical element associated with it
 
 > Rainbow and shadow
 
-Elements are paired with their opposite. A fire sword will do double damage against a creature of frost, but only half damage against a creature of fire. All magical weapons can damage insubstantial foes.
+Elements are paired with their opposite. A fire sword will do double damage against a creature of frost, but only half damage against a creature of fire. All magical weapons can damage insubstantial foes (normal weapons have no effect).
 
 
 ### Other options
