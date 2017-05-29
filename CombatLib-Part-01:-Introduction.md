@@ -23,7 +23,7 @@ CombatLib is designed for a fantasy world. Combat is melee-based and there is sc
 ### Downloading
 
 CombatLib can be downloaded here:
-[CombatLib.zi](https://github.com/ThePix/quest/blob/master/CombatLib.zip)
+[CombatLib.zip](https://github.com/ThePix/quest/blob/master/CombatLib.zip)
 
 You will need to right click on "Raw Data", and then select "Save link as...".
 
