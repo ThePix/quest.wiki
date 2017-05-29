@@ -40,6 +40,12 @@ else {
 
 The first six lines set default values if none are set yet. The nineth line does the actual calculation, and you should feel free to change to suit your game. Here it is four plus the characters intelligence plus whatever bonus is applicable.
 
+Here is an alternative, that has 10 as the base number, and bonus items give a percentage increase (so a level 50 ring gives 50% extra; see later for how to set up the ring):
+
+```
+game.pov.mana_max = (10 + game.pov.intelligence) * (100 + game.pov.mana_bonus) / 100
+```
+
 If the `mana_max` has changed, we need to adjust the current `mana` accordingly, which is basically what the rest is doing.
 
 
