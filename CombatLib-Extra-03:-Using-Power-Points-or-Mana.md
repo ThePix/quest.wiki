@@ -69,7 +69,7 @@ SetMana
 
 ### Casting spells
 
-Now [over-ride](Overriding-Functions.html) the `OkayToCast` function, and paste in this code:
+Now [over-ride](Overriding-Functions) the `OkayToCast` function, and paste in this code:
 
 ```
 if (game.pov.mana < spell.level) {
