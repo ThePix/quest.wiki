@@ -4,7 +4,8 @@ NOTE: _This was inspired by Sora's stackable library, though the coding is prett
 
 This library offers a way to have items stack in the player inventory. If the player picks up 15 potions, you can have it so these are a single entry in the inventory pane; the player clicks on that and then gets to choose which one she wants.
 
-[StackLib](https://github.com/ThePix/quest/blob/master/StackLib.aslx)
+[StackLib](https://github.com/ThePix/quest/blob/master/StackLibrary.aslx)
+
 
 ### Library
 
