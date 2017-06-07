@@ -128,7 +128,7 @@ NOTE: _If using the on-line editor you will be unable to add custom libraries._
 
 [Save and Load](https://github.com/ThePix/quest/wiki/Save-and-Load-Library): An alternative save/load system.
 
-[Stack Library](https://github.com/ThePix/quest/wiki/StackLibrary): Have items stack in the player's inventory pane.
+[Stack Library](https://github.com/ThePix/quest/wiki/StackLib): Have items stack in the player's inventory pane.
 
 
 
