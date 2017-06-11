@@ -63,6 +63,10 @@ To check if it is before, just use not.
 
 There is a built-in command, TIME, CLOCK or WATCH, which will display the time.
 
+## The `EachTurn` Function
+
+Override this to have events fire each _real_ turn (and not fire when the player mistypes).
+
 
 ***
 
