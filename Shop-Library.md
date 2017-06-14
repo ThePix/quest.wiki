@@ -1,5 +1,7 @@
 NOTE: _This is applicable to the off-line editor only, as it is a custom library._
 
+NOTE: _The latest version is for Quest 5.7, which is only out for beta-testing at the moment. This makes displaying money much easier._
+
 This library offers a simple way to add the shopping experience to your game.
 
 [ShopLib](https://github.com/ThePix/quest/blob/master/ShopLib.aslx)
@@ -19,7 +21,11 @@ Once you have added the library to your game (see [here](https://github.com/TheP
 
 I am going to set the value to 1234, which means the player will start with £12.34 in her pocket.
 
-You might want to add `money` to the status attributes too.
+You might want to add `money` to the status attributes too; just tick the box on the _Features_ tab of the game object.
+
+You can modify how money is displayed by setting the `game.moneyformat` attribute (which is on the _Player_ tab of the game object). The rules for how to control the display are [here](http://docs.textadventures.co.uk/quest/functions/string/displaymoney.html), but for this example, we want:
+
+> "!£1,2!£1,2 in debt!"
 
 
 ### Setting up a shop
@@ -69,42 +75,6 @@ You can use the `ShopInventory` function to list what is available in the shop, 
 ### Shops that only sell
 
 In real life, you will not be able to sell anything in most shops. If you want to have a shop that will oly sell to the player, not buy anything, give it a Boolean attribute, `buyonly`, and set it to true.
-
-
-### Different currency
-
-To have the game display money in the right currency, [override](https://github.com/ThePix/quest/wiki/Overriding-Functions) the DisplayMoney function. This should return a string, and take a single parameter, value, which will be the amount. To get it to show values in gold pieces, all you need is this:
-```
-  return ("" + value + " gp")
-```
-If you are using pounds and pennies, to get it nicely formatted, use this (dollars and cents will be the same):
-```
-  pounds = value / 100
-  pennies = value % 100
-  if (pennies = 0) {
-    return ("£" + pounds + ".00")
-  }
-  else if (pennies < 10) {
-    return ("£" + pounds + ".0" + pennies)
-  }
-  else {
-    return ("£" + pounds + "." + pennies)
-  }
-```
-With a little effort, you could even do pounds, shilling and pence!
-
-
-### Different current for the status attribute
-
-To get the status attribute to display the money in the right format will take a little effort. Firstly, on the player object, create a new string attribute, `moneydisplay`. Add this as a status attribute, with this as the format string (the exclamation mark is a stand-in for the actual value):
-```
-  Money: !
-```
-Then select the money attribute, and click the _Add Change Script_ button. Paste in this script:
-```
-  game.pov.moneydisplay = DisplayMoney(game.pov.money)
-```
-You also need to add that line to the start script of the game object, so it gets set from the beginning.
 
 
 ### More than one POV?
