@@ -106,11 +106,15 @@ For more complicated systems, no need to re-invent the wheel, just use a library
 
 NOTE: _If using the on-line editor you will be unable to add custom libraries._
 
-[Annotation Library](https://github.com/ThePix/quest/wiki/Annotation-Library): Adds a _Notes_ tab to room where you can store comments that the player will not see.
+NOTE: _Some of these are now part of Quest 5.7, which is currently in beta-testing._
+
+[Annotation Library](https://github.com/ThePix/quest/wiki/Annotation-Library): Adds a _Notes_ tab to room where you can store comments that the player will not see. This is included in Quest 5.7.
 
 [Clock Library](https://github.com/ThePix/quest/wiki/Clock-Library): This allows you to track and display time in your game. Time advances with each turn, rather than in real time. For advanced users, you can also schedule events.
 
-[Clothing Library](https://github.com/ThePix/quest/wiki/Clothing-Library): An updated version of the wearables library that should handler all your clothing needs.
+[Clothing Library](https://github.com/ThePix/quest/wiki/Clothing-Library): An updated version of the wearables library that should handler all your clothing needs. This is included in Quest 5.7.
+
+[CombatLib](https://github.com/ThePix/quest/wiki/CombatLib): A comprehensive library for magic and melee in a fantasy RPG. A series of tutorials will take you through how to create your own monsters, spells and equipment.
 
 [Conversation Library](https://github.com/ThePix/quest/wiki/Conversations:-Library): Build dynamic conversations for your NPCs. Now you can also add consultables (computers, encyclopedeas, etc.) to your game.
 
@@ -118,17 +122,15 @@ NOTE: _If using the on-line editor you will be unable to add custom libraries._
 
 [Liquid Library](https://github.com/ThePix/quest/wiki/Liquid-Library): Allows you to handle liquids in your game, with the capability for them to be mixed to produce new liquids.
 
+[Save and Load](https://github.com/ThePix/quest/wiki/Save-and-Load-Library): An alternative save/load system.
+
 [Shipwide Library](https://github.com/ThePix/quest/wiki/Library:-Port-and-starboard): Changes all the compass directions, to ship-style directions, port, starboard, forward and aft.
 
 [Shop Library](https://github.com/ThePix/quest/wiki/Shop-Library): Allow the player to buy and sell goods.
 
-[TextProcessorPlus](https://github.com/ThePix/quest/wiki/Library:-Text-Processor-Plus): Added functionality for the built-in text processor, including colour, popups and support for clothing.
-
-[CombatLib](https://github.com/ThePix/quest/wiki/CombatLib): A comprehensive library for magic and melee in a fantasy RPG. A series of tutorials will take you through how to create your own monsters, spells and equipment.
-
-[Save and Load](https://github.com/ThePix/quest/wiki/Save-and-Load-Library): An alternative save/load system.
-
 [Stack Library](https://github.com/ThePix/quest/wiki/StackLib): Have items stack in the player's inventory pane.
+
+[TextProcessorPlus](https://github.com/ThePix/quest/wiki/Library:-Text-Processor-Plus): Added functionality for the built-in text processor, including colour, popups and support for clothing. This is included in Quest 5.7.
 
 
 
