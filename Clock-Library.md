@@ -179,3 +179,31 @@ Set `game_clock.clockmsg` to a new string to change the message when the player 
 ```
   game_clock.clockmsg = "You glance at you watch, and see it is ###."
 ```
+
+
+### Dates
+
+_Note:_ This was added in version 3.1.
+
+If you game is happening over several days, weeks or months, you may want to track the date. The system tracks the current day in `game_clock.days`. Note that this must be greater than zero at the start (set in `SetTime`). Note that the events system is limited to 99 days (as it takes a two digit day), however, if you are not using that it should be good for over 4000 years!
+
+You can use the `Date` function to get the current date as a string.
+
+```
+msg("Today is " + Date())
+```
+
+Dates are relative to the year `game_clock.startyear`, which is 2000 by default, but could be changed in your game start script:
+
+```
+game_clock.startyear = 2017
+```
+
+Note that this is an approximation to the Gregorian Calendar; it will handle simple leap years, but is not perfect. It will consider 1900, for example, to be a leap year, however, it is fine for 1901 to 2099, which should cover most games.
+
+You can override DisplayDate to alter how the date is actually shown (for example, to have months displayed in another language). For reference, here is the default. Note that month zero is blank, as months (and days) count from 1.
+
+```
+months = Split(";January;February;March;April;May;June;July;August;September;October;November;December", ";")
+return ("" + day + "th of " + StringListItem(months, month) + ", " + year)
+```
