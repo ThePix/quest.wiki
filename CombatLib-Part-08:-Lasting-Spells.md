@@ -44,7 +44,7 @@ list add (player.immunities, "fire")
 ```
 And the cancel script:
 ```
-list add (player.immunities, "fire")
+list remove (player.immunities, "fire")
 ```
 
 ### Bonus To...
@@ -86,7 +86,7 @@ Now if you go into the game and cast the spell, everything you were wearing or c
 
 ### Special Attack
 
-Great, but not much use. Also, if you attack anything, you will be fighting with your fist. We can change that. Create a new object and put it in a room the player cannot get to (I keep a room called "nowhere" for this sort of thing). Call is "wolf attack", and on the _Combat_ tab set it to be a "Weapon". Give it some decent stats. Now go back to the "Wolfform" spell, and set the special attack to "wolf attack".
+Great, but not much use. Also, if you attack anything, you will be fighting with your fist. We can change that. Create a new object and put it in a room the player cannot get to (I keep a room called "nowhere" for this sort of thing). Call it "wolf attack", and on the _Combat_ tab set it to be a "Weapon". Give it some decent stats. Now go back to the "Wolfform" spell, and set the special attack to "wolf attack".
 
 Now if you go into the game, when the spell is active your will have a ferocious attack against those goblins.
 
@@ -106,7 +106,7 @@ player.defencebonus = player.defencebonus - 3
 player.magicbonus = player.magicbonus + 10
 msg ("You feel like your body is being turned inside out...")
 ```
-The first line stops the player talking - but assumes you are using ConvLib (otherwise you wll need to do some coding yourself to get this to work). The next two lines do he bonus and penalty, and finally a description of the process.
+The first line stops the player talking - but assumes you are using ConvLib (otherwise you will need to do some coding yourself to get this to work). The next two lines do the bonus and penalty, and finally a description of the process.
 
 ### Time Limited
 
