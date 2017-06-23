@@ -1,8 +1,8 @@
 NOTE: _This is applicable to the off-line editor only, as it is a custom library._
 
-NOTE: _The latest version is for Quest 5.7, which is only out for beta-testing at the moment. This makes displaying money much easier._
+NOTE: _The latest version, 1.3, is for Quest 5.7, which is only out for beta-testing at the moment._
 
-This library offers a simple way to add the shopping experience to your game.
+This library offers a simple way to add the shopping experience to your game. The way it works is that each shop has a separate room, not accessible to the player, where stock is kept. Items there can be purchased, but cannot be taken.
 
 [ShopLib](https://github.com/ThePix/quest/blob/master/ShopLib.aslx)
 
@@ -10,23 +10,18 @@ This library offers a simple way to add the shopping experience to your game.
 
 You should think about how finely you want to track money. In UK terms, do you want to counts the pennies, or just the pounds? If you want to track pennies, then all your prices should be in pennies; computers are happiest handling whole numbers, so it is best to work in whole numbers of pennies, rather than using decimals and floating point.
 
-You should decide what units you will be using at the start, before putting the numbers into Quest. For the sake of this tutorial, I will be working in pennies.
+For this tutorial, we will be working in pennies.
 
 
-## A Basic Shop
+### Setting up
 
-### Setting up the player
+Add the library to your game (see [here](https://github.com/ThePix/quest/wiki/Using-Libraries) for how).
 
-Once you have added the library to your game (see [here](https://github.com/ThePix/quest/wiki/Using-Libraries) for how), the next step is to add an integer attribute to the player object called `money`. Set it to however much money the player should have at the start.
+The system is an extension to the [built-in money system](http://docs.textadventures.co.uk/quest/score_health_money.html), so the next step is to set that up. Give the player £6.35 (i.e., set money to 635). The format for money should be:
 
-I am going to set the value to 1234, which means the player will start with £12.34 in her pocket.
+> £!1.2!
 
-You might want to add `money` to the status attributes too; just tick the box on the _Features_ tab of the game object.
-
-You can modify how money is displayed by setting the `game.moneyformat` attribute (which is on the _Player_ tab of the game object). The rules for how to control the display are [here](http://docs.textadventures.co.uk/quest/functions/string/displaymoney.html), but for this example, we want:
-
-> "!£1,2!£1,2 in debt!"
-
+If your game allows the player to assume control of more than one point-of-view, you should set the `money` attribute for each of these player objects. Each will have his or her own cash to spend.
 
 ### Setting up a shop
 
@@ -37,16 +32,16 @@ You may want to have the stock room inside the shop; if so set it to be invisibl
 
 ### Setting up merchandise
 
-So we have a shop, now we need to put stuff in it for sale. Any object in the stockroom that has an integer attribute `price` will be available. Just create the object in the stockroom, give it an integer attribute, `price`, and set the value as appropriate. Let us add a ball at 199, and a hat at 1399.
+So we have a shop, now we need to put stuff in it for sale. Just create the object in the stockroom, and set its price (on the _inventory_ tab). Let us add a ball at 199, and a hat at 1399.
 
 If you now go into the game, you should be able to buy the ball, but not the hat, because it is more money than you have. It will say you spent 199 credits, but we can sort that later.
 
 Note that if the player just types BUY in the shop, she will see a list of items for sale, with the cost, and select from that menu.
 
 
-### Setting up treasure
+### Setting up items to sell
 
-By treasure, I mean items the player can find and sell to make money. Treasure is set up just like goods in the shop; just give it price attribute.
+Everything has a price of zero by default. To give items the player finds a value, just modify their price.
 
 
 ### Conclusion
@@ -58,9 +53,9 @@ So now we have a basic shop, where the player can buy and sell goods, without an
 
 ### Clones and junk
 
-In real life shops usually have several of each item. If it sells milk, it will have a lot of bottles. To have an item in the shop's stock get cloned instead of moved to the player's inventory, give it a Boolean attribute, `cloneonpurchase`, and set it to true. Now whe the player purchases the item, a clone will be created, and that will get added to her inventory. The original will remain in stock.
+In real life shops usually have several of each item. If it sells milk, it will have a lot of bottles. To have an item in the shop's stock get cloned instead of moved to the player's inventory, give it a Boolean attribute, `cloneonpurchase`, and set it to true. Now when the player purchases the item, a clone will be created, and that will get added to her inventory. The original will remain in stock.
 
-Conversely, when a player sells something to the shop, you might not want it to go into the shops stock. In that case, give it a Boolean attribute, `destroyonsale`, and set it to true. I would advice doing this for anything that has `cloneonpurchase` set.
+Conversely, when a player sells something to the shop, you might not want it to go into the shops stock. In that case, give it a Boolean attribute, `destroyonsale`, and set it to true. By default, this will also be the case for anything that has `cloneonpurchase` set, but you can prevent the clones being destroyed by setting `destroyonsale` to false (i.e., if present, `destroyonsale` determines the fate, if not present clones are destroyed, others are not).
 
 If the player is in a shop, and types SELL JUNK, any items in get inventory flagged as `destroyonsale` will get sold.
 
@@ -74,37 +69,32 @@ You can use the `ShopInventory` function to list what is available in the shop, 
 
 ### Shops that only sell
 
-In real life, you will not be able to sell anything in most shops. If you want to have a shop that will oly sell to the player, not buy anything, give it a Boolean attribute, `buyonly`, and set it to true.
-
-
-### More than one POV?
-
-If your game allows the player to assume control of more than one point-of-view, you should add the `money` to each of these player objects. Each will have his or her own cash to spend.
+In real life, you will not be able to sell anything in most shops. If you want to have a shop that will only sell to the player, not buy anything, give it a Boolean attribute, `buyonly`, and set it to true.
 
 
 ### Profits for merchants
 
-Your shop keepers will want to make a profit, which means selling at a higher price than they pay for. By default, that is not the case, there is just one flat rate. You can change that by [overriding](https://github.com/ThePix/quest/wiki/Overriding-Functions) the `BuyingPrice` and/or `SellingPrice` functions, both of which must return an integer, and take a single parameter, price. If you want shop keepers to buy goods at only half their value, the code for `SellingPrice` (because it is the player selling) would look like this:
+Your shop-keepers will want to make a profit, which means selling at a higher price than they pay. By default, that is not the case, there is just one flat rate. You can change that by [overriding](https://github.com/ThePix/quest/wiki/Overriding-Functions) the `BuyingPrice` and/or `SellingPrice` functions, both of which must return an integer, and take a single parameter, the object. If you want shop keepers to buy goods at only half their value, the code for `SellingPrice` (because it is the player selling) would look like this:
 ```
-  return (price / 2)
+  return (obj.price / 2)
 ```
 
 You could have a shop offer a discount too. Use this code in BuyingPrice, and if the shop has an int attribute called "discount", the player will buy stuff at a discount. For 15% off, set discount to 15.
 
 ```
   if (HasInt(player.parent, "discount")) {
-    return (price * (100 - player.parent.discount) / 100)
+    return (obj.price * (100 - player.parent.discount) / 100)
   }
-  return (price)
+  return (obj.price)
 ```
 
 Adapted from Deeper, if the player has the status (i.e., spell) "Merchant's Tongue", she can sell the item for 25% extra if `SellingPrice` has this code:
 
 ```
   if (players.status = "Merchant's Tongue") {
-    return (price * (125) / 100)
+    return (obj.price * (125) / 100)
   }
-  return (price)
+  return (obj.price)
 ```
 
 ### Inventory limits
@@ -118,15 +108,19 @@ The library uses a number of dynamic templates, and you can [override](https://g
 
 Here is a full list of existing templates.
 ```
-  <dynamictemplate name="TakeSuccessful">"You pick " + object.article + " up."</dynamictemplate>
   <dynamictemplate name="NotForSale">"Sorry " + GetDisplayName(object) + " is not for sale."</dynamictemplate>
   <dynamictemplate name="CannotAfford">"You look longingly at " + GetDisplayName(object) + ", but you cannot afford it."</dynamictemplate>
-  <dynamictemplate name="BuySuccessful">"You buy " + GetDisplayName(object) + " for " + DisplayMoney(_GetBuyingPrice(object)) + "."</dynamictemplate>
-  <dynamictemplate name="SellSuccessful">"You sell " + GetDisplayName(object) + " for " + DisplayMoney(_GetSellingPrice(object)) + "."</dynamictemplate>
+  <dynamictemplate name="BuySuccessful">"You buy " + GetDisplayName(object) + " for " + DisplayMoney(BuyingPrice(object)) + "."</dynamictemplate>
+  <dynamictemplate name="SellSuccessful">"You sell " + GetDisplayName(object) + " for " + DisplayMoney(SellingPrice(object)) + "."</dynamictemplate>
   <dynamictemplate name="NotAShop">"Where do you think you are, a shop or something?"</dynamictemplate>
   <dynamictemplate name="BuyOnly">"You cannot sell things here - only buy."</dynamictemplate>
-  <dynamictemplate name="NoPrice">"No one wants to buy " + GetDisplayName (object) + "."</dynamictemplate>
   <dynamictemplate name="DoNotHaveToSell">"You do not have " + GetDisplayName (object) + "."</dynamictemplate>
-  <dynamictemplate name="NotBuyHere">"You can't buy " + game.buycommandtext + " here."</dynamictemplate>
   <dynamictemplate name="ShopMenuHeader">"Item to purchase (have " + DisplayMoney(game.pov.money) + ")"</dynamictemplate>
+  <dynamictemplate name="ChangeMind">"You think about making a purchase, but decide not to."</dynamictemplate>
 ```
+
+### Actually no thanks
+
+If you add a Boolean attribute, "addnothingtoshoplist" to the game object and set it to true, then when the player does BUY and is presented with a list, "Nothing" will be added to the list, and the player will have to make a choice before proceeding.
+
+You can override the `ChangeMind` template to change the default response
