@@ -28,7 +28,9 @@ For the GameBrowser project, still in the properties, going to the code analysis
 ```
 C:\Program Files (x86)\Microsoft Visual Studio 14.0\Team Tools\Static Analysis Tools\Rule Sets\MinimumRecommendedRules.ruleset
 ```
-I did the same for IASL and Quest projects. This solved three warnings. At this point I thought it was good enough!
+I did the same for IASL and Quest projects. This solved three warnings. Some people have also reported having to do similar for EditorController, and it is possible others too.
+
+At this point I thought it was good enough!
 
 ### Unit Tests
 
