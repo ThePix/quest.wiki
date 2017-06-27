@@ -79,7 +79,7 @@ The upshot is that all these use `JS.addText`.
 
 ## Other Changes
 
-There are several methods on the `JS` object, though none seem to be documented. However, the most important is `JS.eval`, which you can see used in other pages on the user interface. It causes the given string to get evaluated as JavaScript code, which effectively allows us to do anything to the interface (except get information from it).
+The `JS` object can be used to access any JavaScript function, including any you add yourself. However, the most important is `JS.eval`, which you can see used in other pages on the user interface. It causes the given string to get evaluated as JavaScript code, which effectively allows us to do anything to the interface (except get information from it).
 
 Using jQuery we can readily access any element on the web page, as long as we know its ID, and change its CSS properties, or its content or its position in the page.
 
