@@ -25,7 +25,7 @@ The first problem is that the player has to type the exact string “man”. Wha
 To do this, replace the third line with this:
 ```
   if (IsRegexMatch  ("man", LCase (result))) {
-``
+```
 The LCase function will convert the player's text to all lower case, so “Man” will be handled as “man”. This text will then be matched against a Regex (a pattern) rather than a specific string. As long as the player has “man” somewhere in the answer, the pattern will match.
 
 In this case, that will match human and woman too, which is great. Usually multiple answers are not so convenient, but you can do that too - just put them inside brackets and separate each with a vertical bar.
