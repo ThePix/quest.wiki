@@ -1,4 +1,4 @@
-_Node:_ This is for Quest 5.7 or later.
+_Node:_ This is for Quest 5.7 or later, however, there are functions at the end of this tutorial that you can add to your game that should allow this to work with earlier versions. You should add the functions first, and check your game will start before anything else.
 
 This is a way to model a computer system that gives the user a set number of options in a menu. When the player makes a selection, she is presented with a new screen, and a new set of options. What we have, then, is a set of nodes, each of which has a set of options leading to other nodes...
 
@@ -83,4 +83,65 @@ foreach (o, FilterByAttribute(GetDirectChildren(this), "visible", true)) {
 if (not flag) {
   msg ("You have no messages")
 }
+```
+
+### Pre Quest 5.7
+
+If you are using an earlier version of Quest, you should be able to get this o work by adding these functions. When you (or the web runner) upgrade to Quest 5.7, you can delete these from your game.
+
+```
+  <function name="ScopeUnlockedExitsForRoom" parameters="room" type="objectlist">
+    result = NewObjectList()
+    foreach (exit, AllExits()) {
+      if (exit.parent = room) {
+        if (exit.visible and not exit.locked) {
+          if (GetBoolean(room, "darklevel")) {
+            if (GetBoolean(exit, "lightsource")) {
+              list add (result, exit)
+            }
+          }
+          else {
+            list add (result, exit)
+          }
+        }
+      }
+    }
+    return (result)
+  </function>  
+
+  <function name="ObjectListToStringList" parameters="list, att" type="stringlist">
+    l = NewStringList()
+    foreach (o, list) {
+      if (HasString(o, att)) {
+        list add (l, GetString(o, att))
+      }
+    }
+    return (l)
+  </function>
+  
+  <function name="FilterByType" parameters="lst, t" type="objectlist">
+    l = NewObjectList()
+    foreach (o, lst) {
+      if (DoesInherit(o, t)) list add (l, o)
+    }
+    return (l)
+  </function>
+
+  <function name="FilterByAttribute" parameters="lst, name, value" type="objectlist">
+    l = NewObjectList()
+    foreach (o, lst) {
+      val = GetAttribute(o, name)
+      if (Equal(val, value)) list add (l, o)
+    }
+    return (l)
+  </function>
+
+  <function name="FilterByNotAttribute" parameters="lst, name, value" type="objectlist">
+    l = NewObjectList()
+    foreach (o, lst) {
+      val = GetAttribute(o, name)
+      if (not Equal(val, value)) list add (l, o)
+    }
+    return (l)
+  </function>
 ```
