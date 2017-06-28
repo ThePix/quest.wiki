@@ -1,4 +1,6 @@
-_Node:_ This is for Quest 5.7 or later, however, there are functions at the end of this tutorial that you can add to your game that should allow this to work with earlier versions. You should add the functions first, and check your game will start before anything else.
+_Note:_ This is for Quest 5.7 or later, however, there are functions at the end of this tutorial that you can add to your game that should allow this to work with earlier versions. You should add the functions first, and check your game will start before anything else.
+
+_Note:_ This system could readily be used for a conversation system.
 
 This is a way to model a computer system that gives the user a set number of options in a menu. When the player makes a selection, she is presented with a new screen, and a new set of options. What we have, then, is a set of nodes, each of which has a set of options leading to other nodes...
 
