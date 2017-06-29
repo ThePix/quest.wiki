@@ -124,8 +124,9 @@ NOTE: _Some of these are now part of Quest 5.7, which is currently in beta-testi
 
 [Liquid Library](https://github.com/ThePix/quest/wiki/Liquid-Library): Allows you to handle liquids in your game, with the capability for them to be mixed to produce new liquids.
 
-[Save and Load](https://github.com/ThePix/quest/wiki/Save-and-Load-Library): An alternative save/load system.
+[Quest Library](https://github.com/ThePix/quest/wiki/Quest-Library): A way to track quests in Quest.
 
+[Save and Load](https://github.com/ThePix/quest/wiki/Save-and-Load-Library): An alternative save/load system.
 
 [Second Inventory Pane](https://github.com/ThePix/quest/wiki/Second-Inventory-Library): Add a second inventory pane to your game (for spells, for example).
 
