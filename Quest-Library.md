@@ -111,8 +111,8 @@ Now back to Mary. We want Mary to give the quest to the player when the player t
 if (apple.parent = null) {
   msg ("Well I was going to ask you for an apple...")
 }
-else if (apple.parent = Mary) {
-  msg ("Thanks for the apply.")
+else if (QuestState(apple_for_mary) = "Successful") {
+  msg ("Thanks for the apple.")
 }
 else if (QuestState(apple_for_mary) = "Inactive") {
   msg ("Can you get me an apple please?")
@@ -123,6 +123,6 @@ else {
 }
 ```
 
-We better go through that. First it checks if the apple has been eaten (if it has, apple.parent will be null). Then it checks if Mary already has the apple. Then it checks if the quest has yet to be given. Note that it gives a message in every situation - the player will expect a response of some sort.
+We better go through that. First it checks if the apple has been eaten (if it has, apple.parent will be null). Then it checks if the quest has already been completed. Then it checks if the quest has yet to be given. Note that it gives a message in every situation - the player will expect a response of some sort.
 
 Now play the game and see if you can complete the quest.
