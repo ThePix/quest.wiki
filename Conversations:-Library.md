@@ -2,6 +2,8 @@ NOTE: _This page is currently a work in progress!_
 
 NOTE: _This is not applicable to the on-line editor, which does not support custom libraries._
 
+NOTE: _This version is for Quest 5.7, which is currently in beta-testing._
+
 There are several approaches to conversations in interactive fiction, and Quest can handle most without a problem.
 
 This page is about one specific approach, using dynamic menus. I wrote a library for this some years ago, and it has proved to be one of the most popular. You can download the latest version here (see [here](https://github.com/ThePix/quest/wiki/Using-Libraries) for how to add a library to your game):
@@ -138,11 +140,11 @@ Behind the scenes, each topic has two flags controlling whether it will appear i
 
 What this means is that if you set a topic to be hidden, and later set it to be displayed, the hidden will take priority, and it will stay hidden.
 
-To get a topic to display, use its "show" script. To hide it, use the "hide script.
+To get a topic to display, use the `ShowTopic` function. To hide it, use `HideTopic`.
 ```
-  do(topic, "show")
+  ShowTopic(topic)
 
-  do(topic, "hide") 
+  HideTopic(topic) 
 ```
 Hiding topics is useful when a player's actions stops that being an option. For example, if the player has to choose between two option, each option should hide the other one in the script section.
 
