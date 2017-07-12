@@ -85,6 +85,8 @@ In previous versions you could flag a character as an animal. The current versio
 Click [here](Overriding-Functions) for how to over-ride a function.
 
 Paste in this code:
+
+
     if (GetBoolean(char, "animal") and not GetBoolean(game.pov, "talktoanimals")) {
       msg ("You spend a few minutes talking to " + GetDisplayName(object) + ", but something seems to be missing from the conversation... like any indication the creature understands a word you say.")
       return (true)
