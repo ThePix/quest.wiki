@@ -82,15 +82,15 @@ Set the attribute to null to allow conversation again.
 ```
   player.gagstring = null
 ```
-In previous versions you could flag a character as an animal. The current version has a function called PlayerCannotTalkTo, which can be used to stop the player talking in some situations, and we will set it up to do the same. The function takes a single parameter, an object called "char", and returns a Boolean.
+In previous versions you could flag a character as an animal. The current version has a function called `PlayerCannotTalkTo`, which can be used to stop the player talking in some situations, and we will set it up to do the same. The function takes a single parameter, an object called "c", and returns a Boolean.
 
 Click [here](Overriding-Functions) for how to over-ride a function.
 
 Paste in this code:
 
 
-    if (GetBoolean(char, "animal") and not GetBoolean(game.pov, "talktoanimals")) {
-      msg ("You spend a few minutes talking to " + GetDisplayName(object) + ", but something seems to be missing from the conversation... like any indication the creature understands a word you say.")
+    if (GetBoolean(c, "animal") and not GetBoolean(game.pov, "talktoanimals")) {
+      msg ("You spend a few minutes talking to " + GetDisplayName(c) + ", but something seems to be missing from the conversation... like any indication the creature understands a word you say.")
       return (true)
     }
     return (false)
