@@ -29,18 +29,6 @@ http://docs.textadventures.co.uk/quest/tutorial/
 [Images](#images)
 
 
-## <a name="foundations"></a>Some Foundations
-
-[On-line vs Off-line editor](https://github.com/ThePix/quest/wiki/On-line-vs-Off-line-Editor): There are limitations to using the on-line editor; this explains them.
-
-[Using Libraries](https://github.com/ThePix/quest/wiki/Using-Libraries): Adding custom libraries to your game is a simple way to quickly add new features. Sadly, not possible in using the on-line editor.
-
-[How to copy-and-paste code](https://github.com/ThePix/quest/wiki/How-to-Copy-and-Paste-Code): If you want to use Quest properly, you need to know how to copy-and-paste code, even if the code itself means absolutely nothing to you.
-
-[Overriding Functions](https://github.com/ThePix/quest/wiki/Overriding-Functions): Overriding functions is a technique you need to properly use several libraries (not applicable to the on-line editor).
-
-[Publishing your game](https://github.com/ThePix/quest/wiki/Publishing-Quest-games-(inc.-size-limitations)): How to make your game available to the public.
-
 ## <a name="general"></a>General Tutorials
 
 How to do things like names and functions that apply to systems across most game.
@@ -93,10 +81,6 @@ How to set up specific systems for your game.
 
 [Followers](https://github.com/ThePix/quest/wiki/Followers): How to have one or more characters follow the player.
 
-[Ask a Question](https://github.com/ThePix/quest/wiki/Ask-a-Question): How to the player an open-ended question, such a riddle.
-
-[More Options for DROP](https://github.com/ThePix/quest/wiki/More-Options-For-DROP): Dropping items in some locations could result in them ending up elsewhere.
-
 [Enhanced Wait](https://github.com/ThePix/quest/wiki/Enhanced-Waiting): Allow the player to wait an arbitrary number of turns, but interrupt the waiting if necessary.
 
 [Computer system](https://github.com/ThePix/quest/wiki/Modelling-a-computer-system): Modelling a computer interface that is navigated by selecting from a menu.
@@ -114,11 +98,7 @@ NOTE: _If using the on-line editor you will be unable to add custom libraries._
 
 NOTE: _Some of these are now part of Quest 5.7, which is currently in beta-testing._
 
-[Annotation Library](https://github.com/ThePix/quest/wiki/Annotation-Library): Adds a _Notes_ tab to room where you can store comments that the player will not see. This is included in Quest 5.7.
-
 [Clock Library](https://github.com/ThePix/quest/wiki/Clock-Library): This allows you to track and display time in your game. Time advances with each turn, rather than in real time. For advanced users, you can also schedule events.
-
-[Clothing Library](https://github.com/ThePix/quest/wiki/Clothing-Library): An updated version of the wearables library that should handler all your clothing needs. This is included in Quest 5.7.
 
 [CombatLib](https://github.com/ThePix/quest/wiki/CombatLib): A comprehensive library for magic and melee in a fantasy RPG. A series of tutorials will take you through how to create your own monsters, spells and equipment.
 
@@ -175,3 +155,20 @@ NOTE: _You can experiment with this on-line, but as the_ InitUserInterface _func
 [Images Part 01: Basic techniques](https://github.com/ThePix/quest/wiki/Images-Part-01:-Basic-techniques): Aligning images, transparency, overlapping...
 
 [Images Part 02: Creating images on the fly](https://github.com/ThePix/quest/wiki/Images-Part-02:-Creating-images-on-the-fly): Use SVG to generate images in Quest code.
+
+## <a name="reference"></a>Reference
+
+[On-line vs Off-line editor](https://github.com/ThePix/quest/wiki/On-line-vs-Off-line-Editor): There are limitations to using the on-line editor; this explains them.
+
+[Publishing your game](https://github.com/ThePix/quest/wiki/Publishing-Quest-games-(inc.-size-limitations)): How to make your game available to the public.
+
+[Tips and Tricks for Editing in Full Code View](https://github.com/ThePix/quest/wiki/Tips-and-Tricks-for-Editing-in-Full-Code-View): Occasionally it is useful to edit the XML code.
+
+[Unit Testing](https://github.com/ThePix/quest/wiki/Unit-Testing-Libraries): Unit testing is a common technique for coders to ensure their code works. Here is how to do it in Quest.
+
+
+[Quest Source Code](https://github.com/ThePix/quest/wiki/Quest-Source-Code): Getting the underlying C# code to run with Visual Studio.
+
+[XML and HTML](https://github.com/ThePix/quest/wiki/XML-and-HTML): Related technologies used by Quest.
+
+[YAML to Quest](https://github.com/ThePix/quest/wiki/YAML-to-Quest-(using-Ruby)): Converting a text file in YAML to Quest, using Ruby.
