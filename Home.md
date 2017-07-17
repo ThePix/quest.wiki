@@ -1,10 +1,14 @@
-This site comprises tutorials and libraries written by me for Quest 5 (in some cases older versions are also on the Quest documentation site; note that only material written by myself is reproduced here unless otherwise attributed).
+This site comprises tutorials and libraries written by me for Quest 5. Since I starting this site, I have become responsible for the updating of Quest and the official Quest documentation, so there is some stuff repeated, and some material from here will probably disappear and reappear over there. Ultimately this will site will have libraries and guides for using them, plus the more advanced guides.
+
+This site is, as of 17/Jul/17, orientated to Quest 5.7, which is the latest version, and more-or-less the web version of Quest (there are some bugs being worked out). Much will also apply to earlier versions, but no guarantee. Many of the changes in 5.7 were to make things easier, and I intend to exploit that whereever I can!
+
+## Quest
 
 Quest is software designed for creating and playing text adventures, and its main site is here:
 
 http://textadventures.co.uk/
 
-If you are just starting with Quest, you are best starting with Alex's tutorial, which is here:
+If you are just starting with Quest, you are best starting with the official tutorial, which is here:
 
 http://docs.textadventures.co.uk/quest/tutorial/
 
