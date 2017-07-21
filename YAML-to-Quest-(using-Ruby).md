@@ -202,3 +202,18 @@ This will produce a file, quest.xml. Open it up, and paste the XML into you game
 ```
   </game>
 ```
+
+
+### Object prefixes
+
+You can add a prefix to every object generated (this would be useful if you are working on a group project and you need to demarcate your objects to avoid a name conflict). You will need to change the Ruby code, so open YamlToQuest.rb wih a text editor. Line 11 looks like this:
+
+```
+OBJECT_PREFIX = ""
+```
+
+Put your desired prefix inside the quotes, for instance like this:
+
+```
+OBJECT_PREFIX = "px_"
+```
