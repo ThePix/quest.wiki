@@ -4,9 +4,9 @@ Quest uses four languages, including XML. If you click on Tools - Code view you 
 
 Quest also uses Javascript, but unless you want to do fancy stuff with the interface, you can ignore that. This is not about JavaScript.
 
-quest is written in C#, but you will never need to know anything about C# to create games.
+Quest is written in C#, but you will never need to know anything about C# to create games.
 
-The important one is the one used in scripts, and that is unique to Quest. It is kind of similar to C++/Java and many of the built-in functions come from Visual BASIC.
+The important one is the one used in scripts, ASL, and that is unique to Quest. It is kind of similar to C++/Java and many of the built-in functions come from Visual BASIC.
 
 
 ## A Note About Objects
@@ -18,7 +18,7 @@ Note: The word "object" has two distinct meanings in Quest. Firstly it can mean 
 
 Scripts are found in several places in Quest. Functions and commands are little more than scripts, but you can also attach scripts to items, rooms and exits. Rooms can be set to run a script when the player enters or leaves. Verbs on objects are all scripts, exits can run a script when used, items can run a script when picked up or dropped.
 
-If using the off-line editor, to see code look for the script on an object, and click on the seventh icon, _View code_. If on-line, there is a "Code view" button under the script.
+If using the off-line editor, to see code look for the script on an object, and click on the seventh icon, _View code_. If on-line, there is a "Code view" button under the script, so much easier to find.
 
 Here is an example from a built-in command, INVENTORY:
 ```
@@ -57,7 +57,7 @@ In Quest code, "this" has a special meaning, it refers to the object that this s
 All exits have a "to" attribute which is an object (or technically a pointer to an object); the destination of the exit, so "this.to" is the destination of the exit.
 
 
-What is "parent"
+## What is "parent"
 
 All items and exits have a "parent" attribute (rooms can too). It indicates the object's position in the hierarchy in the left pane, or who the object belongs to. Any item that belongs to the player is in the player's inventory; it has the player as its parent. Any item or exit in a room has that room as the parent, and similarly if the player has a room as its parent, then the player is in that room. Any item that has another item as its parent is inside that object (though you need to set up the latter as a container for that to work properly).
 
