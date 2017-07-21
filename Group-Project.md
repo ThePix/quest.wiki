@@ -1,4 +1,4 @@
-Following a recent discussion on the Ques forum, I have been thinking about how a group could collaborate to create a game. What I am thinking of here is a vertical division of labour, with each person responsible for one zone, and the player able to travel to each zone from a central hub.
+Following a recent discussion on the Quest forum, I have been thinking about how a group could collaborate to create a game. What I am thinking of here is a vertical division of labour, with each person responsible for one zone, and the player able to travel to each zone from a central hub.
 
 With a view to how that might work in practice, I created a template game and library. The way it would work is each person creates their own game, based on the template. At the same time the library can be developed, and updates sent to authors as appropriate. At the end of the process, each zone is converted to a library, and added to the master (which would potentially be a blank template).
 
