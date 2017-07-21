@@ -52,6 +52,12 @@ The objects themselves belong to the "Objs" attribute, so each object needs exac
 Now you need the program to convert it.
 
 ```ruby
+# This will be added to every object and room
+# Useful for a group project to avoid name collisions
+OBJECT_PREFIX = ""
+
+
+
 require 'yaml'
 
 LIST1 = "North;Northeast;East;Southeast;South;Southwest;West;NorthWest;Up;Down;In;Out".split ";"
@@ -75,7 +81,7 @@ class Room
   end
 
   def to_s
-    s = "    <object name=\"#{@name}\">\n"
+    s = "    <object name=\"#{OBJECT_PREFIX}#{@name}\">\n"
     s += "      <inherit name=\"editor_room\" />\n"
     s += "      <alias>#{@alias}</alias>\n"
     s += "      <description><![CDATA["
@@ -83,7 +89,7 @@ class Room
     s += "]]></description>\n"
     s += "      <inside />\n" if @inside
     @objects.each do |k, v|
-      s += "      <object name=\"#{k.gsub(' ', '_').gsub(/[^\w]/, '').downcase}\">\n"
+      s += "      <object name=\"#{OBJECT_PREFIX}#{k.gsub(' ', '_').gsub(/[^\w]/, '').downcase}\">\n"
       s += "        <inherit name=\"editor_object\" />\n"
       s += "        <alias>#{k}</alias>\n"
       s += "        <scenery/>\n"
@@ -113,7 +119,7 @@ class Exit
   end
   
   def to_s
-    s = "    <exit alias=\"#{@dir.downcase}\" to=\"#{@to.name}\">\n"
+    s = "    <exit alias=\"#{@dir.downcase}\" to=\"#{OBJECT_PREFIX}#{@to.name}\">\n"
     s += "      <inherit name=\"#{@dir.downcase}direction\" />\n"
     s += "      <message>#{@message}</message>\n" if @message
     s += "    </exit>\n"
@@ -180,7 +186,7 @@ File.open("quest.xml", "w") do |file|
       file << el.to_s
     else
       file << "  </object>\n" if flag
-      file << "  <object name=\"#{el}\">\n"
+      file << "  <object name=\"#{OBJECT_PREFIX}#{el.gsub(' ', '_').gsub(/[^\w]/, '').downcase}\">\n"
       file << "    <inherit name=\"editor_room\" />\n"
       flag = true
     end
@@ -206,7 +212,7 @@ This will produce a file, quest.xml. Open it up, and paste the XML into you game
 
 ### Object prefixes
 
-You can add a prefix to every object generated (this would be useful if you are working on a group project and you need to demarcate your objects to avoid a name conflict). You will need to change the Ruby code, so open YamlToQuest.rb wih a text editor. Line 11 looks like this:
+You can add a prefix to every object generated (this would be useful if you are working on a group project and you need to demarcate your objects to avoid a name conflict). You will need to change the Ruby code, so open YamlToQuest.rb wih a text editor, and look for this line (it is pretty much at the top):
 
 ```
 OBJECT_PREFIX = ""
