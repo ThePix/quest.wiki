@@ -110,6 +110,14 @@ Use `IsDimensionCompleted(object gateway)` to discover if your dimension as comp
 Use `AreAllDimensionsCompleted()` to discover if all the dimensions have been completed. This could be used in the hub to test if the game is over.
 
 
+Issues with Contributors
+------------------------
+
+The nature of a group project is that people will drop out and others will join. As long as the members have access to the most recent library and template, the project can continue. If everyone except you drops out, just release the game you have been working on.
+
+New members can be added at any time. Even after the game is uploaded, a new dimension can be added with no need to update anything except add another library to the master file (note that the new dimension will not get added to saved games).
+
+
 Further Considerations
 ----------------------
 The various setting for the game object would be best decided before hand. Some issues to decide:
