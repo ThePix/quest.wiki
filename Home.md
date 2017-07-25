@@ -1,6 +1,4 @@
-This site comprises tutorials and libraries written by me for Quest 5. Since I starting this site, I have become responsible for the updating of Quest and the official Quest documentation, so there is some stuff repeated, and some material from here will probably disappear and reappear over there. Ultimately this will site will have libraries and guides for using them, plus the more advanced guides.
-
-This site is, as of 17/Jul/17, orientated to Quest 5.7, which is the latest version, and more-or-less the web version of Quest (there are some bugs being worked out). Much will also apply to earlier versions, but no guarantee. Many of the changes in 5.7 were to make things easier, and I intend to exploit that whereever I can!
+This site comprises tutorials and libraries written by me for Quest 5. Since I starting this site, I have become responsible for the updating of Quest and the official Quest documentation, so there is some stuff repeated. Some material from here is starting to disappear and reappear over there. Ultimately this will site will have libraries and guides for using them, plus the more advanced or specialised guides.
 
 ## Quest
 
@@ -12,13 +10,14 @@ If you are just starting with Quest, you are best starting with the official tut
 
 http://docs.textadventures.co.uk/quest/tutorial/
 
+The main documentation is here:
+
+http://docs.textadventures.co.uk/quest/tutorial/
+
+
 ## Contents
 
-[Some foundations](#foundations)
-
 [General tutorials](#general)
-
-[Commands (And Verbs)](#commands)
 
 [Specific tutorials](#specific)
 
@@ -46,17 +45,6 @@ How to do things like names and functions that apply to systems across most game
 [Types and Tabs](https://github.com/ThePix/quest/wiki/Using-Tabs-and-Types): Setting up tabs in a library can make it easier to add custom attributes to a set of similar objects.
 
 
-## <a name="commands"></a>Commands (And Verbs)
-
-[Using Verbs](https://github.com/ThePix/quest/wiki/Using-Verbs): Verbs are kind of an alternative to commands, and are easier to use if the command refers to a specific object or set of objects.
-
-[Display and Inventory Verbs](https://github.com/ThePix/quest/wiki/Using-Display-and-Inventory-Verbs-Successfully): These are the commands displayed with you click on an object in the right pane or on its hyperlink. A good game should show only those that are applicable.
-
-[Complex Commands](https://github.com/ThePix/quest/wiki/Using-Complex-Commands): How to create a command that uses two (or more?) objects.
-
-[Commands with Unusual Scope](https://github.com/ThePix/quest/wiki/Commands-with-unusual-scopes): Quest looks for objects in the current room and player inventory, but occasionally you want a command to refer to an object in another location.
-
-[Pattern Matching](https://github.com/ThePix/quest/wiki/Pattern-Matching-with-Regular-Expressions): How does Quest match commands and how can you use regular expressions?
 
 
 ## <a name="specific"></a>Specific Tutorials
@@ -67,19 +55,7 @@ How to set up specific systems for your game.
 
 [Keys and Locks](https://github.com/ThePix/quest/wiki/Keys-and-Locks): How to lock chests and doors.
 
-[Light and Dark](https://github.com/ThePix/quest/wiki/Handling-Light-and-Dark): How to use the built-in light and darkness system in Quest.
-
-[Water](https://github.com/ThePix/quest/wiki/Handling-Water): How to handle water.
-
-[Keeping Score](https://github.com/ThePix/quest/wiki/Keeping-Score): How to keep score (and learn about status attributes too).
-
-[ASK ... ABOUT ...](https://github.com/ThePix/quest/wiki/ASK-...-ABOUT-...): Using and enhancing the built-in ASK command.
-
 [Transit System](https://github.com/ThePix/quest/wiki/Transit-System): A simple way to move the player to different zones.
-
-[Keeping a Journal](https://github.com/ThePix/quest/wiki/Keeping-a-Journal): How to give the player a journal that both she and the game can write in.
-
-[Followers](https://github.com/ThePix/quest/wiki/Followers): How to have one or more characters follow the player.
 
 [Enhanced Wait](https://github.com/ThePix/quest/wiki/Enhanced-Waiting): Allow the player to wait an arbitrary number of turns, but interrupt the waiting if necessary.
 
@@ -116,19 +92,15 @@ NOTE: _Some of these are now part of Quest 5.7, which is currently in beta-testi
 
 [Shipwide Library](https://github.com/ThePix/quest/wiki/Library:-Port-and-starboard): Changes all the compass directions, to ship-style directions, port, starboard, forward and aft.
 
-[Shop Library](https://github.com/ThePix/quest/wiki/Shop-Library): Allow the player to buy and sell goods.
+[Shop Library](https://github.com/ThePix/quest/wiki/Shop-Library): Allow the player to buy and sell goods (needs updating for Quest 5.7).
 
 [Stack Library](https://github.com/ThePix/quest/wiki/StackLib): Have items stack in the player's inventory pane.
-
-[TextProcessorPlus](https://github.com/ThePix/quest/wiki/Library:-Text-Processor-Plus): Added functionality for the built-in text processor, including colour, popups and support for clothing. This is included in Quest 5.7.
 
 
 
 ## <a name="ui"></a>The User Interface (UI)
 
 Quest allows you to make all sorts of changes to the user interface. Some changes can be made on the _Display_ and _Interface_ tabs of the game object, but there is a huge amount you can do besides that, using code.
-
-NOTE: _You can experiment with this on-line, but as the_ InitUserInterface _function cannot be overridden in the on-line editor, most changes to the interface will disappear when the player loads a saved game._
 
 [UI Part 01: Basics](https://github.com/ThePix/quest/wiki/UI-Part-01:-Basics): The basics of using code to change the interface.
 
