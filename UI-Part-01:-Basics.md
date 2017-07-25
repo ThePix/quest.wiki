@@ -1,36 +1,13 @@
-Quest sets up the User Interface in the `InitInterface` function, which is defined in Core.aslx. The last thing it does is call another function, `InitUserInterface`, which is empty (after which game.start will run, unless the player is resuming with a saved game). The best way to modify the user interface, then, is to define your own `InitUserInterface` function.
-
-Note, however, that you should not print anything from the InitUserInterface function (you might feel tempted to output CSS or some JavaScripts using msg or OutputTextRawNoBr). If you do, when a saved game is reloaded, all the new text will get inserted into the top of the existing text.
+Quest sets up the User Interface in the `InitInterface` function, which is defined in Core.aslx. The last thing it does is call a scrip on the game object called, `inituserinterface`, which is empty (after which game.start will run, unless the player is resuming with a saved game). The best way to modify the user interface, then, is to define your own `inituserinterface` script, which you can access by ticking the "Advanced scripts" option on the _Features_ tab of he game object, then going to the _Advanced scripts_ tab.
 
 The big advantage of doing it this way is that this will be called whenever Quest thinks the interface needs updating, which is not just at the start of the game (for example, when the screen is cleared). You also get the bonus of having all your interface stuff in the same place, which keeps it neat.
 
-Unfortunately, this will not work if you are editing on-line, as the on-line editor will not let you create a function with the same name as one already in the game. The moral here is that if you want to do fancy stuff, use the off-line editor! If you are editing on-line, put the code in the start script on the game object, and make sure you do not clear the screen.
-
-To create the function, click on _Functions _in the left pane, and click _Add_, in the right. Call it "InitUserInterface" (no quotes, no spaces, exact capitalisation).
-
-Because it is easier to show on a forum post, all the tricks here will be in code. In the script section at the bottom, click on the seventh icon, "Code view", and a text box will appear. Just copy-and-paste code into here. You can paste in as many code blocks as you like, and it should work fine (note that that is not necessarily true of all code).
+Note, however, that you should not print anything from the `inituserinterface` script (you might feel tempted to output CSS or some JavaScripts using `msg` or `OutputTextRawNoBr`). If you do, when a saved game is reloaded, all the new text will get inserted into the top of the existing text.
 
 
-## Rename the interface features
+Because it is easier to show, all the tricks here will be in code. In the script section at the bottom, click on the seventh icon, "Code view", and a text box will appear, or if using the web version, click "Code view". Just copy-and-paste code into there. You can paste in as many code blocks as you like, and it should work fine (note that that is not necessarily true of all code).
 
-You can rename the features of the interface using the request script command. it takes two parameters, the first is SetInterfaceString (note that this is not a string, so has no quote marks), the second is the instruction, i.e, the name of the feature, an equals sign and the new text. That is a string, so needs to be in double quotes. Like this:
-```
-  request (SetInterfaceString, "InventoryLabel=You are holding")
-  request (SetInterfaceString, "StatusLabel=How you are doing")
-  request (SetInterfaceString, "PlacesObjectsLabel=Things you can see")
-  request (SetInterfaceString, "CompassLabel=Directions you can go")
-  request (SetInterfaceString, "InButtonLabel=In")
-  request (SetInterfaceString, "OutButtonLabel=out")
-  request (SetInterfaceString, "EmptyListLabel=Stuff all")
-  request (SetInterfaceString, "NothingSelectedLabel=-")
-  request (SetInterfaceString, "TypeHereLabel=Now what?")
-  request (SetInterfaceString, "ContinueLabel=Just press a button to get on with it")
-```
-Not sure when you see `EmptyListLabel` or `NothingSelectedLabel`, but the rest are obvious enough.
 
-A simple alternative is to change the templates.
-
-At the bottom left, click Filter - Show Library Elements. In the search box just above the left pane, type "label" (no quotes), and press Enter. Select the label you want to change, and its template will appear on the right. Click copy at the far right, then type your own text in the Text field.
 
 
 ## Change the look and feel with Built-in Functions
@@ -48,18 +25,7 @@ There are some built-in functions to change the UI.
   SetForegroundColour
   SetWebFontName
 ```
-Then there are a set of options available through the request script command, allowing you to turn on or off the location at the top, the panes at the right and the command bar at the bottom.
-```
-  // The panels on the right
-  request (Show, "Panes")
-  request (Hide, "Panes")
-  // The text input
-  request (Show, "Command")
-  request (Hide, "Command")
-  // the status bar at the top
-  request (Show, "Location")
-  request (Hide, "Location")
-```
+
 Most of these can be done by setting options on the game object (i.e., setting on the tabs in the editor), and that is generally a better way to do, unless you want to make changes during play.
 
 
@@ -83,7 +49,28 @@ The JS object (JavaScript) has a bunch of functions (or methods, they should pro
   // the size must be a string that is a number followed by "pt"
   JS.TurnOffHyperlinksUnderline()
   JS.TurnOnHyperlinksUnderline()
+  JS.panesVisible(Boolean)
+  JS.showStatusVisible(Boolean)
+  JS.uiShow(element)
+  JS.uiHide(element)
+  JS.setBackground(colour)
 ```
+
+You can change the various texts i the interface inthis way:
+```
+  JS.setInterfaceString ("InventoryLabel", "You are holding")
+  JS.setInterfaceString ("SetInterfaceString", "StatusLabel=How you are doing")
+  JS.setInterfaceString ("SetInterfaceString", "PlacesObjectsLabel=Things you can see")
+  JS.setInterfaceString ("SetInterfaceString", "CompassLabel=Directions you can go")
+  JS.setInterfaceString ("SetInterfaceString", "InButtonLabel=In")
+  JS.setInterfaceString ("SetInterfaceString", "OutButtonLabel=out")
+  JS.setInterfaceString ("SetInterfaceString", "EmptyListLabel=Stuff all")
+  JS.setInterfaceString ("SetInterfaceString", "NothingSelectedLabel=-")
+  JS.setInterfaceString ("SetInterfaceString", "TypeHereLabel=Now what?")
+  JS.setInterfaceString ("SetInterfaceString", "ContinueLabel=Just press a button to get on with it")
+```
+Not sure when you see `EmptyListLabel` or `NothingSelectedLabel`, but the rest are obvious enough.
+
 
 ## Using JavaScript, CSS and JQuery
 
