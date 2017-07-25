@@ -53,6 +53,7 @@ The JS object (JavaScript) has a bunch of functions (or methods, they should pro
   JS.showStatusVisible(Boolean)
   JS.uiShow(element)
   JS.uiHide(element)
+  // Valid element names include "#gamePanes", "#txtCommandDiv", "#location"
   JS.setBackground(colour)
 ```
 
