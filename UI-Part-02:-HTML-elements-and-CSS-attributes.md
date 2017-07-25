@@ -13,17 +13,18 @@ Most of the interesting elements are of the type "div", and each is identified b
 
 There are a large number of CSS properties, to get a full list, use the internet. I will mention just some of the interesting ones. You do need to be careful that you supply the right type of value, but we will look at that too. Also, be aware that CSS uses America spelling for "center" and "color".
 
+As of version 5.7, Quest has `JS.setCss` for setting CSS properties.
 
 ### color
 
 The colour of text is determined by the "color" property. You can set colours in a number of ways, the easiest is to use a name. This [Wiki page](http://en.wikipedia.org/wiki/Web_colors) has a full list of available names (note that there are no spaces in the name; for once, capitalisation does not matter):
 ```
-  JS.eval("$('#gameBorder').css('color', 'blueviolet');")
+  JS.setCss("#gameBorder", "color:blueviolet;")
 ```
 You can also set colours by using the RGB code. These both set the colour to red.
 ```
-  JS.eval("$('#gameBorder').css('color', 'rgb(255, 0, 0)');")
-  JS.eval("$('#gameBorder').css('color', '#ff0000');")
+  JS.setCss("#gameBorder", "color:rgb(255, 0, 0);")
+  JS.setCss("#gameBorder", "color:#ff0000;")
 ```
 Each splits colours in to three components: red, green, blue. In the first, each component is a number from 0 to 255. In the second, it is a hexadecimal number from 00 to ff. If you do not know what hexadecimal is, use the other format.
 
@@ -32,18 +33,18 @@ Each splits colours in to three components: red, green, blue. In the first, each
 
 This works just the same as color, but changes the background for this element.
 ```
-  JS.eval("$('#gameBorder').css('background-color', 'blueviolet');")
+  JS.setCss("#gameBorder", "background-color:blueviolet;")
 ```
 
 ### background-image
 
 You can set the background image for each element. The CSS requires that the image name go inside a url function call, and to ensure it works on-line, Quest requires the name go inside a GetFileURL, so it gets complicated:
 ```
-  JS.eval("$('#gameBorder').css('background-image', 'url(" + GetFileURL("gravestone.png") + ")');")
+  JS.setCss("#gameBorder", "background-image:url(" + GetFileURL("gravestone.png") + ");")
 ```
 The status bar at the top uses an image. If you want to stop that image displaying, do this:
 ```
-  JS.eval("$('#status').css('background-image', 'none');")
+  JS.setCss("#status", "background-image:none;")
 ```
 
 ### width
@@ -52,25 +53,25 @@ This will change the width of the element. You have the potential to mess up big
 
 Note that the value must include "px", which says the units are pixels.
 ```
-  JS.eval("$('#gameBorder').css('width', '950px');")
+  JS.setCss("#gameBorder", "width:950px;")
 ```
 
 ### opacity
 
 The opacity property defines how much this element covers the one below (the reverse of transparency). It can range from 0.0 (this element is not visible) to 1.0 (this element is completely opaque).
 ```
- JS.eval("$('#gameBorder').css('opacity', '0.5');")
+ JS.setCss("#gameBorder", "opacity:0.5;")
 ```
 
 ### border
 
 The border property lets you set borders. You can set various aspects in one go, so in this example a dashed line, 5 px wide and blue, will be added.
 ```
-  JS.eval("$('#gameBorder').css('border', 'dashed 5px blue');")
+  JS.setCss("#gameBorder", "border:dashed 5px blue;")
 ```
 The status bar at the top has a blue border. If you want to remove it, do this (also set the width to 950px to keep it aligned):
 ```
- JS.eval("$('#status').css('border', 'none');")
+ JS.setCss("#status", "border:none;")
 ```
 
 ## Awkward Attributes (The Command Bar)
