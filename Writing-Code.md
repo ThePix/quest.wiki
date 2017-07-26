@@ -9,18 +9,43 @@ Quest is written in C#, but you will never need to know anything about C# to cre
 The important one is the one used in scripts, ASL, and that is unique to Quest. It is kind of similar to C++/Java and many of the built-in functions come from Visual BASIC.
 
 
-## A Note About Objects
+### A Note About Objects
 
-Note: The word "object" has two distinct meanings in Quest. Firstly it can mean something that the player can interact with, perhaps pick up, examine, etc. However, in the programming world it means any data structure, and in that sense it includes rooms, exits, the game object and indeed everything in the game world. When I use the word "object", I mean it in this second sense. I will use the word "item" to indicate the first meaning (however, if I am quoting a label or dialogue box, "object" will probably mean item).
+Note: The word "object" has two distinct meanings in Quest. Firstly it can mean something that the player can interact with, perhaps pick up, examine, etc. However, in the programming world, an object is sort of data structure, and in that sense Quest uses it to include rooms, exits, commands, the game object and indeed everything in the game world. When I use the word "object", I mean it in this second sense. I will use the word "item" to indicate the first meaning (however, if I am quoting a label or dialogue box, "object" will probably mean item).
+
+Code view versus the GUI
+------------------------
+
+I am going to assume you have made it to the end of the tutorial, and now you are ready to jump into the deep end!
+
+Well, the first thing to say is you are already splashing around in the shallow end. If you completed the tutorial, you have already written code! Let us take a look at the window object. Click on the _Container_ tab, you will see the script for opening the window.
+
+What you are looking at is a graphical representation of Quest code. Click on the "Code view" button (in the desktop version, this is the seventh icon along the top of the script)...
+
+... And you will see code behind. Code you wrote! And if you compare the two, you will see how the lines match up. At the top is the open object line, then the `if` test, followed by a print (using the `msg` script command), and in the `else` block you also move an object.
+
+Some people prefer to type the code, some prefer to use the GUI, it does not particularly matter, because anything written in code can be seen in the GUI, and anything created with the GUI can be seen in code.
+
+### So why use code?
+
+Code has a number of advantages, but one of the most important is that you can easily copy-and-paste into a forum post if you are having a problem, and you can easily copy-and-paste into your game from someone else's forum post or one of these help files.
+
+### So why use the GUI?
+
+The GUI is excellent when you start out because it handles the details (those `{` and `}` that have to be just right, for example), and also it is far easier selecting a function from a menu instead of trying to remember its name - and exactly how it is written (but note that there are many functions that are not in the lists).
+
+### So which should I use?
+
+Start with the GUI, but take a look at the code you are creating to see how it looks and get an idea of how it works. As you get more confident, and your scripts get more complicated, see if you can start to use code.
 
 
-## Code View - Scripts/Blocks
+Scripts in Quest
+----------------
 
 Scripts are found in several places in Quest. Functions and commands are little more than scripts, but you can also attach scripts to items, rooms and exits. Rooms can be set to run a script when the player enters or leaves. Verbs on objects are all scripts, exits can run a script when used, items can run a script when picked up or dropped.
 
-If using the off-line editor, to see code look for the script on an object, and click on the seventh icon, _View code_. If on-line, there is a "Code view" button under the script, so much easier to find.
-
 Here is an example from a built-in command, INVENTORY:
+
 ```
   list = FormatObjectList(Template("CarryingListHeader"), game.pov, Template("And"), ".")
   if (list = "") {
@@ -30,34 +55,37 @@ Here is an example from a built-in command, INVENTORY:
     msg (list)
   }
 ```
+
 At its simplest, code is a list of instructions. When the script starts (the player enters the room, drops the item, or whatever), Quest starts at the top and does each line in turn - just like following a recipe when baking a cake.
 
 Here is a simple example that might be set on an exit:
+
 ```
   msg("You crawl for some time through the dark tunnel, before arriving at...")
   player.parent = this.to
 ```
+
 Quest does the first line, which prints out the message, then the second line, which moves the player.
 
 
-## Attributes
+### Attributes
 
 Objects have attributes, which are values with names. You can set these up on the Attributes tab for any object (if off-line), but everything you set on the other tabs is an attribute too, with a pre-defined name. An attribute can be a string, an integer, another object or a script and more besides.
 
 In code, you can access an attribute using the dot operator. The above example accesses the "parent" attribute of the player object and the "to" attribute of "this".
 
 
-## What is "this"?
+### What is "this"?
 
 In Quest code, "this" has a special meaning, it refers to the object that this script belongs to. In the example, then, "this" refers to the exit itself. I could have used the name of the exit instead, but generally it is better to use "this", as it allows your code to be reused more easily.
 
 
-## What is "to"?
+### What is "to"?
 
 All exits have a "to" attribute which is an object (or technically a pointer to an object); the destination of the exit, so "this.to" is the destination of the exit.
 
 
-## What is "parent"
+### What is "parent"
 
 All items and exits have a "parent" attribute (rooms can too). It indicates the object's position in the hierarchy in the left pane, or who the object belongs to. Any item that belongs to the player is in the player's inventory; it has the player as its parent. Any item or exit in a room has that room as the parent, and similarly if the player has a room as its parent, then the player is in that room. Any item that has another item as its parent is inside that object (though you need to set up the latter as a container for that to work properly).
 
@@ -72,19 +100,19 @@ To move an item to the current room, set its parent to the player's parent
   my_item.parent = player.parent
 ```
 
-## Aside: About "player"
+### Aside: About "player"
 
 Just be aware that Quest has the capability for changing the point of view (i.e. swapping from one player character to another) built-in. To handle that, Quest has an attribute of the game object called "pov", and that refers to the current player. To be able to change the player's point of view, we should use "game.pov" rather than "player". I mention this for completeness; I am going to continue to use "player" to keep things simple, but if you look at code in a library it will probably use "game.pov".
 
 
-## Computers are fussy
+### Computers are fussy
 
 You have to be precise when writing code. Computers will not cope if you miss a quote or a bracket. To check you have not missed something, always click on the View code icon and check there is no red writing. Scroll down to the bottom to check.
 
 Working out what is missing can be tricky! However, if you do not check at this stage, Quest will sometimes try to correct the problem itself, which sometimes means deleting big chunks of code, leaving it in rather more of a mess.
 
 
-## Quotes in strings
+### Quotes in strings
 
 Given a double quote terminates a string, how do you handle doubles quotes? This is going to fail:
 ```
@@ -97,7 +125,7 @@ Quest will consider `"The scarecrow looks at you. "` to be a string, and `" he s
 If you want to put a backslash into a string, you need to escape that two, so use `\\`.
 
 
-## Functions
+### Functions
 
 Quest has a large number of script commands and functions, listed on these helpful pages:
 
@@ -114,7 +142,8 @@ One of the powers of Quest (and object-orientated programming in general) in the
 [Overriding Functions](https://github.com/ThePix/quest/wiki/Overriding-Functions)
 
 
-## Control Structures
+Control Structures
+------------------
 
 A control structure allows code to break out of the simple recipe. Instead of just doing each line in turn, we can get Quest to perform some lines repeatedly or to only do certain lines if specific conditions are met.
 
