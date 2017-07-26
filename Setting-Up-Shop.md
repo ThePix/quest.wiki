@@ -1,16 +1,25 @@
-I have a library to handle shop, but this page describes how to do it yourself, which may be useful if you are using the web version.
+There is a library to handle shops, but this page describes how to do it yourself, which may be useful if you are using the web version.
 
-_NOTE:_ This will only work with Quest 5.7, and currently that is not generally available. I am writing this in preparation for 5.7 being released.
+There are several ways to set up a shop; this is more comprehensive, which does mean it is more effort to set up initially, but once done, it is very easy to expand.
 
-The general approach here is to have sepate rooms that the player cannot get to to hold the stock. When goods are purchased from stock, a clone is made for the player. When the player sells an item, if it is something that was purchased, it will get destroyed, otherwise it will get added to stock (and it bought back will not be cloned).
+The approach is to have separate rooms that the player cannot get to to hold the stock. When goods are purchased from stock, a clone is made for the player. When the player sells an item, if it is something that was purchased, it will get destroyed, otherwise it will get added to stock (and if bought back will not be cloned).
 
-Clearly everything will need a price, so it can be bought and sold. Go to the _Features_ tab of the `game` object, and tick "Display prices". Now on the _Object_ tab of each object, yo u can set the price. Note that this is a whole number, so decide if you want it to be in pennies or pounds (or cents or dollars), if applicable. You should also set the starting money for the player on the _Player_ tab.
+Setting Up An Economy
+---------------------
+
+Quest has some features built in to help us, so the first step is to turn these on. Go to the _Features_ tab of the `game` object, and tick "Money".
+
+Now you need to think about what currency you want to use. If you are using pounds sterling, you should consider if you want to track the pennies, or just the pounds (the system will only be using whole numbers, so think carefully!).
+
+Now go to the _Player_tab, and the "Format for money" bit. By default it is "$!". The exclamation mark is a stand in for the actual value, so this will show money in dollars. You can modify that as you like - and there are [a lot of options](http://docs.textadventures.co.uk/quest/functions/string/displaymoney.html).
+
+Clearly everything will need a price, so it can be bought and sold.  On the _Inventory_ tab of each object, you can set the price. You should also set the starting money for the player on the _Player_ tab of the player object.
 
 ### Functions...
 
-There are several functions we need to create.
+There are several functions we need to create. To create a function, select functions from the left pane, then click "Add" in the right pane.
 
-The `SetUpShop` function has no return type, and two parameters, "shop" and "stock". It will be called at the start to set up each shop. Paste in this code:
+The `SetUpShop` function has no return type, and two parameters, "shop" and "stock" (in that order!). It will be called at the start to set up each shop. Paste in this code:
 
 ```
 shop.stock = stock
@@ -25,7 +34,7 @@ The `BuyingPrice` function has "integer" as the return type, and one parameter, 
 return (obj.price * 2)
 ```
 
-You might want to modify this to reflect the player's skill at haggling, and perhaps any spell effect.
+You might want to modify this to reflect the player's skill at haggling, and perhaps any spell effect, but this is good for now.
 
 The `SellingPrice` function has "integer" as the return type, and one parameter, "obj". This will calculate the price merchants buy at, based on the object's price, and in the example below, it is not modified. Paste in this code:
 
@@ -33,32 +42,7 @@ The `SellingPrice` function has "integer" as the return type, and one parameter,
 return (obj.price)
 ```
 
-You might want to modify this as before.
-
-
-The `DisplayMoney` function has a "String" return type, and one parameter, "n". It will determine how money is shown on the screen. Here are three different options to paste in:
-
-```
-return (n + " gp")
-```
-
-```
-return ("$" + n)
-```
-
-```
-  pounds = n / 100
-  pennies = n % 100
-  if (pennies = 0) {
-    return ("£" + pounds + ".00")
-  }
-  else if (pennies < 10) {
-    return ("£" + pounds + ".0" + pennies)
-  }
-  else {
-    return ("£" + pounds + "." + pennies)
-  }
-```
+You might want to modify this too later.
 
 The `StealObject` function has no return type, and one parameter, "obj". It will be called if the player tries to take something from the shop without paying. Paste in this code:
 
@@ -69,48 +53,48 @@ msg ("You can't just steal stuff!")
 You might want to modify that to allow shop-lifting, but I am not going to condone that sort of thing!
 
 
-The `SetUpMerchandise` function has no return type, and one parameter, "o". It will be called at the start for each object in the shop, but also when an object is sold. Paste in this code:
+The `SetUpMerchandise` function has no return type, and one parameter, "obj". It will be called at the start for each object in the shop, but also when an object is sold. Paste in this code:
 
 ```
-if (not HasString(o, "alias")) {
-  o.alias = o.name
+if (not HasString(obj, "alias")) {
+  obj.alias = obj.name
 }
-o.listalias = o.alias + " (" + DisplayMoney(BuyingPrice(o)) + ")"
-o.cloneme = true
-o.take => {
+obj.listalias = obj.alias + " (" + DisplayMoney(BuyingPrice(obj)) + ")"
+obj.cloneme = true
+obj.take => {
   StealObject (this)
 }
-o.buy => {
+obj.buy => {
   BuyObject (this)
 }
 ```
 
-So this is a bit more complicated. First, it gives the object an alias in one is not set, so we can use it in the next step. Then it sets the "listalias" attribute. This is what will appear in the right pane, and it will show the alias, followed by the price in brackets.
+So this is a bit more complicated. First, it gives the object an alias if one is not set, so we can use it in the next step. Then it sets the "listalias" attribute. This is what will appear in the right pane, and it will show the alias, followed by the price in brackets.
 
 Then it sets "cloneme" to true. This will diffentiate items that start in stock with items the player has sold to the shop. The former get cloned when bought, and destroyed when sold.
 
 Then we set the "take" and "buy" attributes to scripts that call the functions we created above, so now those functions will be called when the player tries to TAKE or BUY the item.
 
 
-The `BuyObject` function has no return type, and one parameter, "o". It will be called if the player tries to buy something from the shop. Paste in this code:
+The `BuyObject` function has no return type, and one parameter, "obj". It will be called if the player tries to buy something from the shop. Paste in this code:
 
 ```
-if (o.price > game.pov.money) {
+if (obj.price > game.pov.money) {
   msg ("You can't afford that!")
 }
 else {
-  if (GetBoolean(o, "cloneme")) {
-    o = CloneObject(o)
+  if (GetBoolean(obj, "cloneme")) {
+    obj = CloneObject(obj)
   }
-  o.take = true
-  o.parent = game.pov
-  o.buy = null
-  o.listalias = this.alias
-  list remove (o.generatedverbslist, "Buy")
-  list remove (o.displayverbs, "Buy")
-  list remove (o.inventoryverbs, "Buy")
-  player.money = game.pov.money - BuyingPrice(o)
-  msg ("You buy it.")
+  obj.take = true
+  obj.parent = game.pov
+  obj.buy = null
+  obj.listalias = obj.alias
+  list remove (obj.generatedverbslist, "Buy")
+  list remove (obj.displayverbs, "Buy")
+  list remove (obj.inventoryverbs, "Buy")
+  player.money = game.pov.money - BuyingPrice(obj)
+  msg ("You buy " + obj.article + " for " + DisplayMoney(BuyingPrice(obj)) + ".")
 }
 ```
 
@@ -127,7 +111,11 @@ For the unresolved text:
 
 > You want to sell what exactly?
 
-And paste inthe script:
+We can also set the scope, so that Quest looks in the player's inventory first. This means that if the player returns to the shop to sell something back, Quest will match the clone the player is holding, rather than the original in the shop.
+
+> inventory
+
+And paste in the script:
 
 ```
 if (not HasAttribute(game.pov.parent, "stock")) {
@@ -145,10 +133,11 @@ else {
     object.parent = game.pov.parent.stock
     SetUpMerchandise (object)
   }
+  msg ("You sell " + object.article + " for " + DisplayMoney(SellingPrice(object)) + ".")
 }
 ```
 
-This checks if the rooom is a shop, then checks if the object is being carried.If so, the player's money is adjusted. If the object has "cloneme" set to true, then it is a clone, and it is destroyed. Otherwise,it is moved to the shop's stock and set up as merchandise.
+This checks if the room is a shop, then checks if the object is being carried. If so, the player's money is adjusted. If the object has "cloneme" set to true, then it is a clone, and it is destroyed. Otherwise,it is moved to the shop's stock and set up as merchandise.
 
 
 
@@ -156,7 +145,7 @@ This checks if the rooom is a shop, then checks if the object is being carried.I
 
 ### Game Scripts
 
-We need to do two scripts on the game object. On the _Features_ tab, tick to display "Advanced scripts",then on the _Advanced scripts_ tab, paste this in at the bottom ("backdrop scope script..."):
+We need to add a script on the game object. On the _Features_ tab, tick to display "Advanced scripts",then on the _Advanced scripts_ tab, paste this in at the bottom ("backdrop scope script..."):
 
 ```
 if (HasAttribute(game.pov.parent, "stock")) {
@@ -168,14 +157,16 @@ if (HasAttribute(game.pov.parent, "stock")) {
 
 This will add the contents of the shop's stock room to the scope, so the player will see the items there and can interact with them.
 
-Finally, you need to initialise each shop. Go to the _Scripts_ tab, and add a line for each shop in your game to the start script at the top. The code will look like this:
+Creating A Shop
+---------------
+
+So now we have put in the infrastructure, we have done the hard work. Now you can create your shop - or however many you like. For each shop you need to also create a stockroom, which is just a rom with no exits going to it, that contains everything for sale in that shop.
+
+Finally, you need to initialise each shop. Go to the _Scripts_ tab of the game object, and add a line for each shop in your game to the start script at the top. The code will look like this:
 
 ```
 SetUpShop (shop, stock)
 ```
 
 You will need to replace "shop" with the name of the shop object in your game, and "stock" with the name of it's stock room.
-
-
-
 
