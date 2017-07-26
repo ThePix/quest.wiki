@@ -35,8 +35,6 @@ How to set up specific systems for your game.
 
 [Keys and Locks](https://github.com/ThePix/quest/wiki/Keys-and-Locks): How to lock chests and doors.
 
-[Transit System](https://github.com/ThePix/quest/wiki/Transit-System): A simple way to move the player to different zones.
-
 [Enhanced Wait](https://github.com/ThePix/quest/wiki/Enhanced-Waiting): Allow the player to wait an arbitrary number of turns, but interrupt the waiting if necessary.
 
 [Computer system](https://github.com/ThePix/quest/wiki/Modelling-a-computer-system): Modelling a computer interface that is navigated by selecting from a menu.
