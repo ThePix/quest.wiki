@@ -17,8 +17,6 @@ http://docs.textadventures.co.uk/quest/tutorial/
 
 ## Contents
 
-[General tutorials](#general)
-
 [Specific tutorials](#specific)
 
 [Libraries](#libraries)
@@ -26,24 +24,6 @@ http://docs.textadventures.co.uk/quest/tutorial/
 [User Interface](#ui)
 
 [Images](#images)
-
-
-## <a name="general"></a>General Tutorials
-
-How to do things like names and functions that apply to systems across most game.
-
-[Names and Aliases and ...](https://github.com/ThePix/quest/wiki/Names-and-aliases-and-...): The differences between the different types of names for objects and when to use them.
-
-[Using Functions](https://github.com/ThePix/quest/wiki/Using-and-Creating-Functions): Describes how to both use functions and how to create your own.
-
-[Writing Code](https://github.com/ThePix/quest/wiki/Writing-Code): A brief introduction to some of the concepts.
-
-[Change Scripts](https://github.com/ThePix/quest/wiki/Using-Change-Scripts): Change scripts fire when the attribute they are tracking changes.
-
-[Object Types](https://github.com/ThePix/quest/wiki/Using-Object-Types): Types are a good way to give the same properties to a set of similar objects.
-
-[Types and Tabs](https://github.com/ThePix/quest/wiki/Using-Tabs-and-Types): Setting up tabs in a library can make it easier to add custom attributes to a set of similar objects.
-
 
 
 
@@ -64,6 +44,10 @@ How to set up specific systems for your game.
 [Cheating](https://github.com/ThePix/quest/wiki/Cheating): Creating a CHEAT command to make debugging easier.
 
 [Getting Input from the Player inside a Loop](https://github.com/ThePix/quest/wiki/Getting-Input-from-the-Player-inside-a-Loop): Asking the player a series of questions inside a `for`, `foreach` or `while` loop is not as straightforward as you might think.
+
+[Types and Tabs](https://github.com/ThePix/quest/wiki/Using-Tabs-and-Types): Setting up tabs in a library can make it easier to add custom attributes to a set of similar objects.
+
+
 
 
 ## <a name="libraries"></a>Libraries
