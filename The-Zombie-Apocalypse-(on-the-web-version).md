@@ -136,9 +136,10 @@ obj.armour = 20
 The player
 ----------
 
-The player needs the same attributes for combat as the zombies, and these need to be set in the game start script. Add these lines:
+The player needs the same attributes for combat as the zombies, and these need to be set in the game start script. We will be adding a lot to this, so start the section with a comment so you know what it is (comments start with two slashes). Add these lines:
 
 ```
+// Setting up the player
 player.alias = "you"
 player.hitpoints = 25
 player.damage = 3
@@ -256,6 +257,7 @@ We will add a spade; give it a description, such as "Good for whacking zombies",
 We also need to give it some stats, and we will need to do that in the start script of the game object.
 
 ```
+// Setting up the spade
 spade.damage = "1d6"
 spade.attack = 3
 ```
@@ -380,6 +382,7 @@ What we will do is save the list of zombies that are attacking the player, and t
 First, then, in the game start script, add this line:
 
 ```
+// List of attackers
 player.attackers = NewObjectList()
 ```
 
@@ -432,6 +435,7 @@ Now we will add a second weapon, a pistol. The pistol will have ammo, and will n
 Once you have done that, go to the start script of he game object. You should have this for spade (and perhaps something for the pistol already):
 
 ```
+// Setting up the spade
 spade.damage = "1d6"
 spade.attack = 3
 ```
@@ -439,8 +443,10 @@ spade.attack = 3
 We will give firearms two sets of stats, so the player can try to smash a zombie with a weapon when the ammo runs out. As a melee weapon, a pistol sucks compared to our spade, so we will set it up like this:
 
 ```
+// Setting up the spade
 spade.damage = "1d6"
 spade.attack = 3
+// Setting up the pistol
 pistol.damage = "2"
 pistol.attack = 0
 pistol.firearmdamage = "2d8"
@@ -584,6 +590,7 @@ else {
 Now go to the game start script. We want to call that function, then add the dictionary to the player, and then add each attribute that we are interested in.
 
 ```
+// Status attributes
 WeaponUpdate
 player.statusattributes = NewStringDictionary()
 dictionary add (player.statusattributes, "hitpoints", "Hit points: !")
@@ -607,4 +614,76 @@ In each case, we need to insert the function as the penultimate line (the last l
 }
 ```
 
+Attack descriptions
+-------------------
 
+You may have noticed that if you shoot the zombie, you see:
+
+> You attacks decomposing zombie and misses...
+
+And when it attacks you:
+
+> Decomposing zombie attacks you and misses...
+
+Not too slick. But we can fix that, by adding a new attribute to the weapons and enemies. We will add threea strings called "critdesc", "attackdesc" and "missdesc", with special codes in them.
+
+```
+// Setting up the spade
+spade.damage = "1d6"
+spade.attack = 3
+spade.critdesc = "You smash the spade down on #target# (#hits# hits)."
+spade.attackdesc = "You swing the spade at #target# (#hits# hits)."
+spade.missdesc = "You swing wildly and entirely miss #target#."
+// Setting up the pistol
+pistol.damage = "2"
+pistol.attack = 0
+pistol.firearmdamage = "2d8"
+pistol.firearmattack = 3
+pistol.ammo = 3
+pistol.ammomax = 6
+pistol.critdesc = "A well placed shot with the pistol on #target# (#hits# hits)."
+pistol.attackdesc = "You shot the pistol at #target# (#hits# hits)."
+pistol.missdesc = "You shoot wildly and entirely miss #target#."
+```
+
+You also need to add them to the zombies (and any other monsters). Just tag these lines on to the end of SpawnZombie:
+
+```
+obj.critdesc = "A well-placed blow by #attacker# sends you reeling (#hits# hits)."
+obj.attackdesc = "#Attacker# has hit you (#hits# hits)."
+obj.missdesc = "#Attacker# misses you."
+```
+
+We will create a new function to print them. Call it "AttackReport", with no return type, with four parameters: s, attacker, target, hits. Paste in the code:
+
+```
+s = Replace(s, "#Attacker#", CapFirst(GetDisplayAlias(attacker)))
+s = Replace(s, "#attacker#", GetDisplayAlias(attacker))
+s = Replace(s, "#Target#", CapFirst(GetDisplayAlias(target)))
+s = Replace(s, "#target#", GetDisplayAlias(target))
+s = Replace(s, "#hits#", "" + hits)
+msg (s)
+```
+
+All the code does is substitute the real values with _#attacker#_ etc. Note that it preserves capitalisations. The last dozen lines of `DoAttack` need to be modified to use the new function.
+
+```
+if (roll > 15) {
+  damage = damage * 3
+  AttackReport (weapon.critdesc, attacker, target, damage)
+  target.hitpoints = target.hitpoints - damage
+}
+else if (roll > 10) {
+  AttackReport (weapon.attackdesc, attacker, target, damage)
+  target.hitpoints = target.hitpoints - damage
+}
+else {
+  AttackReport (weapon.missdesc, attacker, target, 0)
+}
+```
+
+
+Multiple attacks
+----------------
+
+So the player has a choice of different weapons, perhaps we could give the zombies some options.
