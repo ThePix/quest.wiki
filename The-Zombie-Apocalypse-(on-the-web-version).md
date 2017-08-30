@@ -686,4 +686,111 @@ else {
 Multiple attacks
 ----------------
 
-So the player has a choice of different weapons, perhaps we could give the zombies some options.
+So the player has a choice of different weapons, perhaps we could give the zombies some options. Half the work has been done because it already works for the player's weapons. The first bit to change is the turn script. The first five lines are the same, but then we need to select a weapon, and then use it, so the sixth line needs to be replaced by nine new lines. I have split up the code to show the nine new lines below:
+
+```
+if (not GetBoolean(game, "notarealturn")) {
+  list = NewObjectList()
+  foreach (obj, GetDirectChildren(player.parent)) {
+    if (HasBoolean(obj, "dead")) {
+      if (not obj.dead) {
+
+        if (HasScript(obj, "selectweapon")) {
+          do (obj, "selectweapon")
+        }
+        if (HasObject(obj, "weapon")) {
+          DoAttack (obj, obj.weapon, player, false)
+        }
+        else {
+          DoAttack (obj, obj, player, false)
+        }
+
+        list add (list, obj)
+      }
+    }
+  }
+```
+
+So now if the monster has a script called "selectweapon" that will get run, and can be used to change weapons. Then, if the monster has a weapon, that is used for the attack.
+
+Set up weapons for monsters just like other weapons (but put them in a room the player cannot access!). Then set the parameters up in the start script. Here is an example:
+
+```
+// Setting up zombie vomit attack
+vomitattack.damage = "2d6"
+vomitattack.attack = 0
+vomitattack.critdesc = "#Attacker# spews noxious vomit all over you (#hits# hits)."
+vomitattack.attackdesc = "#Attacker# vomits over you (#hits# hits)."
+vomitattack.missdesc = "You narrowly avoid the foul vomit from #attacker#."
+```
+
+Note that even ranged attacks should be set up like this as monsters do not have to worry about ammo.
+
+Finally you need to add a script to the zombie to select an attack. Here is a simple example, this needs to go on the end of the `SpawnZombie` function.
+
+```
+obj.selectweapon => {
+  if (RandomChance(50)) {
+    this.weapon = vomitattack
+  }
+  else {
+    this.weapon = null
+  }
+}
+```
+
+What this will do is 50% of the time the zombie will use the vomit attack, the rest of the time, it will use its basic attack. Let us suppose you have other attacks set up: talonattack and kickattack. Here are some other options for the script. The first picks an attack at random each turn:
+
+```
+obj.selectweapon => {
+  this.weapon = GetObject(PickOneString("vomitattack;talonattack;kickattack"))
+}
+```
+
+This will select one at random, but then will stick with it for a while:
+
+```
+obj.selectweapon => {
+  if (RandomChance(20) or this.weapon = null) {
+    this.weapon = GetObject(PickOneString("vomitattack;talonattack;kickattack"))
+  }
+}
+```
+
+This will select each in turn (it starts at a random number so the zombies are not all doing the same each turn):
+
+```
+obj.weaponcount = GetRandomInt(0, 100)
+obj.selectweapon => {
+  names = Split("vomitattack;talonattack;kickattack", ";")
+  name = StringListItem(names, this.weaponcount % ListCount(names))
+  this.weapon = GetObject(name)
+  this.weaponcount = this.weaponcount + 1
+}
+```
+
+Perhaps the zombie has to ready its vomit attack. If we have a `vomitreadying` object, we could set it up like this in the start script:
+
+```
+// Setting up zombie vomit readying
+vomitreadying.damage = "0"
+vomitreadying.attack = -100
+vomitreadying.critdesc = ""
+vomitreadying.attackdesc = ""
+vomitreadying.missdesc = "#Attacker#'s abdomen is gurgling alarmingly."
+```
+
+Then we can give the zombie this script:
+
+```
+obj.selectweapon => {
+  if (this.weapon = vomitreadying) {
+    this.weapon = vomitattack
+  }
+  else {
+    this.weapon = GetObject(PickOneString("vomitreadying;talonattack;kickattack;talonattack;kickattack"))
+  }
+}
+```
+
+If the zombie was readying the vomit attack last turn, then this turn it will perform it (and perhaps the player has had a chance to protect herself). Otherwise an attack is chosen at random. Note that the talon and kick are there twice so are twice as likely to be chosen.
