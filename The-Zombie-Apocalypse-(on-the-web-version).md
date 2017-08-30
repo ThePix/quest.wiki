@@ -17,8 +17,8 @@ if (HasInt(game, "crittercount")) {
 else {
   game.crittercount = 1
 }
-create ("crittercount" + game.crittercount)
-obj = GetObject("crittercount" + game.crittercount)
+create ("critter" + game.crittercount)
+obj = GetObject("critter" + game.crittercount)
 obj.parent = room
 obj.displayverbs = Split("Look at;Attack;Shoot", ";")
 obj.dead = false
@@ -50,7 +50,7 @@ if (HasInt(game, "crittercount")) {
 else {
   game.crittercount = 1
 }
-create ("crittert" + game.crittercount)
+create ("critter" + game.crittercount)
 obj = GetObject("critter" + game.crittercount)
 ```
 
@@ -78,7 +78,7 @@ This attribute, changedhitpoints, is a change script, it will fire when hitpoint
 
 ```
 names = Split("decipit;decomposing;shambling;disgusting;filthy;falling-apart", ";")
-obj.alias = StringListItem(names, game.zombiecount % ListCount(names)) + " zombie"
+obj.alias = StringListItem(names, game.crittercount % ListCount(names)) + " zombie"
 obj.listalias = CapFirst(obj.alias)
 obj.look = ProcessText("A " + obj.alias + ", {random:covered in maggots:missing an arm:one eye hanging out}.")
 ```
@@ -123,7 +123,7 @@ You can do the same sort of thing for any monsters in your game, just create a f
 names = Split("foul;disgusting;horrid", ";")
 obj.alias = StringListItem(names, game.crittercount % ListCount(names)) + " ghoul"
 obj.listalias = CapFirst(obj.alias)
-obj.look = "A " + obj.alias + ", {random:with long talons:its pale eyes glaring at you}."
+obj.look = ProcessText("A " + obj.alias + ", {random:with long talons:its pale eyes glaring at you}.")
 obj.hitpoints = 20
 obj.damage = 1d8
 obj.attack = 1
@@ -187,31 +187,25 @@ If the object the player wants to attack has no dead attribute, it is not someth
 
 This is a standard format for commands; a series of `if/else` tests to catch situations where the command _cannot_ be done (with an appropriate message), and a final section where the action is performed, once we know it can be.
 
-So now we need a `DoAttack` function. The zombies will be using this later, by the way. It has no return type, but three parameters; "attacker", "weapon" and "target". Here is the code:
+So now we need a `DoAttack` function. The zombies will be using this later, by the way. It has no return type, but three parameters; "attacker", "weapon" and "target" (in that order!). Here is the code:
 
 ```
 roll = GetRandomInt(1, 20) + weapon.attack - target.defence
-if (HasInt(weapon, "damage")) {
-  damage = weapon.damage
-}
-else {
-  damage = DiceRoll(weapon.damage)
-}
-damage = damage * (100 - target.armour) / 100
+damage = DiceRoll(weapon.damage) * (100 - target.armour) / 100
 if (damage < 1) {
   damage = 1
 }
 if (roll > 15) {
   damage = damage * 3
-  msg (CapFirst(attacker.alias) + " attack " + target.alias + " and get a critical (" + damage + " hits)!")
+  msg (CapFirst(attacker.alias) + " attacks " + target.alias + " and gets a critical (" + damage + " hits)!")
   target.hitpoints = target.hitpoints - damage
 }
 else if (roll > 10) {
-  msg (CapFirst(attacker.alias) + " attack " + target.alias + " and hit (" + damage + " hits).")
+  msg (CapFirst(attacker.alias) + " attacks " + target.alias + " and hit (" + damage + " hits).")
   target.hitpoints = target.hitpoints - damage
 }
 else {
-  msg (CapFirst(attacker.alias) + " attack " + target.alias + " and miss...")
+  msg (CapFirst(attacker.alias) + " attacks " + target.alias + " and misses...")
 }
 ```
 
@@ -221,37 +215,27 @@ So what does the code actually do? Let's break it down again.
 
 ```
 roll = GetRandomInt(1, 20) + weapon.attack - target.defence
-if (HasInt(weapon, "damage")) {
-  damage = weapon.damage
-}
-else {
-  damage = DiceRoll(weapon.damage)
-}
-```
-
-The first line makes the attack roll, which we will use to see if it hit or not. Then we work out the damage (it is easier to do it now, ready for later, even though it may not have hit). Note that you can set the damage for a weapon or zombie to be a number, which is used "as is", or a string, in the form "2d4", which will be determined randomly.
-
-```
-damage = damage * (100 - target.armour) / 100
+damage = DiceRoll(weapon.damage) * (100 - target.armour) / 100
 if (damage < 1) {
   damage = 1
 }
 ```
 
+The first line makes the attack roll, which we will use to see if it hit or not. Then we work out the damage (it is easier to do it now, ready for later, even though it may not have hit). Note that you can set the damage for a weapon or zombie to be a number, which is used "as is", or a string, in the form "2d4", which will be determined randomly, as `DiceRoll` will handle it either way.
 The damage is modified for armour, which is assumed to be a percentage, so will range from 0, unprotected, to 100, full protected. However, it will be a minimum of 1.
 
 ```
 if (roll > 15) {
   damage = damage * 3
-  msg (CapFirst(attacker.alias) + " attack " + target.alias + " and get a critical (" + damage + " hits)!")
+  msg (CapFirst(attacker.alias) + " attacks " + target.alias + " and gets a critical (" + damage + " hits)!")
   target.hitpoints = target.hitpoints - damage
 }
 else if (roll > 10) {
-  msg (CapFirst(attacker.alias) + " attack " + target.alias + " and hit (" + damage + " hits).")
+  msg (CapFirst(attacker.alias) + " attacks " + target.alias + " and hit (" + damage + " hits).")
   target.hitpoints = target.hitpoints - damage
 }
 else {
-  msg (CapFirst(attacker.alias) + " attack " + target.alias + " and miss...")
+  msg (CapFirst(attacker.alias) + " attacks " + target.alias + " and misses...")
 }
 ```
 
@@ -265,7 +249,7 @@ A big advantage of having all attacks use this one function is that changes need
 Weapons
 -------
 
-We need a weapon to attack the zombies. We will just do one for now, but you may want several in your game. If you were using the desktop version, you would set attributes on the Attributes tab, and use verbs to interact, set up on a weapon type. On the web version, we need to set attributes in the start script, and are better off using commands, as you can have a single command to handle all the weapons.
+We need a weapon to attack the zombies. We will just do one for now, but you may want several in your game. If you were using the desktop version, you would set attributes on the _Attributes_ tab, and use verbs to interact, set up on a weapon type. On the web version, we need to set attributes in the start script, and are better off using commands, as you can have a single command to handle all the weapons.
 
 We will add a spade; give it a description, such as "Good for whacking zombies", and tick that it can be picked up on the _Inventory_ tab. On the _Object_ tab, give it an "Alias to display..." - "Spade" (this is so we can flag it as equipped later; if you are not using the game panes, this is not required). At the bottom, in the inventory verbs, remove "Use" and add "Equip".
 
@@ -363,20 +347,17 @@ Now go in game and those zombies will fight back!
 
 When the zombies fought back, you might have found that they do so even if you mistyped something. That seems to give the zombies an unfair advantage, so let's change it so they only attack if Quest has understood the command (even if Quest then says no).
 
-In the game start script, add this code:
+Go to the game object, and on the _Features_ tab, tick "Show advanced scripts...". Then, on the _Advanced scripts_ tab, for the "Unresolved command script", add this code:
 
 ```
-game.notarealturn = false
-game.unresolvedcommandhandler => {
-  msg("Er, what..?")
-  game.notarealturn = true
-}
+msg("Er, what..?")
+game.notarealturn = true
 ```
 
 Then for the turn script, change it to this:
 
 ```
-if (not game.notarealturn) {
+if (not GetBoolean(game, "notarealturn")) {
   player.attackers = NewObjectList()
   foreach (obj, GetDirectChildren(player.parent)) {
     if (HasBoolean(obj, "dead")) {
@@ -405,7 +386,7 @@ player.attackers = NewObjectList()
 Now back to the turn script, and change the code to this:
 
 ```
-if (not game.notarealturn) {
+if (not GetBoolean(game, "notarealturn")) {
   list = NewObjectList()
   foreach (obj, GetDirectChildren(player.parent)) {
     if (HasBoolean(obj, "dead")) {
@@ -482,7 +463,7 @@ else if (object.dead) {
   msg ("That one is already dead.")
 }
 else if (player.equipped = null) {
-  msg ("You don't have a firearm ewquipped.")
+  msg ("You don't have a firearm equipped.")
 }
 else if (not HasInt(player.equipped, "ammo")) {
   msg ("You can't shoot a " + GetDisplayAlias(player.equipped) + ".")
@@ -507,28 +488,22 @@ else {
   damageatt = "damage"
   attackatt = "attack"
 }
-roll = GetRandomInt(1, 20) + GetInt(weapon, attackatt) - target.defence
-if (HasInt(weapon, damageatt)) {
-  damage = GetInt(weapon, damageatt)
-}
-else {
-  damage = DiceRoll(GetString(weapon, damageatt))
-}
-damage = damage * (100 - target.armour) / 100
+roll = GetRandomInt(1, 20) + weapon.attack - target.defence
+damage = DiceRoll(weapon.damage) * (100 - target.armour) / 100
 if (damage < 1) {
   damage = 1
 }
 if (roll > 15) {
   damage = damage * 3
-  msg (CapFirst(attacker.alias) + " attack " + target.alias + " and get a critical (" + damage + " hits)!")
+  msg (CapFirst(attacker.alias) + " attacks " + target.alias + " and gets a critical (" + damage + " hits)!")
   target.hitpoints = target.hitpoints - damage
 }
 else if (roll > 10) {
-  msg (CapFirst(attacker.alias) + " attack " + target.alias + " and hit (" + damage + " hits).")
+  msg (CapFirst(attacker.alias) + " attacks " + target.alias + " and hit (" + damage + " hits).")
   target.hitpoints = target.hitpoints - damage
 }
 else {
-  msg (CapFirst(attacker.alias) + " attack " + target.alias + " and miss...")
+  msg (CapFirst(attacker.alias) + " attacks " + target.alias + " and misses...")
 }
 ```
 
