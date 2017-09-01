@@ -156,7 +156,11 @@ if (not GetBoolean(game, "notarealturn")) {
 
 So now if the monster has a script called "selectweapon" that will get run, and can be used to change weapons. Then, if the monster has a weapon, that is used for the attack.
 
-Set up weapons for monsters just like other weapons. Select the spade, click "Copy", the go to a room the player cannot access, and click "Paste". Change the name, then set the parameters up in the initialisation script as before. Here is an example for "vomitattack":
+### Monster weapons...
+
+We will set up attacks for monsters just like other weapons, with the difference that they will gop into a room the player cannot access. You might want to call it "monsterattacks". It is worth pointing out that these are not normal weapons, but really just a way to store data - the monsters will be linked to the weapons, rather than carrying them. This means several monsters can share the same attack.
+
+Select the spade, click "Copy", the go to the "monsterattacks" room, and click "Paste". Change the name, then set the parameters up in the initialisation script as before. Here is an example for "vomitattack":
 
 ```
 this.damage = "2d6"
@@ -181,7 +185,9 @@ obj.selectweapon => {
 }
 ```
 
-What this will do is 50% of the time the zombie will use the vomit attack, the rest of the time, it will use its basic attack. Let us suppose you have other attacks set up: talonattack and kickattack. Here are some other options for the script. The first picks an attack at random each turn:
+What this will do is 50% of the time the zombie will use the vomit attack, the rest of the time, it will use its basic attack.
+
+Let us suppose you have other attacks set up: talonattack and kickattack. Here are some other options for the script. The first picks an attack at random each turn:
 
 ```
 obj.selectweapon => {
@@ -211,7 +217,7 @@ obj.selectweapon => {
 }
 ```
 
-Perhaps the zombie has to ready its vomit attack. If we have a `vomitreadying` object, we could set it up like this in its initialisation script:
+Perhaps the zombie has to ready its vomit attack. If we have a `vomitreadying` attack object, we could set it up like this in its initialisation script:
 
 ```
 this.damage = "0"
