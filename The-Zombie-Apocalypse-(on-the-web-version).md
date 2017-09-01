@@ -136,10 +136,11 @@ obj.armour = 20
 The player
 ----------
 
-The player needs the same attributes for combat as the zombies, and these need to be set in the game start script. We will be adding a lot to this, so start the section with a comment so you know what it is (comments start with two slashes). Add these lines:
+The player needs the same attributes for combat as the zombies. If you were using the desktop version, you would set attributes on the _Attributes_ tab of the player object, but on the web version we do not have that. Prior to Quest 5.7, you would have to do this in the start script of the game object, which is fine at first, but as your game gets more complex, the script will get huge, and increasely difficult to maintain. So instead will will set up attributes for an object in its initialisation script.
+
+On the player object's _Features_ tab, tick "Run an initialisation script for this object". Then go to the _Initialisation script_ tab, and put in this code, which will set its attributes.
 
 ```
-// Setting up the player
 player.alias = "you"
 player.hitpoints = 25
 player.damage = 3
@@ -250,17 +251,18 @@ A big advantage of having all attacks use this one function is that changes need
 Weapons
 -------
 
-We need a weapon to attack the zombies. We will just do one for now, but you may want several in your game. If you were using the desktop version, you would set attributes on the _Attributes_ tab, and use verbs to interact, set up on a weapon type. On the web version, we need to set attributes in the start script, and are better off using commands, as you can have a single command to handle all the weapons.
+We need a weapon to attack the zombies. We will just do one for now, but you may want several in your game. If you were using the desktop version, you would set attributes on the _Attributes_ tab, and use verbs to interact, set up on a weapon type. On the web version, we need to set attributes in an initialisation script for the item as we did with the player object, and are better off using commands, as you can have a single command to handle all the weapons.
 
 We will add a spade; give it a description, such as "Good for whacking zombies", and tick that it can be picked up on the _Inventory_ tab. On the _Object_ tab, give it an "Alias to display..." - "Spade" (this is so we can flag it as equipped later; if you are not using the game panes, this is not required). At the bottom, in the inventory verbs, remove "Use" and add "Equip".
 
-We also need to give it some stats, and we will need to do that in the start script of the game object.
+We also need to give it some stats. On the spade's _Features_ tab, tick "Run an initialisation script for this object". Then go to the _Initialisation script_ tab, and put in this code:
 
 ```
-// Setting up the spade
-spade.damage = "1d6"
-spade.attack = 3
+this.damage = "1d6"
+this.attack = 3
 ```
+
+By the way, `this` refers to the object the script belongs to. I am using it here because later on you might want to create more weapons, and the easiest way is to copy the spade object (use the copy button at the top of the screen). If we used the item name in the script, we would have to change that in each copy.
 
 The player will equip and unequip weapons to use them, and the best way to do that is with commands, as we can set two commands to handle all weapons. Create a new command, with the pattern:
 
@@ -379,7 +381,7 @@ You will also have noticed that the zombies stay in one place. Let's get them mo
 
 What we will do is save the list of zombies that are attacking the player, and then next turn, any zombies on that list but not attacking (and not dead), will be moved to the current room.
 
-First, then, in the game start script, add this line:
+First, then, in the game start script (_Scripts_ tab of the game object), add this line:
 
 ```
 // List of attackers
@@ -428,31 +430,26 @@ player.parent = this.to
 Firearms
 --------
 
-Now we will add a second weapon, a pistol. The pistol will have ammo, and will need to be reloaded. The first thing to do is to create the pistol, just as we did the spade. Here is a description that will display the ammo:
+Now we will add a second weapon, a pistol. The pistol will have ammo, and will need to be reloaded. The first thing to do is to create the pistol, and the easiest way is to copy the spade. Click the "Copy" button, select a destination, and click "Paste" (if you are using the desktop version, find these on the _Edit_ menu). On the _Setup_ tab, give it the name "pistol", and this as the description, so it will display the ammo:
 
 > Good for shooting zombies. Ammo: {pistol.ammo}/{pistol.ammomax}
 
-Once you have done that, go to the start script of he game object. You should have this for spade (and perhaps something for the pistol already):
+Once you have done that, go to the _Initialisation script_ tab. You should already have this:
 
 ```
-// Setting up the spade
-spade.damage = "1d6"
-spade.attack = 3
+this.damage = "1d6"
+this.attack = 3
 ```
 
 We will give firearms two sets of stats, so the player can try to smash a zombie with a weapon when the ammo runs out. As a melee weapon, a pistol sucks compared to our spade, so we will set it up like this:
 
 ```
-// Setting up the spade
-spade.damage = "1d6"
-spade.attack = 3
-// Setting up the pistol
-pistol.damage = "2"
-pistol.attack = 0
-pistol.firearmdamage = "2d8"
-pistol.firearmattack = 3
-pistol.ammo = 3
-pistol.ammomax = 6
+this.damage = "2"
+this.attack = 0
+this.firearmdamage = "2d8"
+this.firearmattack = 3
+this.ammo = 3
+this.ammomax = 6
 ```
 
 Now we need a shoot command. This will be similar to the attack command, with this pattern:
@@ -625,25 +622,30 @@ And when it attacks you:
 
 > Decomposing zombie attacks you and misses...
 
-Not too slick. But we can fix that, by adding a new attribute to the weapons and enemies. We will add threea strings called "critdesc", "attackdesc" and "missdesc", with special codes in them.
+Not too slick. But we can fix that, by adding a new attribute to the weapons and enemies. We will add three strings called "critdesc", "attackdesc" and "missdesc", with special codes in them.
+
+Go to the _initialisation script_ tab of the spade, and update the script:
 
 ```
-// Setting up the spade
-spade.damage = "1d6"
-spade.attack = 3
-spade.critdesc = "You smash the spade down on #target# (#hits# hits)."
-spade.attackdesc = "You swing the spade at #target# (#hits# hits)."
-spade.missdesc = "You swing wildly and entirely miss #target#."
-// Setting up the pistol
-pistol.damage = "2"
-pistol.attack = 0
-pistol.firearmdamage = "2d8"
-pistol.firearmattack = 3
-pistol.ammo = 3
-pistol.ammomax = 6
-pistol.critdesc = "A well placed shot with the pistol on #target# (#hits# hits)."
-pistol.attackdesc = "You shot the pistol at #target# (#hits# hits)."
-pistol.missdesc = "You shoot wildly and entirely miss #target#."
+this.damage = "1d6"
+this.attack = 3
+this.critdesc = "You smash the spade down on #target# (#hits# hits)."
+this.attackdesc = "You swing the spade at #target# (#hits# hits)."
+this.missdesc = "You swing wildly and entirely miss #target#."
+```
+
+And for the pistol:
+
+```
+this.damage = "2"
+this.attack = 0
+this.firearmdamage = "2d8"
+this.firearmattack = 3
+this.ammo = 3
+this.ammomax = 6
+this.critdesc = "A well placed shot with the pistol on #target# (#hits# hits)."
+this.attackdesc = "You shot the pistol at #target# (#hits# hits)."
+this.missdesc = "You shoot wildly and entirely miss #target#."
 ```
 
 You also need to add them to the zombies (and any other monsters). Just tag these lines on to the end of SpawnZombie:
@@ -713,15 +715,14 @@ if (not GetBoolean(game, "notarealturn")) {
 
 So now if the monster has a script called "selectweapon" that will get run, and can be used to change weapons. Then, if the monster has a weapon, that is used for the attack.
 
-Set up weapons for monsters just like other weapons (but put them in a room the player cannot access!). Then set the parameters up in the start script. Here is an example:
+Set up weapons for monsters just like other weapons. Select the spade, click "Copy", the go to a room the player cannot access, and click "Paste". Change the name, then set the parameters up in the initialisation script as before. Here is an example for "vomitattack":
 
 ```
-// Setting up zombie vomit attack
-vomitattack.damage = "2d6"
-vomitattack.attack = 0
-vomitattack.critdesc = "#Attacker# spews noxious vomit all over you (#hits# hits)."
-vomitattack.attackdesc = "#Attacker# vomits over you (#hits# hits)."
-vomitattack.missdesc = "You narrowly avoid the foul vomit from #attacker#."
+this.damage = "2d6"
+this.attack = 0
+this.critdesc = "#Attacker# spews noxious vomit all over you (#hits# hits)."
+this.attackdesc = "#Attacker# vomits over you (#hits# hits)."
+this.missdesc = "You narrowly avoid the foul vomit from #attacker#."
 ```
 
 Note that even ranged attacks should be set up like this as monsters do not have to worry about ammo.
@@ -769,15 +770,14 @@ obj.selectweapon => {
 }
 ```
 
-Perhaps the zombie has to ready its vomit attack. If we have a `vomitreadying` object, we could set it up like this in the start script:
+Perhaps the zombie has to ready its vomit attack. If we have a `vomitreadying` object, we could set it up like this in its initialisation script:
 
 ```
-// Setting up zombie vomit readying
-vomitreadying.damage = "0"
-vomitreadying.attack = -100
-vomitreadying.critdesc = ""
-vomitreadying.attackdesc = ""
-vomitreadying.missdesc = "#Attacker#'s abdomen is gurgling alarmingly."
+this.damage = "0"
+this.attack = -100
+this.critdesc = ""
+this.attackdesc = ""
+this.missdesc = "#Attacker#'s abdomen is gurgling alarmingly."
 ```
 
 Then we can give the zombie this script:
