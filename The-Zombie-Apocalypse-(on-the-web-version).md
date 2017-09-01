@@ -794,3 +794,99 @@ obj.selectweapon => {
 ```
 
 If the zombie was readying the vomit attack last turn, then this turn it will perform it (and perhaps the player has had a chance to protect herself). Otherwise an attack is chosen at random. Note that the talon and kick are there twice so are twice as likely to be chosen.
+
+
+
+
+Searching Corpses
+-----------------
+
+Looting the dead is very much frowned upon in real life, but accepted and also mandatory in video games, so we better implement it for our game. What we need is a search command and some addition to the zombies that adds goodies to them.
+
+To turn on money, tick the "Money" box on the _Features_ tab of the game object, then go to the _Player_ tab of the player object and set the start money. Make sure you set a value here - it looks like it defaults to zero, but really it does not. If you want it to be zero, set it to 1, and then set it to 0. For more on how to handle money in Quest, see [here](http://docs.textadventures.co.uk/quest/shop.html).
+
+Create a command, and give it this pattern:
+
+> search #object#
+
+We will keep the command very general, as you might want to have the player search all sorts of things in your game, not just monsters. All it will do is check if the object has a script called "searchscript", that it has not already been searched, and that it is not still moving. If all okay, run the script:
+
+```
+if (not HasScript(object, "searchscript")) {
+  msg ("There's nothing of interest there.")
+}
+else if (GetBoolean(object, "searched")) {
+  msg ("You find nothing more.")
+}
+else if (not GetBoolean(object, "dead") and HasBoolean(object, "dead")) {
+  msg ("That's moving too much for you to search!")
+}
+else {
+  do (object, "searchscript")
+  object.searched = true
+}
+```
+
+Now we need some things the player could find. Create a room called "treasureroom", and put some things in it, things the player might find when searching a corpse (you can be as creative as you like, and the more variety the better).
+
+Now go to the `SpawnZombie` function, and add this to the end, to give your zombies a searchscript.
+
+```
+obj.searchscript => {
+  money = GetRandomInt(1, 50)
+  msg ("You find " + DisplayMoney(money) + ".")
+  player.money = player.money + money
+  if (randomChance(10)) {
+    o = PickOneChild(treasureroom)
+    msg("You also find " + GetDisplayName(o) + ".")
+    CloneObjectAndMoveHere (o)
+  }
+}
+```
+
+So what does it do? First it picks a number from 1 to 50; this is how much money is found on the corpse. It adds that to the player's cash, and gives a message. Then there is a 10% chance of something else, something picked at random from the treasure room, which is then cloned, and put in the location.
+
+Obviously you can modify the numbers as you like.
+
+
+On death
+--------
+
+It would be nice if the display verbs changed when the zombie dies, so "search" is an option but "shoot" is not. Just update the script that runs when it dies.
+
+```
+obj.changedhitpoints => {
+  if (this.hitpoints < 1) {
+    msg ("It is dead!")
+    this.dead = true
+    this.displayverbs = Split("Look at;Search", ";")
+  }
+}
+```
+
+As an aside, what if the player comes across a wraith? The thing about wraiths is that when they die, there is no corpse, and they cannot be searched. How do we handle that? Change the death script like this:
+
+```
+obj.changedhitpoints => {
+  if (this.hitpoints < 1) {
+    msg ("It dissolves into mist. You have destroyed it!")
+    this.parent = null
+  }
+}
+```
+
+
+Searching a junk pile
+---------------------
+
+If you want the player to be able to search something else, here is how to do that. We will create an object called "junk pile", and something to be found in it, let us say "diary". Put the diary in the same room as the junk pile, but on the _Setup_ tab untick the visible tab.
+
+Turn on the initialisation script on the junk pile, and go to the tab, and paste in this code:
+
+```
+this.searchscript => {
+  msg ("You find a battered book; it looks like a diary.")
+  diary.visible = true
+}
+```
+
