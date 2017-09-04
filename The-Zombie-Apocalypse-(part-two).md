@@ -156,9 +156,9 @@ if (not GetBoolean(game, "notarealturn")) {
 
 So now if the monster has a script called "selectweapon" that will get run, and can be used to change weapons. Then, if the monster has a weapon, that is used for the attack.
 
-### Monster weapons...
+### Monster attacks...
 
-We will set up attacks for monsters just like other weapons, with the difference that they will gop into a room the player cannot access. You might want to call it "monsterattacks". It is worth pointing out that these are not normal weapons, but really just a way to store data - the monsters will be linked to the weapons, rather than carrying them. This means several monsters can share the same attack.
+We will set up attacks for monsters just like other weapons, with the difference that they will go into a room the player cannot access. You might want to call it "monsterattacks". It is worth pointing out that these are not normal weapons, but really just a way to store data - the monsters will be linked to the weapons, rather than carrying them. This means several monsters can share the same attack.
 
 Select the spade, click "Copy", the go to the "monsterattacks" room, and click "Paste". Change the name, then set the parameters up in the initialisation script as before. Here is an example for "vomitattack":
 
@@ -171,6 +171,8 @@ this.missdesc = "You narrowly avoid the foul vomit from #attacker#."
 ```
 
 Note that even ranged attacks should be set up like this as monsters do not have to worry about ammo.
+
+### Selecting an attack
 
 Finally you need to add a script to the zombie to select an attack. Here is a simple example, this needs to go on the end of the `SpawnZombie` function.
 
