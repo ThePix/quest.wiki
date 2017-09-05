@@ -67,3 +67,7 @@ e = GetExitByLink (room, room2)
 msg (e)
 -> 2.71828182845905
 ```
+
+### `object`, `game`, `turnscript`, `command`, `exit`
+
+Trying to use any of these as the name of an attribute or anything else will confuse the editor. You will not get an error, but bad things will happen!
