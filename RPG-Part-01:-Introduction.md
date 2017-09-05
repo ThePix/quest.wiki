@@ -27,9 +27,11 @@ The very first thing to do is to realise it is a lot of work. RPG games are both
 
 ## Using a library
 
+There is a comprehensive library here, complete with detailed tutorial on how to use it:
 
+https://github.com/ThePix/quest/wiki/CombatLib
 
-## Coding a game system from scratch
+## Coding a game system from scratch on the desktop
 
 If you really want to reinvent the wheel, look at this "How to" page, and go down to the "Advanced" section:
 http://docs.textadventures.co.uk/quest/guides/
@@ -48,4 +50,8 @@ http://docs.textadventures.co.uk/quest/guides/
 
 I wrote them whilst developing Deeper, so they are at least a starting point.
 
+## Coding a game system from scratch on the web
 
+If you cannot use the desktop version, you will not be able to use libraries and types, which will be limiting. A guide to making a more basic game is available here:
+
+https://github.com/ThePix/quest/wiki/The-Zombie-Apocalypse-(on-the-web-version)
