@@ -92,6 +92,13 @@ These lines of code will turn the grid/map on and off respectively in game.
   JS.eval ("$('#gridPanel').css('display', 'none')")
 ```
 
+## Disable the panes
+
+This will leave the panes there, but clicking on them will do nothing.
+```
+  JS.eval ("$('#gamePanesRunning').css('pointer-events', 'none')")
+```
+
 ## Moving the screen to the bottom
 
 Sometimes when you dislay something on the screen, Quest fails to scroll down for. You can force that with this:
