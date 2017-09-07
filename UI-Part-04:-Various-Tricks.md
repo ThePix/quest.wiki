@@ -99,6 +99,13 @@ This will leave the panes there, but clicking on them will do nothing.
   JS.eval ("$('#gamePanesRunning').css('pointer-events', 'none')")
 ```
 
+To enable them again:
+
+```
+  JS.eval ("$('#gamePanesRunning').css('pointer-events', 'inherit')")
+```
+
+
 ## Moving the screen to the bottom
 
 Sometimes when you dislay something on the screen, Quest fails to scroll down for. You can force that with this:
