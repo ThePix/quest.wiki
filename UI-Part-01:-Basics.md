@@ -1,6 +1,6 @@
 Quest sets up the User Interface in the `InitInterface` function, which is defined in Core.aslx. The last thing it does is call a scrip on the game object called, `inituserinterface`, which is empty (after which game.start will run, unless the player is resuming with a saved game). The best way to modify the user interface, then, is to define your own `inituserinterface` script, which you can access by ticking the "Advanced scripts" option on the _Features_ tab of he game object, then going to the _Advanced scripts_ tab.
 
-The big advantage of doing it this way is that this will be called whenever Quest thinks the interface needs updating, which is not just at the start of the game (for example, when the screen is cleared). You also get the bonus of having all your interface stuff in the same place, which keeps it neat.
+The big advantage of doing it this way is that this will be called whenever Quest thinks the interface needs updating, which is not just at the start of the game (for example, when a saved game is loaded). You also get the bonus of having all your interface stuff in the same place, which keeps it neat.
 
 Note, however, that you should not print anything from the `inituserinterface` script (you might feel tempted to output CSS or some JavaScripts using `msg` or `OutputTextRawNoBr`). If you do, when a saved game is reloaded, all the new text will get inserted into the top of the existing text.
 
@@ -57,7 +57,7 @@ The JS object (JavaScript) has a bunch of functions (or methods, they should pro
   JS.setBackground(colour)
 ```
 
-You can change the various texts i the interface inthis way:
+You can change the various texts in the interface in this way:
 ```
   JS.setInterfaceString ("InventoryLabel", "You are holding")
   JS.setInterfaceString ("SetInterfaceString", "StatusLabel=How you are doing")
@@ -75,7 +75,7 @@ Not sure when you see `EmptyListLabel` or `NothingSelectedLabel`, but the rest a
 
 ## Using JavaScript, CSS and JQuery
 
-When you have exhausted those possibilities you are delving into the murky would of CSS and JQuery, via the eval method of JS. To understand how that fits together, we will look at each technology in turn.
+When you have exhausted those possibilities you are delving into the murky world of CSS and JQuery, via the `eval` method of `JS`. To understand how that fits together, we will look at each technology in turn.
 
 
 ### Using CSS
@@ -87,7 +87,7 @@ Cascading style sheets (CSS) is the primary way for web pages to define the styl
 }
 ```
 
-The first line determines what is controlled - in this case an element with the ID gameBorder (the # indicates ID rather than a class or element type). The second line defines the settings. There can be several lines, before we get to the close brace (this is the conventional way to layout CSS). For the second line, there are two parts, the name, in this case "background-color", and the value, "#800080" (which is a dark magenta).
+The first line determines what is controlled - in this case an element with the ID "gameBorder" (the # indicates ID rather than a class or element type). The second line defines the settings. There can be several lines, before we get to the close brace (this is the conventional way to layout CSS). For the second line, there are two parts, the name, in this case "background-color", and the value, "#800080" (which is a dark magenta).
 
 In summary, then, this CSS code will set the background colour of something with the ID "gameBorder" to be dark magenta.
 
