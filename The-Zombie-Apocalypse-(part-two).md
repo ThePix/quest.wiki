@@ -129,7 +129,24 @@ else {
 Multiple attacks
 ----------------
 
-So the player has a choice of different weapons, perhaps we could give the zombies some options. Half the work has been done because it already works for the player's weapons. The first bit to change is the turn script. The first five lines are the same, but then we need to select a weapon, and then use it, so the sixth line needs to be replaced by nine new lines. I have split up the code to show the nine new lines below:
+So the player has a choice of different weapons, perhaps we could give the zombies some options. Half the work has been done because it already works for the player's weapons. The first bit to change is the turn script. The top half of the turn script should look like this:
+
+```
+if (not GetBoolean(game, "notarealturn")) {
+  list = NewObjectList()
+  foreach (obj, GetDirectChildren(player.parent)) {
+    if (HasBoolean(obj, "dead")) {
+      if (not obj.dead) {
+      
+        DoAttack (obj, obj, player)
+        
+        list add (list, obj)
+      }
+    }
+  }
+```
+
+I have added blank lines to highlight the `DoAttack` line. We need to replace that line with nine new lines:
 
 ```
 if (not GetBoolean(game, "notarealturn")) {
