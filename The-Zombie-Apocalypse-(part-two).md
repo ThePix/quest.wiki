@@ -129,47 +129,43 @@ else {
 Multiple attacks
 ----------------
 
-So the player has a choice of different weapons, perhaps we could give the zombies some options. Half the work has been done because it already works for the player's weapons. The first bit to change is the turn script. The top half of the turn script should look like this:
+So the player has a choice of different weapons, perhaps we could give the zombies some options. Half the work has been done because it already works for the player's weapons. The first bit to change is the turn script. This is what we already have in the top half of the turn script:
 
-```
+<pre>
 if (not GetBoolean(game, "notarealturn")) {
   list = NewObjectList()
   foreach (obj, GetDirectChildren(player.parent)) {
     if (HasBoolean(obj, "dead")) {
       if (not obj.dead) {
-      
-        DoAttack (obj, obj, player)
-        
+        <em>DoAttack (obj, obj, player)</em>
         list add (list, obj)
       }
     }
   }
-```
+</pre>
 
-I have added blank lines to highlight the `DoAttack` line. We need to replace that line with nine new lines:
+We need to take out the line in italics, and replace it with nine new lines. It should then look like this (with the new lines in italics):
 
-```
+<pre>
 if (not GetBoolean(game, "notarealturn")) {
   list = NewObjectList()
   foreach (obj, GetDirectChildren(player.parent)) {
     if (HasBoolean(obj, "dead")) {
       if (not obj.dead) {
-
-        if (HasScript(obj, "selectweapon")) {
-          do (obj, "selectweapon")
-        }
-        if (HasObject(obj, "weapon")) {
-          DoAttack (obj, obj.weapon, player, false)
-        }
-        else {
-          DoAttack (obj, obj, player, false)
-        }
-
+        <em>if (HasScript(obj, "selectweapon")) {</em>
+          <em>do (obj, "selectweapon")</em>
+        <em>}</em>
+        <em>if (HasObject(obj, "weapon")) {</em>
+          <em>DoAttack (obj, obj.weapon, player, false)</em>
+        <em>}</em>
+        <em>else {</em>
+          <em>DoAttack (obj, obj, player, false)</em>
+        <em>}</em>
         list add (list, obj)
       }
     }
   }
-```
+</pre>
 
 So now if the monster has a script called "selectweapon" that will get run, and can be used to change weapons. Then, if the monster has a weapon, that is used for the attack.
 
