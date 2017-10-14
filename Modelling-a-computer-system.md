@@ -87,3 +87,39 @@ if (not flag) {
 }
 ```
 
+### Adding numerous entries
+
+If you have a lot of nodes to add, ypou might want a short cut. Let us suppose a section of the system is an encyclopedia, and you have twenty entries to make... that would be forty exits. We can get Quest to do some of the work.
+
+Create the entries as objects, rather than rooms, then add them to the system with a function. Objects use the "look" attribute, rather than "description" and we will use that plus the alias to create the description as well as the two exits.
+
+In fact, we will use two functions, one for adding encyclopedia entries, linked to a node called console_encyclo, one to create mission entries, linked to a node called console_missions. Note that they also differ in how the description is created, so the end result is a set of encyclopedia entries in one format and a set of missions in another.
+
+```
+  <function name="AddEntry" parameters="entry"><![CDATA[
+    create exit (entry.alias, console_encyclo, entry, "defaultexit")
+    create exit ("Return", entry, console_encyclo, "defaultexit")
+    entry.description = "{b:" + entry.alias + "}<br/><br/>" + entry.look
+  ]]></function>
+
+  <function name="AddMission" parameters="entry"><![CDATA[
+    create exit (entry.alias, console_missions, entry, "defaultexit")
+    create exit ("Return", entry, console_missions, "defaultexit")
+    entry.description = "Communication from Star Base 142 (Sector 7 Iota):<br/><br/>{i:Mission: " + entry.alias + "<br/><br/>" + entry.look + "}"
+  ]]></function>
+```
+
+
+### Locking exits
+
+Here is a function that will lock all the exits to the given node, effectively removing it from your game.
+
+```
+  <function name="RemoveNode" parameters="node"><![CDATA[
+    foreach (ext, FilterByAttribute(AllExits(), "to", node)) {
+      ext.locked = true
+    }
+  ]]></function>
+```
+
+You could easily add an `AddNode` function that unlocks all the exits to a node too.
