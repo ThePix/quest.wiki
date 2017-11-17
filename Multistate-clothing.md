@@ -64,3 +64,22 @@ All your verbs should be variations on this, just changing the numbers and strin
 
 If you want to force the player to change the state before the item can be removed, you can set the removable attribute to false in the `fasten` verb, and back to true in the `unfasten` verb.
 
+## Only removable when...
+
+You may decide the garment should only be removed when in a certain state, perhaps when it is already unfastened. This is easy to accomplish, you just have to set the `removable` flag as appropriate. To ensure the display verbs are right, call `SetVerbs` after doing so. For example: 
+
+
+```
+  if (not this.worn) {
+    msg ("You're not wearing it.")
+  }
+  else if (this.multistate_status = 3) {
+    msg ("It already is.")
+  }
+  else {
+    msg ("You button up the jacket.")
+    SetMultistate (this, this.multistate_status + 1)
+    this.removeable = false
+    SetVerbs
+  }
+```
