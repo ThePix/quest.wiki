@@ -1,8 +1,4 @@
-NOTE: _This page is currently a work in progress!_
-
 NOTE: _This is not applicable to the on-line editor, which does not support custom libraries._
-
-NOTE: _This version is for Quest 5.7, which is currently in beta-testing._
 
 There are several approaches to conversations in interactive fiction, and Quest can handle most without a problem.
 
