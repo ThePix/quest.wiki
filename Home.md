@@ -45,8 +45,7 @@ How to set up specific systems for your game.
 
 [Types and Tabs](https://github.com/ThePix/quest/wiki/Using-Tabs-and-Types): Setting up tabs in a library can make it easier to add custom attributes to a set of similar objects.
 
-
-
+[Multi-state clothing](https://github.com/ThePix/quest/wiki/Multistate-clothing)
 
 ## <a name="libraries"></a>Libraries
 
@@ -104,13 +103,13 @@ Quest allows you to make all sorts of changes to the user interface. Some change
 
 [Advanced UI Part 05: Enhanced Compass Pane](https://github.com/ThePix/quest/wiki/Advanced-UI-Part-05:-Enhanced-Compass-Pane): Instead of putting buttons in a new pane, add them to the compass pane!
 
-## <a name="images"></a>Images
-
-[Images Part 01: Basic techniques](https://github.com/ThePix/quest/wiki/Images-Part-01:-Basic-techniques): Aligning images, transparency, overlapping...
-
 [Images Part 02: Creating images on the fly](https://github.com/ThePix/quest/wiki/Images-Part-02:-Creating-images-on-the-fly): Use SVG to generate images in Quest code.
 
 ## <a name="reference"></a>Reference
+
+[FAQ](https://github.com/ThePix/quest/wiki/FAQ): Every web page needs one!
+
+[A Group Project](https://github.com/ThePix/quest/wiki/Group-Project): Suggestions on how you might do this in Quest.
 
 [On-line vs Off-line editor](https://github.com/ThePix/quest/wiki/On-line-vs-Off-line-Editor): There are limitations to using the on-line editor; this explains them.
 
@@ -126,3 +125,5 @@ Quest allows you to make all sorts of changes to the user interface. Some change
 [XML and HTML](https://github.com/ThePix/quest/wiki/XML-and-HTML): Related technologies used by Quest.
 
 [YAML to Quest](https://github.com/ThePix/quest/wiki/YAML-to-Quest-(using-Ruby)): Converting a text file in YAML to Quest, using Ruby.
+
+[Other IF systems](https://github.com/ThePix/quest/wiki/Interactive-Fiction-Authoring-Systems)
