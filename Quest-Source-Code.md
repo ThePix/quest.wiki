@@ -1,12 +1,14 @@
 This describes how I got the Quest source code to compile and run on my Windows 7 PC. It should be the same for any Windows version, and it _might_ help if you are trying to do this on Mac or Linux.
 
+_NOTE:_ The new interface in Quest 5.8 may require you to use Windows 10 to get it to compile.
+
 ### Download
 
 I downloaded Quest from Github. Go to this address and over on the right is a "Clone or download" button. Download the ZIP and unpack it somewhere convenient.
 
 [https://github.com/textadventures/quest](https://github.com/textadventures/quest)
 
-You also need to download Visual Studio Community 2015, which is free from Microsoft.
+You also need to download Visual Studio Community 2015 or 2017, which is free from Microsoft.
 
 Double-click Quest.sln, and this should open the Quest solution up in Visual Studio.
 
@@ -19,6 +21,8 @@ Update-Package –reinstall
 When asked if I wanted to replace stuff I said no to all (L). I then closed the Nunet command line.
 
 At this point I tried to compile (_Build - Build Solution_),  had 25 errors, and a few warning. 23 errors in the Editor project, apparently because the EditorControls project was not referenced.
+
+_NOTE:_ As of 2018, the following seems to be unnecessary. Hopefully the correct dependencies are in the Github repository now.
 
 I right clicked the Editor project, and opened up the properties, going to the references section. In the list of imported namespaces, I ticked TextAdventures.Quest.Controls
 
