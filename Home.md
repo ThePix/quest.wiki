@@ -65,6 +65,8 @@ NOTE: _Some of these are now part of Quest 5.7, which is currently in beta-testi
 
 [Liquid Library](https://github.com/ThePix/quest/wiki/Liquid-Library): Allows you to handle liquids in your game, with the capability for them to be mixed to produce new liquids.
 
+[NPC Library](https://github.com/ThePix/quest/wiki/NpcLib): Allows your NPCs to act independently.
+
 [Quest Library](https://github.com/ThePix/quest/wiki/Quest-Library): A way to track quests in Quest.
 
 [Save and Load](https://github.com/ThePix/quest/wiki/Save-and-Load-Library): An alternative save/load system.
