@@ -14,7 +14,7 @@ Scrolls are much like instant spells; they have an instant effect and then they 
 
 ## Magic Items
 
-Magic items are things you can wear and that give you a bonus whilst worn. Like all worn items, only one can be worn in each slot, as per the rules for ClothingLib (they all go in the wear layer 10).
+Magic items are things you can wear and that give you a bonus whilst worn. Like all worn items, only one can be worn in each slot, as per the rules for clothing (they all go in the wear layer 10).
 
 ### Rings and Talismans
 
