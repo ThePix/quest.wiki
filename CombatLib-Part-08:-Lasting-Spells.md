@@ -41,10 +41,12 @@ A spell can make a player immune to a certain element. This involves adding the 
 The first script is then simply:
 ```
 list add (player.immunities, "fire")
+player.status = "Immune to fire"
 ```
 And the cancel script:
 ```
 list remove (player.immunities, "fire")
+player.status = null
 ```
 
 ### Bonus To...
@@ -64,19 +66,38 @@ Similarly we can create a _Stoneskin_ spell that will increase the player's armo
 For our _Stoneskin_ spell, we want to boost the armour, so the first script is:
 ```
 player.armourbonus = player.armourbonus + 2
+player.status = "Stoneskin"
 ```
 And the second script:
 ```
 player.armourbonus = player.armourbonus - 2
+player.status = null
 ```
 
 ### Talk to Animals
 
-If you use ConvLib.aslx to handle conversations, you have the infrastructure for a _Talk To Animals_ spell built in. The _Conversation_ tab has a box to tick if a character is an animal. In the scripts of the spell, you just need to set `player.talktoanimals` to `true` in the first, and back to `false` in the second.
+If you use ConvLib.aslx to handle conversations, you have the infrastructure for a _Talk To Animals_ spell built in to some degree. [Override the `PlayerCannotTalkTo` function](http://docs.textadventures.co.uk/quest/overriding.html), and paste in this code:
+
+```
+if (GetBoolean(c, "animal")) {
+  if (not player.status = "Talk to animals") {
+    msg (CapFirst(GetDisplayName(c)) + " is just a dumb animal.")
+    return (true)
+  }
+}
+return (false)
+```
+
+All it does is check  a couple of things. If the character, `c`, the player is talking to is an animal, and if the "Talk to animals" spell is not in effect, then it gives a message, and returns `true`, telling the conversation system to give up. Otherwise, `false` is returned and the conversation can go ahead.
+
+Now you need a spell which has "Talk to animals" as the status effect.
+
+Finally, you need to flag all the animals (that are set to "Character" on the _Conversation_ tab) to have "animal" set to true on their _Attributes_ tab.
+
 
 ## Shape-changing
 
-Last time we created a spell to talk to animals; now a spell to transform the player into an animal!
+So we created a spell to talk to animals; now a spell to transform the player into an animal!
 
 ### Lycanthropy
 
@@ -106,7 +127,7 @@ player.defencebonus = player.defencebonus - 3
 player.magicbonus = player.magicbonus + 10
 msg ("You feel like your body is being turned inside out...")
 ```
-The first line stops the player talking - but assumes you are using ConvLib (otherwise you will need to do some coding yourself to get this to work). The next two lines do the bonus and penalty, and finally a description of the process.
+The first line stops the player talking (assuming you are using ConvLib; otherwise you will need to do some coding yourself to get this to work). The next two lines do the bonus and penalty, and finally a description of the process.
 
 ### Time Limited
 
@@ -125,7 +146,7 @@ else {
 ```
 Or perhaps an exit the player needs to be in animal form to get through?
 ```
-if (player.status = "Mouse-form") {
+if (player.status = "Mouseform") {
   msg ("You scrurry though he hole in the skirting board.")
   player.parent = this.to
 }
