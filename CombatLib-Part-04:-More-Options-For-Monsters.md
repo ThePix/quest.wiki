@@ -50,7 +50,7 @@ Let us suppose our two goblins are guarding the door to their lair. We will give
 
 For the two goblins, make sure the only ticked option is "guarding". Now go into the game. You will find you can only get to the lair once both goblins are dead.
 
-This would probably work better if we also ticked the "Attack as group" option.
+You might also want to tick the "Attack as group" option.
 
 ### When the Player Moves...
 
@@ -66,7 +66,7 @@ The other options are, for the most part, self-explanatory. Use "Non-corporean" 
 
 By default, anything the monster is carrying will be discovered when the player searches the body, together with some money (randomly determined, but about three times its level).
 
-If you prefer, you can give the monster your own "searchbody" script; this will run the first time the player searches the body, but never again for that monster.
+If you prefer, you can give the monster your own "searchbody" script; this will run the first time the player searches the body, but never again for that monster. You will need to add this yourself via the _Attributes_ tab.
 
 ## Next...
 
