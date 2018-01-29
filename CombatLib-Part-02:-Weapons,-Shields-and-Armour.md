@@ -57,13 +57,13 @@ The rest of the options are to cover more unusual weapon, and can be left to the
 
 Armour is a bit odd as it needs to be set up on the _Wearables_ tab. That said, you should set it to be Merchandise on the _Combat_ tab, and give it a price.
 
-So on the _Wearables_ tab, set it so it can be worn. You will also need to tick the "Advanced features" box. The two bits you need to fill in are the "Wear Slots" and the "Protection".
+First, go to the _Features_ tab of the `game` object, and tick the box for "Show advanced options for wearables". Then back to your object, and on the _Wearables_ tab, set it so it can be worn. The two bits you need to fill in are the "Wear Slots" and the "Protection".
 
 The protection is just a number, from 0 for no protection, ordinary clothing, to 5 for full plate or perhaps even higher for magical armour.
 
-For the wear slots, you need to add each location that the armour protects. These must be from this list, and must be typed in exactly, all in lower case: head, torso, shoulders, arms, hands, legs, feet. A piece of armour can cover more than one location (and you can add other locations, they just will not count towards the protection).
+For the wear slots, you need to add each location that the armour protects. These must be from this list below, and must be typed in exactly, all in lower case. A piece of armour can cover more than one location (and you can add other locations, they just will not count towards the protection).
 
-More on ClothingLib [here](https://github.com/ThePix/quest/wiki/Clothing-Library).
+> head, torso, shoulders, arms, hands, legs, feet
 
 
 ## Testing
