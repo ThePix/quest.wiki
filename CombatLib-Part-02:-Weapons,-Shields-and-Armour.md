@@ -65,6 +65,10 @@ For the wear slots, you need to add each location that the armour protects. Thes
 
 > head, torso, shoulders, arms, hands, legs, feet
 
+Armour worn on the head gives double benefit, armour worn on the torso give triple benefit. To test whether the armour is working, click on "Debugger" when playing, and look at the "armour10" attribute of the player object (this is 10 times the protection, and better shows ).
+
+If you want to change how armour is done, perhaps for a different set of locations, you need to override the `GetArmour` function in CoreWearlables.aslx.
+
 
 ## Testing
 
