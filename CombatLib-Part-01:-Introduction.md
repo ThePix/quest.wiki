@@ -31,8 +31,6 @@ You will also need these libraries:
 
 [ShopLib.aslx](https://github.com/ThePix/quest/blob/master/ShopLib.aslx)
 
-[ClothingLib](https://github.com/ThePix/quest/blob/master/ClothingLib.aslx)
-
 ### Adding to your game
 
 Before adding CombatLib, you need to first add both ShopLib and ClothingLib.
