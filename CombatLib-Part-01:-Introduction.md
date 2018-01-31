@@ -10,7 +10,13 @@ _Strength:_ Determines what armour the player can wear and partly her skill at m
 
 _Agility:_ Determines her defence and partly her skill at melee
 
-Combat is resolved by turns, with each combatant taking their action in a sequence that repeats until resolution. Combat is resolved by rolling d20, adding the attacker's skill and deducting the tartget's defence. On a successful attack, a damage roll is made, the nature of which depends on the weapon. A shield gives a bonus to defence, but armour serves to reduce the damage rolls. Armour covers specific locations; head, torso, shoulders, arms, hands, legs and feet (the head location counts double and the torso triple).
+Combat is resolved by turns, with each combatant taking their action in a sequence that repeats until resolution.
+
+Combat is resolved by rolling d20, adding the attacker's skill and deducting the tartget's defence. A shield gives a bonus to defence. Various other bonuses may be applicable due to magic or whatever.
+
+On a successful attack, a damage roll is made, the nature of which depends on the weapon. Armour serves to reduce the damage rolls; that is, the armour is deducted from each die roll, so an armour of 2 will reduce 1d12 damage by 2, but 3d4 damage by 6. This means some weapons are better against armoured foes, others against unarmed.
+
+For the player, armour covers specific locations; head, torso, shoulders, arms, hands, legs and feet (the head location counts double and the torso triple). Monsters use a simple armour attribute.
 
 Magic does not require spell points or mana, and once a spell has been learnt it is known for ever (but this can be modified fairly easily). However, only one spell can be active at a time.
 
