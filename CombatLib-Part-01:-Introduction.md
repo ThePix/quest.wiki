@@ -29,8 +29,6 @@ You will need to right click on "Raw Data", and then select "Save link as...".
 
 ### Adding to your game
 
-Before adding CombatLib, you need to first add both ShopLib and ClothingLib.
-
 Because it is so big, CombatLib is actually a number of files, packaged in a .zip file. To add to your game, you will need to extract all those files into your game folder (your game folder is probably in a folder called "Quest" in your personal documents folder, and will have the same name as your game). You should find nine .xml files plus CombatLib.aslx itself.
 
 You can open all these in a text editor (I recommend Notepad++) to see what they do. If you look inside CombatLib.aslx, you will find that all it does is call in the other nine files, however it will explain what each one does.
