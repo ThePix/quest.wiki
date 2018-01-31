@@ -27,10 +27,6 @@ CombatLib can be downloaded here:
 
 You will need to right click on "Raw Data", and then select "Save link as...".
 
-You will also need these libraries:
-
-[ShopLib.aslx](https://github.com/ThePix/quest/blob/master/ShopLib.aslx)
-
 ### Adding to your game
 
 Before adding CombatLib, you need to first add both ShopLib and ClothingLib.
