@@ -115,7 +115,9 @@ This will probably not be relevant to you, but is recorded here nevertheless. Pr
 - Download from Github and do the above (this ensures I release the version currently on Githib, which could be different to the version on my PC)
 
 - **Visual Studio**
-- Run unit tests 
+- Run unit tests, check they all pass
+- Run the WebPlayer, check the game is responsive
+- Run the WebEditor, check the editor is responsive
 - Set to release build
 - Rebuild
 
@@ -124,6 +126,7 @@ This will probably not be relevant to you, but is recorded here nevertheless. Pr
 - Install Quest
 
 - **In Quest**
+- Check the version number
 - Load `unit test_for_5_7.aslx`
 - Run
 - Load another game
