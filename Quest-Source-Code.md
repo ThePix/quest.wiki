@@ -112,6 +112,8 @@ I found that occasionally a build would take forever, and then have a load of er
 
 This will probably not be relevant to you, but is recorded here nevertheless. Prior to a release, these are the steps I perform prior to release to reduce the risk of bugs. This would be the case for a beta-release as well as a normal release.
 
+- Download from Github and do the above (this ensures I release the version currently on Githib, which could be different to the version on my PC)
+
 - **Visual Studio**
 - Run unit tests 
 - Set to release build
