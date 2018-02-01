@@ -106,3 +106,26 @@ Save all.
 ### Notes
 
 I found that occasionally a build would take forever, and then have a load of errors about being unable to copy files, because they are locked. This seems to be because Visual Studio has locked them, and I have tried to do a build or run too soon after the last run. The solution is to wait a few minutes and try again.
+
+
+### Before Release
+
+This will probably not be relevant to you, but is recorded here nevertheless. Prior to a release, these are the steps I perform prior to release to reduce the risk of bugs. This would be the case for a beta-release as well as a normal release.
+
+- **Visual Studio**
+- Run unit tests 
+- Set to release build
+- Rebuild
+
+- **In Inno Setup**
+- Compile
+- Install Quest
+
+- **In Quest**
+- Load `unit test_for_5_7.aslx`
+- Run
+- Load another game
+- Check it saves
+- Open a save game, check it plays normally
+
+The file `unit test_for_5_7.aslx` can be found [here](https://github.com/textadventures/quest/blob/master/docs/unit%20test_for_5_7.aslx), and has tests for nearly all the code added to Quest in versions 5.7.1 and 5.7.2. Read about Quest unit testing [here](https://github.com/ThePix/quest/wiki/Unit-Testing-Libraries).
