@@ -40,4 +40,10 @@ This is the library used in my own game, [Deeper](http://textadventures.co.uk/ga
 
 [Custom stats](https://github.com/ThePix/quest/wiki/CombatLib-Extra-03:-Custom-Attributes)
 
-You can download a demo [here](https://github.com/ThePix/quest/blob/master/combat_test.aslx), but you will need all the library files as described in [Part 1](https://github.com/ThePix/quest/wiki/CombatLib-Part-01:-Introduction). This includes 20 spells, over 40 weapons and over 100 monsters.
+### Demo Game
+
+[Demo](https://github.com/ThePix/quest/blob/master/combat_test.aslx)
+
+You will need all the library files as described in [Part 1](https://github.com/ThePix/quest/wiki/CombatLib-Part-01:-Introduction). This includes 20 spells, over 40 weapons and over 100 monsters that you can look at and copy directly into your game. It also has a simple dialogue panel allowing the player to spend points on attributes.
+
+You could even use this as the start of your game - but give it a new Game ID on the _Setup_ tab of the game object (and name and author too!).
