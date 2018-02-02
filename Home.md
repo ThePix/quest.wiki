@@ -75,7 +75,7 @@ NOTE: _Some of these are now part of Quest 5.7, which is currently in beta-testi
 
 [Shipwide Library](https://github.com/ThePix/quest/wiki/Library:-Port-and-starboard): Changes all the compass directions, to ship-style directions, port, starboard, forward and aft.
 
-[Shop Library](https://github.com/ThePix/quest/wiki/Shop-Library): Allow the player to buy and sell goods (needs updating for Quest 5.7).
+[Shop Library](https://github.com/ThePix/quest/wiki/Shop-Library): Allow the player to buy and sell goods.
 
 [Stack Library](https://github.com/ThePix/quest/wiki/StackLib): Have items stack in the player's inventory pane.
 
