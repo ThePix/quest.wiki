@@ -1,7 +1,5 @@
 NOTE: _This is applicable to the off-line editor only, as it is a custom library._
 
-NOTE: _The latest version, 1.3, is for Quest 5.7, which is only out for beta-testing at the moment._
-
 This library offers a simple way to add the shopping experience to your game. The way it works is that each shop has a separate room, not accessible to the player, where stock is kept. Items there can be purchased, but cannot be taken.
 
 [ShopLib](https://github.com/ThePix/quest/blob/master/ShopLib.aslx)
