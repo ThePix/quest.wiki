@@ -38,4 +38,6 @@ This is the library used in my own game, [Deeper](http://textadventures.co.uk/ga
 
 [Using Power Points](https://github.com/ThePix/quest/wiki/CombatLib-Extra-03:-Using-Power-Points-or-Mana)
 
+[Custom stats](https://github.com/ThePix/quest/wiki/CombatLib-Extra-03:-Custom-Attributes)
+
 You can download a demo [here](https://github.com/ThePix/quest/blob/master/combat_test.aslx), but you will need all the library files as described in [Part 1](https://github.com/ThePix/quest/wiki/CombatLib-Part-01:-Introduction). This includes 20 spells, over 40 weapons and over 100 monsters.
