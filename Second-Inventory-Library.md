@@ -1,3 +1,5 @@
+_NOTE: The latest version of this library will only work with Quest 5.7.2 or later, and as of 02/Feb/18, will not work with the web player, which is at 5.7.1. Do not use this for games that will be released in the next week or so._
+
 Let us suppose you want to give the player a spell book, and this will appear on the right hand side as a second inventory panel, listing the spells known. How would you go about that?
 
 The library code was originally written by Jay Nabonne on a 
@@ -9,52 +11,50 @@ The library code was originally written by Jay Nabonne on a
 
 First [add the library](https://github.com/ThePix/quest/wiki/Using-Libraries) to your game.
 
-We need somewhere to store the spells, so create a new room, called "Spell book". Add a couple of objects to it; these will be the spells. This is just about making them appear in the second inventory, so we will do nothing more with them.
+We now need somewhere to store the spells.
 
-Now go to the _Scripts_ tab of the game object, and to the start script, add these lines:
+If you are using CombatLib, then that already exists, a room called "spells_known".
+
+If you are _not_ using CombatLib, you will need to create a new room; to keep this tutorial simple, we will call it "spells_known", so we are all using the same procedure.
+
+Now go to the _Features_ tab of the game object, and tick the "Show advanced scripts for the game object" box. Go to the _Advanced scripts_ and add this code to the "User interface initialisation" script:
 ```
   InitInv2 ("Spells")
-  SetInv2(Spell book)
+  SetInv2("spells_known")
 ```
-The first lines sets up the inventory, giving it the name "Spells". The second line takes the objects from the room, Spell book, and puts them into the list. Go in game, and you should see it there.
+The first line sets up the inventory, giving it the name "Spells". The second line takes the objects from the room, "spells_known", and puts them into the list.
 
+By the way, we add the code here because we need this to happen for both a new game and when loading a saved game; the `game.start` script only runs when a new game starts.
 
-## Handling Save Games (Optional)
-
-Handling what happens to the user interface when the player loads a saved game can be tricky, and always needs careful testing. This section describes the issues; the next section has the solution and if that is all you are interested in, feel free to skip this bit.
-
-Code in the `game.start` script will only run at the start of the game, not when it is loaded, so anything setting up the user interface should go into a function called `InitUserInterface`. This is an empty built-in function that we can [override](https://github.com/ThePix/quest/wiki/Overriding-Functions).
-
-However... The HTML code that sets up the second inventory will be part of the save-game data. When a game is saved, all the output text gets saved with it, and the second inventory is part of that. So in theory, we should not need to call 'InitInv2', just `SetInv2`. However, `InitUserInterface` runs before `game.start`, so now when the game starts (as opposed tyo loading a saved game), it will try to put start in the second invetory first, and then create the place to put it.
-
-Putting 'InitInv2' `InitUserInterface` into would mean that when loading a save game, there would be two second inventories... So what 'InitInv2' does is first delete any existing second inventory, so it can safely go into `InitUserInterface`.
-
-However... A further complication is that the save-game loading process seems to be slower. The `InitInv2` function starts a JavaScript process, but it takes a while for that to finish building the inventory pane, and before it completes, Quest has already started a second JavaScript process in the `SetInv2` function, and that will try to add the contents to an inventory display that does not yet exist. The solution is to put in a second `SetInv2` that triggers after a short delay; hopefully at least one will work.
-
-The solution then:
-
-
-## Handling Save Games (Required)
-
-To ensure the second inventory in your game still works after loading a save game, remove the two lines of code from the "start" acript of the 'game' object. [Override](https://github.com/ThePix/quest/wiki/Overriding-Functions) the `InitUserInterface` function, and paste in this code:
-```
-  InitInv2 ("Spells")
-  SetInv2 (Spell book)
-  SetTimeout (2) {
-    SetInv2 (Spell book)
-  }
-```
+Go in game, and you should see it there. If you put an object in the "spells_known" room, you will see it in the list, but so far we cannot add anything during play (for example if you learn a spell).
 
 ## Updating
 
-Unlike the real inventory, this one will not update automatically as items go in and out of it. Instead, you will have to tell it to update. For the spells, that would mean adding this line whenever a spell is learnt:
+Unlike the normal inventory, the second inventory pane does not update automatically. We need to call `UpdateInv2` to do that, and obviously that needs to happen whenever it might change. For a spell book, that is whenever a spell is learnt.
+
+If you are using CombatLib, you can [override](http://docs.textadventures.co.uk/quest/overriding.html) the `UpdateSpells` functions to do this. The code is then just:
 ```
-  UpdateInv2
+UpdateInv2
 ```
+Otherwise, you could add that to the end of the LEARN command or whatever is best for your game.
+
 
 ## "I can't see that."
 
-There is an issue here that if the player tries to use an object in the second inventory, she will get this message. Quest tries to match object names against objects in the current room or the player's real inventory. To learn how to get around that, see the [Commands with Unusual Scope](https://github.com/ThePix/quest/wiki/Commands-with-unusual-scopes) page.
+If you are not using CombatLib, there is an issue here that if the player tries to use an object in the second inventory, she will get this message. Quest tries to match object names against objects in the current room or the player's real inventory. There are two ways around that.
+
+**General:** If you want the player to be able to use general commands, such as LOOK AT and DROP, you can add the contents of the second inventory to the scope. Go to the  _Advanced scripts_ tab of the game object, and add this code to the "Backdrop scope script":
+
+```
+foreach (o, GetDirectChildren(spells_known)) {
+  list add (items, o)
+}
+```
+
+This will add everything in the second inventory to the list of items in scope, so the player can use them as normal.
+
+** Specific:** If the items just need to respond to specific a command (such as CAST and ABOUT, as CombatLib does it), you can set the commands to look here for items. Go to the command, and in the Scope box, type in "spells_known" (without quotes). Now the command will look there first for an object to match.
+
 
 
 ## About `SetInv2`
