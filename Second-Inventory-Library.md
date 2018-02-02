@@ -20,7 +20,7 @@ If you are _not_ using CombatLib, you will need to create a new room; to keep th
 Now go to the _Features_ tab of the game object, and tick the "Show advanced scripts for the game object" box. Go to the _Advanced scripts_ and add this code to the "User interface initialisation" script:
 ```
   InitInv2 ("Spells")
-  SetInv2("spells_known")
+  SetInv2(spells_known)
 ```
 The first line sets up the inventory, giving it the name "Spells". The second line takes the objects from the room, "spells_known", and puts them into the list.
 
