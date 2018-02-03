@@ -83,6 +83,12 @@ The `JS` object can be used to access any JavaScript function, including any you
 
 Using jQuery we can readily access any element on the web page, as long as we know its ID, and we can change its CSS properties, or its content or its position in the page.
 
+## Where to do it
+
+If you want to make changes to how your game looks, you might thin doing it in the "start" script of the game object makes sense. However, that will fail when someone loads a save game, because the "start" script will not fire. 
+
+Go to the _Features_ tab of the game object, and tick "Show advanced scripts for the game object", then go to the _Advanced scripts_ tab. At the top is the "User interface initialisation script"; this is the place to put code to set up the user interface.
+
 ## Getting Information Back
 
 Sometimes you want to communicate the other way; the player does something that is picked up by JavaScript on the web page, and communicated back to Quest, and the way to do that is with a special JavaScript function called `ASLEvent`. This takes two parameters, the name of a Quest function that will be called and a string that will be the parameter for that function.
