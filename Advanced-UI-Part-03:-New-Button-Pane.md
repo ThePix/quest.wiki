@@ -51,3 +51,7 @@ However, as before we need to substitute the file name with its URL (web address
   JS.eval ("$('#button_div').insertAfter($('#compassAccordion'))")
 ```
 If you have several buttons you will need to repeat the second line, once for each image, modifying the filename as appropriate.
+
+---
+
+Go to [part four](https://github.com/ThePix/quest/wiki/Advanced-UI-Part-04:-Dialogue-Panels)
