@@ -79,12 +79,14 @@ The upshot is that all these use `JS.addText`.
 
 ## Other Changes
 
-The `JS` object can be used to access any JavaScript function, including any you add yourself. However, the most important is `JS.eval`, which you can see used in other pages on the user interface. It causes the given string to get evaluated as JavaScript code, which effectively allows us to do anything to the interface (except get information from it).
+The `JS` object can be used to access any JavaScript function, including any you add yourself, which allows us to do anything to the interface (except get information from it).
 
-Using jQuery we can readily access any element on the web page, as long as we know its ID, and change its CSS properties, or its content or its position in the page.
+Using jQuery we can readily access any element on the web page, as long as we know its ID, and we can change its CSS properties, or its content or its position in the page.
 
 ## Getting Information Back
 
-Sometimes you want to communicate the other way; the player does something that is picked up by JavaScript on the web page, and communicated back to Quest, and the way to do that is with a special JavaScript function called `ASLEvent`. This takes two parameters, the name of a Quest function and a string that will be the parameter for that function.
+Sometimes you want to communicate the other way; the player does something that is picked up by JavaScript on the web page, and communicated back to Quest, and the way to do that is with a special JavaScript function called `ASLEvent`. This takes two parameters, the name of a Quest function that will be called and a string that will be the parameter for that function.
+
+Note that a call from `ASLEvent` will cause a turn to pass in your game.
 
 
