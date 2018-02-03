@@ -1,5 +1,3 @@
-_NOTE: The latest version of this library will only work with Quest 5.7.2 or later, and as of 02/Feb/18, will not work with the web player, which is at 5.7.1. Do not use this for games that will be released in the next week or so._
-
 Let us suppose you want to give the player a spell book, and this will appear on the right hand side as a second inventory panel, listing the spells known. How would you go about that?
 
 The library code was originally written by Jay Nabonne on a 
