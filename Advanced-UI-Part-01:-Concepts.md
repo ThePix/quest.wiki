@@ -89,4 +89,6 @@ Sometimes you want to communicate the other way; the player does something that 
 
 Note that a call from `ASLEvent` will cause a turn to pass in your game.
 
+---
 
+Go on to [part two](https://github.com/ThePix/quest/wiki/Advanced-UI-Part-02:-New-Status-Pane).
