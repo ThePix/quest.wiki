@@ -16,9 +16,9 @@ Let us suppose we have a character called Mary, and we want the player to talk t
 
 Once you have included the library in your game, the first thing we  need is someone to talk to, so create an object, call it Mary, and set it to be a "Female character (named)". Then go to the Conversation tab, and set her to be "Character". We will ignore everything else on that tab for now.
 
-We will start by giving Mary two topics. The player can ask what she was doing the previous evening, and how well she knew Dr Black. Each topic is an object, and needs to be inside Mary. Right click Mary, and select "Add object". Give the object a suitable name (I like to start with the character name, so perhaps "mary alibi"), then select Mary from the dropdown box, and click Okay.
+We will start by giving Mary two topics. The player can ask what she was doing the previous evening, and how well she knew Dr Black. Each topic is an object, and needs to be inside Mary. Right click Mary, and select "Add object". Give the object a suitable name (I like to start with the character name, so perhaps "mary alibi"), then select Mary from the dropdown box, and click Okay. You can also drag the topic on to Mary if it is in the wrong place.
 
-On the _Setup_ tab, type in the Alias box type in what the player will see as a menu choice, perhaps: "Where were you last night?". Quest prior to version 5.7 cannot cope with apostrophes or quotes in menu choices, so make sure what you type here does not include either!
+On the _Setup_ tab, type in the Alias box type in what the player will see as a menu choice, perhaps: "Where were you last night?". Note that all topics must have an alias; you will get an error if there is no alias.
 
 Now go to the _Conversation_ tab, set it to be a "Starting Conversation Topic", and type stuff in the conversation box. Let us say, for example, that Mary says that she was playing pool with Clive.
 
@@ -38,6 +38,13 @@ Now go back to the "mary alibi" topic, and in the section above the conversation
 Go in game, and you can see a dynamic conversation, with topics getting added to and removed from the list.
 
 The player might want to find Clive and ask him about the alibi too. It works just the same. You will need to create a new character, Clive, and give him a topic, let us say "clive playing pool". Now go back to Mary, and add a new follow-on topic there, called "clive playing pool"; it should appear in the list under "mary playing pool". When the player sees the alibi topic, both these new topics will become available, one for Mary and one for Clive.
+
+
+## Exclusive topics
+
+Conversations become more of a challenge to the player if one topic prevents another. For example, you might have a topic "Accuse Mary of murder", and another "Ask Mary for a date". You could set up the "Accuse Mary of murder" to hide the other topic.
+
+Even better, you could have two objects with the same alias; "Ask Mary for a date", and give one a friendly response and one angry. The "Accuse Mary of murder" topic could then hide the friendly version, and show the angry one.
 
 
 ## Introductions
@@ -112,15 +119,11 @@ A new feature is the "consultable" type. Use this for encyclopedias and computer
 
 Topics are set up exactly as with conversations. In this case you probably want to untick the "Automatically hide" checkbox for each one.
 
-At its simplest, that is all there is to it, however, you might want to change the "consult" script to fit your system, for example to check if the computer is turned on and connected to the internet. 
+At its simplest, that is all there is to it. If you set up the computer as a "switchable" object, the player will only be able to use it when it is turned on. You might want to change the "consult" script to fit your system, for example to check if the computer is connected to the internet. 
 
 Go to the object's Attributes tab, and find _consult_ (it will be in grey). Click on _Make editable copy_, and then you can modify it as you wish.
 
-The important bit is this line, which will handle the topics:
-```
-  Converse(this, "Consult ")
-```
-However, you may want to test first that the computer is switched on for example (the keyword _this_ refers to the object the script is attached to, by the way).
+This example just changes the message if it is not turned on..
 ```
   if (not this.switchedon) {
     msg("You wonder if you should turn on the computer to use it.")
@@ -142,7 +145,7 @@ To get a topic to display, use the `ShowTopic` function. To hide it, use `HideTo
 
   HideTopic(topic) 
 ```
-Hiding topics is useful when a player's actions stops that being an option. For example, if the player has to choose between two option, each option should hide the other one in the script section.
+Hiding topics is useful when a player's actions stops that being an option. For example, if the player attacks a character, you might want to change what topics are then available.
 
 
 ## Tracking status
@@ -165,16 +168,14 @@ Delete it from game.start before publishing!
 
 ## Alternative Topic Placement
 
-Rather than having the topics inside the character, you can create a new room, and put them all in there. The new room must be named exactly the same, but with "_topics" appended. You may find this more convenient, especially if the character is carrying several items anyway.
+Rather than having the topics inside the character, you can create a new room, and put them all in there. The new room must be named exactly the same as the character, but with "_topics" appended. You may find this more convenient, especially if the character is carrying several items anyway.
 
 Note that you cannot have some topics in the character and some in the topics object. However, you can use one for one character and the other for another.
 
 
 ## Topics That Expire
 
-There is a time and place for everything, and what may be a witty retort on moment is a sad and bitter comment ten minutes later. To have topics expire, you must set up a turn script, and have it call `IncConvTime` (no parameters).
-
-For topics, tick the checkbox to have it expire, and then put the number of turns it will be until it disappears.
+There is a time and place for everything, and what may be a witty retort one moment is a sad and bitter comment ten minutes later. To have topics expire, tick the checkbox, and then put the number of turns it will be until it disappears.
 
 
 ## More customisation
@@ -199,22 +200,14 @@ These are the dynamic templates it uses:
   </function>
 ```
 
-**P** Generally I recommend meaningful names for functions; in this instance I am copying the name of a print function in Ruby.
 
-This gets called only when the action is successful; for text that is part of the narrative. You can override this in your own code to flag that a command was successful or to display narrative text differently to meta text.
-```
-  <function name="P" parameters="s">
-    msg(s)
-  </function>
-```
-
-## Reactions
+# Reactions
 
 You can bring characters to life more by having them react to what the player is doing. A character's reactions are like a mini-script, and have to be formatted exactly to work. It is not trivial, and for this reason must first be activated. Go to the _Attributes_ tab of the game object, create a new Boolean attribute called "showreactions" and set it to true.
 
 You should now find that characters have a _Reactions_ tab, with a big text area.
 
-Each character can have a set of reactions. Each reaction will fire only once in a game, and will fire the first time the reaction's condition is true AND the character is in the same room as the player. A character will only ever have one reaction in any turn.
+Each character can have a set of reactions. Each reaction will fire only once in a game, and will fire the first time the reaction's condition is true AND the character is in the same room as the player. A character will only ever have one reaction in any turn (but several characters can react in one turn).
 
 Each reaction is described by four or more lines, composed thus:
 
