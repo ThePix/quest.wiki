@@ -1,6 +1,6 @@
 _NOTE: If working on-line, you will be unable to use this, as custom libraries cannot be used._
 
-Using this library you can easily implement one or more lifts in your game. Each lift can stop at any number of floors. Of course, you could apply this to any transport system that involves stepping into a location, and pressing a button, then stepping out at the destination.
+Using this library you can easily implement one or more lifts (or elevators) in your game. Each lift can stop at any number of floors. Of course, you could apply this to any transport system that involves stepping into a location, and pressing a button, then stepping out at the destination.
 
 [LiftLib](https://github.com/ThePix/quest/blob/master/LiftLib.aslx)
 
