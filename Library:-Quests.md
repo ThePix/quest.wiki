@@ -1,7 +1,5 @@
 Quests for Quest!
 
-_NOTE:_ This requires Quest 5.7, which is currently only at beta-testing.
-
 Here is a way to track quests. A quest is a multi-step task for the player, and is a common feature of RPG-style games. The player might have several quests active at at a time, so we need to be able to track where she is in each one. A quest can be:
 
 - "Inactive" The quest has not been given yet
