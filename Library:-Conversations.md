@@ -203,55 +203,52 @@ These are the dynamic templates it uses:
 
 # Reactions
 
-You can bring characters to life more by having them react to what the player is doing. A character's reactions are like a mini-script, and have to be formatted exactly to work. It is not trivial, and for this reason must first be activated. Go to the _Attributes_ tab of the game object, create a new Boolean attribute called "showreactions" and set it to true.
+The Conversation Library offers an advanced feature that will help add life to your characters.
 
-You should now find that characters have a _Reactions_ tab, with a big text area.
 
-Each character can have a set of reactions. Each reaction will fire only once in a game, and will fire the first time the reaction's condition is true AND the character is in the same room as the player. A character will only ever have one reaction in any turn (but several characters can react in one turn).
+The reactions facility is designed to be a way to have NPCs react to what the player has done. For example, if the player suddenly appears wearing a Mickey Mouse costume, it would be reasonable to expect an NPC to comment on it. This is a system that makes having an NPC comment on what the player has done fairly easy - and by easy, I mean less work, not necessarily conceptually simple.
 
-Each reaction is described by four or more lines, composed thus:
+The basic idea is that each NPC has a set of reactions, and the system tests them to see if any one reaction is applicable.
 
-1. The first line must be a @ on a line on its own; this indicates the start of the reaction.
+It is assumed that most of these reactions are just text printed to screen. If you want complex effects, you may need something beyond this (but it should be possible to do that in addition to this system).
 
-2. The second line is the name of the reaction. You can give a set of reactions the same name; only one will ever be used.
+Assuming you are already using ConvLib, the first step is to turn the system on. Go to the game object, and add a new Boolean attribute, `showreactions`, and set it to true. Now if you go to the _Conversation_ tab for an NPC, there will be a new section, "Reaction script".
 
-3. Third is the condition. The condition should be standard Quest code that will evaluate to true or false (you can use "this" as normal to refer to the character).
+## Reacting to the Player Wearing a Hat
 
-4. The four and all subsequent lines are "what will happen". You can use these to change the game world (to a limited extent) and to display text. These  lines can be of various types, depending on the first character, however, most text (anything beginning with a letter or number) will be printed directly to screen.
+As an example, let us suppose there is an NPC called Mary, and that the player can pick up and wear a couple of hats, one plain and one fancy. If Mary sees the player in a hat, we want her to comment on it. Also, if she sees him in the plain hat first, but later in the fancy hat, we want her to react to that too.
 
-If the line starts ~ then the rest of the line should be the name of another reaction for this character; that reaction will be removed along with this one.
+Let us start by noting that this is unlike anything else in Quest! We will be typing instructions in the box, but not as a script. Each reaction is composed of four parts, the first three each getting their own line, while the fourth part can be as many lines as you like.
 
-If the line starts with &, then a script is run. The line should be in the format:
+1. The first part is just a @ on its own. This indicates the start of a reaction.
 
-> & mary excitedscript
+2. The second part is a name for the reaction; whatever you like that identifies this reaction. It need not be unique, and in fact having several with the same name can be useful, as described later.
 
-You can use "this" to stand in for the character the reaction is attached to.
+3. The third part is Quest code; a condition or set of conditions. When it evaluates to true, this reaction will be done. If it evaluates to false, it will not. You can use _and_ and _or_ as normal to link conditions together. You can also use _this_ as normal to refer to the NPC.
 
-> & this excitedscript
+4. The fourth part is what will happen. This can be any number of lines, and each will be processed separately. Most will be treated as text, and will go straight to the screen. You can use text processor commands as normal.
 
-If the line starts with =, + or - then the given attribute is set to, incremented or decremented by the given amount. As before, "this" is supported. You can use strings with =, but + and - are restricted to ints.
-
-Here is an example, with five reactions. The first will fire immediately, and is just text. The second will fire when the player is wearing a plain hat, and the third when wearing a fancy hat. However, the third will delete the second, so if the plain puts on the fancy hat first, the second reaction will never be seen. The last two have the same name, so only one will ever fire.
-
+With that in mind, here is the reaction text for Mary:
 ```
 @
-greeting
-true
-'Hi!' says Mary
-
-@
 plain hat
-# ghhjhj
 plain_hat.worn
 'Oh, you are wearing a hat,' says Mary.
-& this testscript
 
 @
 fancy hat
 fancy_hat.worn
 'Wow, what a fancy hat,' says Mary.
-~ plain hat
+~plain hat
+```
+As you can see, there are two reactions, each starting with a @. The next line is the reaction name, and then there is condition. In this case, we are testing whether the `worn` flag is set to true. If it is, that reaction will be done. Once a reaction has been done, it is removed from the list, so it can only ever happen once.
 
+After the condition, there are the events. The first just has some text to print. The second has that two, but the last line start with a ~, followed by the name of the first reaction. The ~ indicates that the named reaction should be deleted (in addition to this one).
+
+## Mutually Exclusive Reactions
+
+Let us now suppose the player can win a trophy, and we want Mary to react to that. We want two reactions, one for Mary encountering the player with the trophy and one for when he does not have the trophy. However, we only ever want one to fire.
+```
 @
 trophy
 player.won_competition and trophy.parent = player
@@ -261,7 +258,35 @@ player.won_competition and trophy.parent = player
 trophy
 player.won_competition
 'Hey I heard you won the completion,' says Mary.
+```
+What we could have done is use the ~ to tell the system to delete the other reactions, but in this case that is not necessary. The system deletes _all_the reactions with the same name, so when either one of these gets used, the system deletes all the reactions called "trophy" (for this NPC). 
+
+## Modifying Attributes
+
+The system offers limited support for setting attributes. Here is an example to illustrate the basic format:
+```
+@
+trophy
+player.won_competition
+'Hey I heard you won the completion,' says Mary.
 = this alias "Happy Mary"
 + Mary happiness 5
 ```
+Each instruction gets a line on its own, and the line has to start with =, + or -. Then there is the name of the object, followed by the attribute name, and then the value, all separated by spaces. Note that neither the object nor the attribute can contain spaces, however, you can use "this" to refer to the current NPC.
 
+The + and - can be used with integer attributes only, and will add to or subtract from the current value. If the attribute does not exist, it will be created and given a default value of zero before the addition or subtraction.
+
+## Running Scripts
+
+A final otion is to run a script. This is done in a similar manner to setting attributes, but uses a & at the start of the line. In this example, the "greeting" script of Mary will be run (as before, I could have used "this" to refer to the current NPC).
+```
+@
+plain hat
+plain_hat.worn
+'Oh, you are wearing a hat,' says Mary.
+& Mary greeting
+```
+
+## Notes
+
+The system does not use "this" in the normal way; it cheats and substitutes "this" with the name of the character. Generally you will not notice the different, but if you have a name or something in the condition that includes the string "this", perhaps as part of a longer word or name, this will screw up.
