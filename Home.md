@@ -1,5 +1,6 @@
 This site comprises tutorials and libraries written by me for Quest 5. Since I starting this site, I have become responsible for the updating of Quest and the official Quest documentation, so there is some stuff repeated. Some material from here is starting to disappear and reappear over there. Ultimately this will site will have libraries and guides for using them, plus the more advanced or specialised guides.
 
+
 ## Quest
 
 Quest is software designed for creating and playing text adventures, and its main site is here:
@@ -26,7 +27,6 @@ http://docs.textadventures.co.uk/quest/tutorial/
 [Images](#images)
 
 
-
 ## <a name="specific"></a>Specific Tutorials
 
 How to set up specific systems for your game.
@@ -47,6 +47,13 @@ How to set up specific systems for your game.
 
 [Multi-state clothing](https://github.com/ThePix/quest/wiki/Multistate-clothing)
 
+[The Zombie Apocalypse](https://github.com/ThePix/quest/wiki/The-Zombie-Apocalypse-(on-the-web-version)): A two part tutorial that describes how to do RPG-style combat on the web version of Quest.
+
+[Spells for the Zombie Apocalyse](https://github.com/ThePix/quest/wiki/Spells-for-the-Zombie-Apocalyse): An addendum to _The Zombie Apocalypse_ on how to add spells (but stands alone).
+
+[Creating images on the fly](https://github.com/ThePix/quest/wiki/Creating-images-on-the-fly): Using SVG to generate images in code.
+
+
 ## <a name="libraries"></a>Libraries
 
 For more complicated systems, no need to re-invent the wheel, just use a library. Each of these is a tutorial, which will explain what you can do and how to do it, with a link to the library itself.
@@ -55,31 +62,31 @@ NOTE: _If using the on-line editor you will be unable to add custom libraries._
 
 NOTE: _Some of these are now part of Quest 5.7, which is currently in beta-testing._
 
-[Clock Library](https://github.com/ThePix/quest/wiki/Clock-Library): This allows you to track and display time in your game. Time advances with each turn, rather than in real time. For advanced users, you can also schedule events.
-
 [CombatLib](https://github.com/ThePix/quest/wiki/CombatLib): A comprehensive library for magic and melee in a fantasy RPG. A series of tutorials will take you through how to create your own monsters, spells and equipment.
 
-[Conversation Library](https://github.com/ThePix/quest/wiki/Conversations:-Library): Build dynamic conversations for your NPCs. Now you can also add consultables (computers, encyclopedeas, etc.) to your game.
+[Conversations](https://github.com/ThePix/quest/wiki/Library:-Conversations): Build dynamic conversations for your NPCs. Now you can also add consultables (computers, encyclopedeas, etc.) to your game.
 
-[Lift Library](https://github.com/ThePix/quest/wiki/Lift-Library): A system where the player enters a room and presses a button to move the room to a new location.
+[Lifts](https://github.com/ThePix/quest/wiki/Library:-Lifts) (elevators): A system where the player enters a room and presses a button to move the room to a new location.
 
-[Liquid Library](https://github.com/ThePix/quest/wiki/Liquid-Library): Allows you to handle liquids in your game, with the capability for them to be mixed to produce new liquids.
+[Liquids](https://github.com/ThePix/quest/wiki/Library:-Liquids): Allows you to handle liquids in your game, with the capability for them to be mixed to produce new liquids.
 
-[NPC Library](https://github.com/ThePix/quest/wiki/NpcLib): Allows your NPCs to act independently.
+[Independent NPCs](https://github.com/ThePix/quest/wiki/Library:-Independent-NPCs): Allows your NPCs to act independently.
 
-[Quest Library](https://github.com/ThePix/quest/wiki/Quest-Library): A way to track quests in Quest.
+[Quests](https://github.com/ThePix/quest/wiki/Library:-Quests): A way to track quests in Quest.
 
-[Save and Load](https://github.com/ThePix/quest/wiki/Save-and-Load-Library): An alternative save/load system.
+[Save and Load](https://github.com/ThePix/quest/wiki/Library:-Save-and-Load): An alternative save/load system.
 
-[Second Inventory Pane](https://github.com/ThePix/quest/wiki/Second-Inventory-Library): Add a second inventory pane to your game (for spells, for example).
+[Second Inventory Pane](https://github.com/ThePix/quest/wiki/Library:-Second-inventory): Add a second inventory pane to your game (for spells, for example).
 
-[Shipwide Library](https://github.com/ThePix/quest/wiki/Library:-Port-and-starboard): Changes all the compass directions, to ship-style directions, port, starboard, forward and aft.
+[Shipwise directions](https://github.com/ThePix/quest/wiki/Library:-Port-and-starboard): Changes all the compass directions, to ship-style directions, port, starboard, forward and aft.
 
-[Shop Library](https://github.com/ThePix/quest/wiki/Shop-Library): Allow the player to buy and sell goods.
+[Shops](https://github.com/ThePix/quest/wiki/Library:-Shops): Allow the player to buy and sell goods.
 
-[Stack Library](https://github.com/ThePix/quest/wiki/StackLib): Have items stack in the player's inventory pane.
+[Stackable items](https://github.com/ThePix/quest/wiki/Library:-Stackable-items): Have items stack in the player's inventory pane.
 
+[Tracking time](https://github.com/ThePix/quest/wiki/Library:-Tracking-time): This allows you to track and display time in your game. Time advances with each turn, rather than in real time. For advanced users, you can also schedule events.
 
+[Weather](https://github.com/ThePix/quest/wiki/Library:-Weather): Handling weather in your game.
 
 ## <a name="ui"></a>The User Interface (UI)
 
@@ -105,7 +112,7 @@ Quest allows you to make all sorts of changes to the user interface. Some change
 
 [Advanced UI Part 05: Enhanced Compass Pane](https://github.com/ThePix/quest/wiki/Advanced-UI-Part-05:-Enhanced-Compass-Pane): Instead of putting buttons in a new pane, add them to the compass pane!
 
-[Images Part 02: Creating images on the fly](https://github.com/ThePix/quest/wiki/Images-Part-02:-Creating-images-on-the-fly): Use SVG to generate images in Quest code.
+[Creating images on the fly](https://github.com/ThePix/quest/wiki/Images-Part-02:-Creating-images-on-the-fly): Use SVG to generate images in Quest code.
 
 ## <a name="reference"></a>Reference
 
