@@ -1,5 +1,7 @@
 _NOTE: If working on-line, you will be unable to use this, as custom libraries cannot be used._
 
+_NOTE: This is for version 2.1. If you have previously used version 2.0 and are upgrading to 2.1, and you have overridden the `LeavingTheLift` note that this now needs to output a string. See below for the default code.
+
 Using this library you can easily implement one or more lifts (or elevators) in your game. Each lift can stop at any number of floors. Of course, you could apply this to any transport system that involves stepping into a location, and pressing a button, then stepping out at the destination.
 
 [LiftLib](https://github.com/ThePix/quest/blob/master/LiftLib.aslx)
@@ -46,6 +48,25 @@ The library has support for setting this up, but you have to do some of it yours
 
 The `LeavingTheLift` function is called when the player leaves the lift, after the leaving message is displayed (if there is one). It does nothing, but can be [overridden](https://github.com/ThePix/quest/wiki/Overriding-Functions) as required, for example to lock the lift doors as mentioned above.
 
+This function should print the leaving string, if there is one, so the default code is:
+
+```
+if (not this.leavingmsg = "") {
+  msg (this.leavingmsg)
+}
+```
+
+
+## The `Arrival` Function
+
+This is called when the player presses a button, after the lift has been moved. Again it can be overridden as required. It takes three parameters, the button, the string telling the player what happened, and a flag that will be true if the lift did move, and false if it did not (player pressed the button for the floor it is already on).
+
+This function should print the string, so the default code is:
+
+```
+msg(s)
+```
+
 
 ## Someone else pressing the button?
 
@@ -71,6 +92,15 @@ There are a number of other functions that can be used to find other parts of th
 * `LiftCurrentEntrance` returns the exit from the current floor into the lift.
 
 * `LiftAllEntrances` returns an object list of all the exits into the lift. This is built from the buttons in the lift; if you have an exit to the lift without a corresponding button, it will get missed. If you have a button for a floor without an exit into the lift, it will throw an error.
+
+
+## Language support
+
+To use this with another language mostly just involves settng the attributes in your own language.
+
+However, you will need to override the "press" verb. Bottom left of the editor, do _Filter - Show library elements_. At the top of the left pane, type "press" in the search bar, and enter. This will display all the built-in parts of Quest with "press" in their name. Top of the list will be the "press" verb. Select it, then click the "Copy" button, top right.
+
+Change the pattern and expression as appropriate. Do NOT change the name or attribute; these must both be "press".
 
 
 ## Notes
