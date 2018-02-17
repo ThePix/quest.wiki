@@ -1,6 +1,8 @@
 _NOTE: If working on-line, you will be unable to use this, as custom libraries cannot be used._
 
-_NOTE: This is for version 2.1. If you have previously used version 2.0 and are upgrading to 2.1, and you have overridden the `LeavingTheLift` note that this now needs to output a string. See below for the default code.
+_NOTE: This is for version 2.1. If you have previously used version 2.0 and are upgrading to 2.1, and you have overridden the `LeavingTheLift` note that this now needs to output a string. See below for the default code._
+
+_NOTE: This does not work well with the map. See [here](http://textadventures.co.uk/forum/quest/topic/a393qorxxeyokj46x8sdzq/liftlib5-4-problem) for more._
 
 Using this library you can easily implement one or more lifts (or elevators) in your game. Each lift can stop at any number of floors. Of course, you could apply this to any transport system that involves stepping into a location, and pressing a button, then stepping out at the destination.
 
