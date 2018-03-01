@@ -77,6 +77,24 @@ If you want the lift to move for some reason other than the player pushing the b
   do(top_floor_button, "move")
 ```
 
+## Access denied
+
+As of version 2.2, you can give a button a "lockedmessage" attribute (you can set it on the _Lift_ tab). When the player presses a button, if this attribute is set, the message this will be printed, instead of the lift moving. This provides a way to lock each button.
+
+You can unlock the button by setting the attribute to null.
+
+This code goes one set further, and will unlock the button "button_third" for three turns, but will then lock it again. This could be used on a card reader or keypad perhaps.
+
+```
+button_third.lockedmessage = null
+msg ("The third floor button is now useable!")
+SetTurnTimeout (3) {
+  button_third.lockedmessage = "Access denied"
+}
+```
+
+If you have set the "lockedmessage" in the editor and realised you no longer want it set, go to the _Attributes_ tab and delete the "lockedmessage" attribute there, rather than just deleting the text on the _Lift_ tab.
+
 ## Other Functions
 
 There are a number of other functions that can be used to find other parts of the lift system. All of them take an object as the only parameter; this can be either the lift itself or one of its buttons.
