@@ -172,3 +172,11 @@ GoTo:street corner
 Wait:player
 Follow:player
 ```
+
+
+With Clock Lib
+---------------
+
+As of version 1.2, this can be used with ClockLib 3.1. The `SetTime` function in `ClockLib` will disable the turnscript (so must be used in the "start" script of the game object), but when time increments, the turnscript script will be run.
+
+To have an action terminate a WAIT, use `PrintIfHere`. If the player is there to see it, she will stop waiting. Alternatively, set `game_clock.event = true` to stop WAIT.
