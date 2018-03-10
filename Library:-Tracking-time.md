@@ -207,3 +207,10 @@ You can override DisplayDate to alter how the date is actually shown (for exampl
 months = Split(";January;February;March;April;May;June;July;August;September;October;November;December", ";")
 return ("" + day + "th of " + StringListItem(months, month) + ", " + year)
 ```
+
+With NPC Lib
+---------------
+
+As of version 3.1, this can be used with NpcLib 1.2. The SetTime function will disable the turnscript in NpcLib, but when time increments, the turnscript script will be run.
+
+To have an action terminate a WAIT, use `PrintIfHere`. If the player is there to see it, she will stop waiting. Alternatively, set `game_clock.event = true` to stop WAIT.
