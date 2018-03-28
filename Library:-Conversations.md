@@ -172,6 +172,25 @@ Rather than having the topics inside the character, you can create a new room, a
 
 Note that you cannot have some topics in the character and some in the topics object. However, you can use one for one character and the other for another.
 
+Going a step further, you could override the `GetTopics` function, giving more control over where topics are. Let us suppose you have a game where the player can swao between any of several characters in the game, and you want each non-player character to have its own list of topics for each player character. One way would be to have a room for each combination. In this example code, if there was a non-player character called Mary, and a character the player can be called Boris, it will look in a room called "Mary_topics_for_Boris" when Boris talks to her.
+
+```
+lst = NewObjectList ()
+topics = GetObject(char.name + "_topics_for_" + game.pov.name)
+foreach (obj, GetDirectChildren(topics)) {
+  _AddTopic (lst, obj)
+}
+
+// now grab topics for the room
+foreach (obj, GetDirectChildren(game.pov.parent)) {
+  if (StartsWith(obj.name, char.name + "_" + game.pov.name)) {
+	_AddTopic (lst, obj)
+  }
+}
+return (lst)
+```
+
+
 
 ## Topics That Expire
 
