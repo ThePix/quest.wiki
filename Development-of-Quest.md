@@ -27,6 +27,8 @@ With Quest 2, we got an editor and an update to the player. The player even at t
 
 - 17/Jan/07 Quest 4.0 released
 
+- 02/Feb/07 Quest web player goes beta. Previously players could only download games to play, now they could play them in the browser.
+
 Quest 5
 --------
 
