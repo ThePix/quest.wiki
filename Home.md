@@ -66,6 +66,8 @@ NOTE: _Some of these are now part of Quest 5.7, which is currently in beta-testi
 
 [Conversations](https://github.com/ThePix/quest/wiki/Library:-Conversations): Build dynamic conversations for your NPCs. Now you can also add consultables (computers, encyclopedeas, etc.) to your game.
 
+[Enhanced it](https://github.com/ThePix/quest/wiki/Library:-Enhanced-It): Better handling of pronouns.
+
 [Lifts](https://github.com/ThePix/quest/wiki/Library:-Lifts) (elevators): A system where the player enters a room and presses a button to move the room to a new location.
 
 [Liquids](https://github.com/ThePix/quest/wiki/Library:-Liquids): Allows you to handle liquids in your game, with the capability for them to be mixed to produce new liquids.
