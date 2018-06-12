@@ -41,8 +41,6 @@ How to set up specific systems for your game.
 
 [Cheating](https://github.com/ThePix/quest/wiki/Cheating): Creating a CHEAT command to make debugging easier.
 
-[Getting Input from the Player inside a Loop](https://github.com/ThePix/quest/wiki/Getting-Input-from-the-Player-inside-a-Loop): Asking the player a series of questions inside a `for`, `foreach` or `while` loop is not as straightforward as you might think.
-
 [Multi-state clothing](https://github.com/ThePix/quest/wiki/Multistate-clothing)
 
 [The Zombie Apocalypse](https://github.com/ThePix/quest/wiki/The-Zombie-Apocalypse-(on-the-web-version)): A two part tutorial that describes how to do RPG-style combat on the web version of Quest.
