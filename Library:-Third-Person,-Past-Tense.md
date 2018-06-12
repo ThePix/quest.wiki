@@ -8,6 +8,8 @@ The very first one was done like that, and pretty much everyone since that has c
 
 This library files allows you to change Quest so it uses the third person, past tense.
 
+[Third Person, Past Tense](https://github.com/ThePix/quest/blob/master/third_past.aslx)
+
 
 Setting up the library
 ----------
