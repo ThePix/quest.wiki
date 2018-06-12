@@ -86,6 +86,8 @@ NOTE: _Some of these are now part of Quest 5.7, which is currently in beta-testi
 
 [Stackable items](https://github.com/ThePix/quest/wiki/Library:-Stackable-items): Have items stack in the player's inventory pane.
 
+[Third Person, Past Tense](https://github.com/ThePix/quest/wiki/Library:-Third-Person,-Past-Tense)
+
 [Tracking time](https://github.com/ThePix/quest/wiki/Library:-Tracking-time): This allows you to track and display time in your game. Time advances with each turn, rather than in real time. For advanced users, you can also schedule events.
 
 [Weather](https://github.com/ThePix/quest/wiki/Library:-Weather): Handling weather in your game.
