@@ -51,7 +51,6 @@ How to set up specific systems for your game.
 
 [Spells for the Zombie Apocalyse](https://github.com/ThePix/quest/wiki/Spells-for-the-Zombie-Apocalyse): An addendum to _The Zombie Apocalypse_ on how to add spells (but stands alone).
 
-[Creating images on the fly](https://github.com/ThePix/quest/wiki/Creating-images-on-the-fly): Using SVG to generate images in code.
 
 
 ## <a name="libraries"></a>Libraries
@@ -96,15 +95,6 @@ NOTE: _Some of these are now part of Quest 5.7, which is currently in beta-testi
 
 Quest allows you to make all sorts of changes to the user interface. Some changes can be made on the _Display_ and _Interface_ tabs of the game object, but there is a huge amount you can do besides that, using code.
 
-[UI Part 01: Basics](https://github.com/ThePix/quest/wiki/UI-Part-01:-Basics): The basics of using code to change the interface.
-
-[UI Part 02: HTML elements and CSS attributes](https://github.com/ThePix/quest/wiki/UI-Part-02:-HTML-elements-and-CSS-attributes): A selection CSS attributes and the values they take.
-
-[UI Part 03: Fonts](https://github.com/ThePix/quest/wiki/UI-Part-03:-Fonts): Special considerations if using multiple fonts.
-
-[UI Part 04: Various Tricks](https://github.com/ThePix/quest/wiki/UI-Part-04:-Various-Tricks): How to move the panes around, change some of the more obstinate elements, and other tricks.
-
-[UI Part 05: Where and When To Do Stuff](https://github.com/ThePix/quest/wiki/UI-Part-05:-Where-and-When-To-Do-Stuff): A note about when the code needs to go to ensure your game looks the same when a saved game is loaded.
 
 [Advanced UI Part 01: Concepts](https://github.com/ThePix/quest/wiki/Advanced-UI-Part-01:-Concepts): Understanding how Quest handles the display.
 
@@ -116,7 +106,6 @@ Quest allows you to make all sorts of changes to the user interface. Some change
 
 [Advanced UI Part 05: Enhanced Compass Pane](https://github.com/ThePix/quest/wiki/Advanced-UI-Part-05:-Enhanced-Compass-Pane): Instead of putting buttons in a new pane, add them to the compass pane!
 
-[Creating images on the fly](https://github.com/ThePix/quest/wiki/Images-Part-02:-Creating-images-on-the-fly): Use SVG to generate images in Quest code.
 
 ## <a name="reference"></a>Reference
 
@@ -132,8 +121,6 @@ Quest allows you to make all sorts of changes to the user interface. Some change
 
 [Unit Testing](https://github.com/ThePix/quest/wiki/Unit-Testing-Libraries): Unit testing is a common technique for coders to ensure their code works. Here is how to do it in Quest.
 
-
-[Quest Source Code](https://github.com/ThePix/quest/wiki/Quest-Source-Code): Getting the underlying C# code to run with Visual Studio.
 
 [XML and HTML](https://github.com/ThePix/quest/wiki/XML-and-HTML): Related technologies used by Quest.
 
