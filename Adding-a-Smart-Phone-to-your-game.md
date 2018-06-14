@@ -30,12 +30,17 @@ else if (not DoesInherit(object, "talkingchar")) {
 else if (object.parent = player.parent) {
   msg ("Why are you trying to phone " + GetDisplayName(object) + " when " + object.gender + " is right here with you?")
 }
+else if (GetBoolean(object, "noreply")) {
+  msg ("You phone " + GetDisplayName(object) + ", but there is no reply.")
+}
 else {
   do (object, "speak")
 }
 ```
 
 This checks the player is holding their phone, then that the object the player has typed is a character, and then that the character is not in the same room. If all okay, it then just uses the "speak" verb as usual.
+
+Note that you can set "noreply" to true for a character to have them not reply.
 
 ## Contacts
 
