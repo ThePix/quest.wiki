@@ -1,6 +1,6 @@
 Let's add a smart phone to our game!
 
-This is going to use ConvLib, and I am going to assume you already have that installed because... why wouldn't you?
+This is going to use [ConvLib](https://github.com/ThePix/quest/wiki/Library:-Conversations), and I am going to assume you already have that installed because... why wouldn't you?
 
 There are several parts to this, because phones are used for so much.
 
