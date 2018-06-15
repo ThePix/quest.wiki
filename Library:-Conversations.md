@@ -219,6 +219,11 @@ These are the dynamic templates it uses:
   </function>
 ```
 
+## Phone a friend
+
+See [here](https://github.com/ThePix/quest/wiki/Adding-a-Smart-Phone-to-your-game) for how to use Convlib to add a smart phone to your game.
+
+
 
 # Reactions
 
