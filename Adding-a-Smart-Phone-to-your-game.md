@@ -256,3 +256,5 @@ And the script:
 ```
 msg("You find a long article about the history of top hats, but nothing of use.")
 ```
+
+This will work best if you have _a lot_ of entries in the script dictionary; expect the player to look up everything!
