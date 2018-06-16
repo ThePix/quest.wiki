@@ -1,12 +1,16 @@
 Let's add a smart phone to our game!
 
+_Note:_ I think you will need Quest 5.8 for the command to call people to work.
+
 This is going to use [ConvLib](https://github.com/ThePix/quest/wiki/Library:-Conversations), and I am going to assume you already have that installed because... why wouldn't you?
 
-There are several parts to this, because phones are used for so much.
+There are several parts to this, because phones are used for so much. There is some code you can paste into your game at the end, but it would be a good idea to at least read through this, as you will need to do some bits yourself.
 
 ## Looking things up
 
 This is easy, it is a part of ConvLib. Create you phone object, and on the _Conversation_ tab, select "Consultable". You can now add conversation topics to the phone just as you would a character.
+
+You might want to think of these as apps on the phone.
 
 ## Calling people
 
@@ -258,3 +262,153 @@ msg("You find a long article about the history of top hats, but nothing of use."
 ```
 
 This will work best if you have _a lot_ of entries in the script dictionary; expect the player to look up everything!
+
+
+## The code
+
+For your convenience, here are the commands, functions and a basic phone. To use, _first back up your game!_ Then go into full code view, and paste this in at the end, just above the last line (`</aslx>`). Save, go back to the GUI and drag the phone object onto the player.
+
+You will then need to modify the `game.start script` as required for your game, and add the search terms to `phone.websearch`. You can, of course, customise to your needs.
+
+```
+    <object name="phone">
+      <inherit name="editor_object" />
+      <inherit name="consultable" />
+      <contacts type="stringdictionary" />
+      <look>Just a cheap Nokia.</look>
+      <websearchfailed type="script">
+        msg ("You do a search{once: on her phone} for \"" + text + "\", but find nothing.")
+      </websearchfailed>
+      <websearch type="scriptdictionary">
+      </websearch>
+      <object name="phone_contacts">
+        <inherit name="editor_object" />
+        <inherit name="startingtopic" />
+        <alias>Contacts</alias>
+        <exchange>You look at the contacts in your phone.</exchange>
+        <hideafter type="boolean">false</hideafter>
+        <talk type="script">
+          foreach (key, player.contacts_data) {
+            msg ("{command:phone " + key + ":" + key + "}: " + StringDictionaryItem(player.contacts_data, key))
+          }
+        </talk>
+      </object>
+      <object name="phone_gallery">
+        <inherit name="editor_object" />
+        <inherit name="startingtopic" />
+        <alias>Gallery</alias>
+        <exchange>You look at the photos in your phone.</exchange>
+        <hideafter type="boolean">false</hideafter>
+        <talk type="script">
+          foreach (s, phone.gallery) {
+            msg ("- " + s)
+          }
+        </talk>
+      </object>
+      <object name="phone_text">
+        <inherit name="editor_object" />
+        <inherit name="startingtopic" />
+        <alias>Texts</alias>
+        <exchange>You look at the texts in your phone.</exchange>
+        <hideafter type="boolean">false</hideafter>
+        <usedefaultprefix type="boolean">false</usedefaultprefix>
+        <talk type="script">
+          foreach (s, phone.texts) {
+            msg ("- " + s)
+          }
+        </talk>
+      </object>
+      <object name="phone_search">
+        <inherit name="editor_object" />
+        <inherit name="startingtopic" />
+        <alias>Search</alias>
+        <hideafter type="boolean">false</hideafter>
+        <exchange><![CDATA[<br/>]]></exchange>
+        <talk type="script">
+          JS.setInterfaceString ("TypeHereLabel", "Search for:")
+          get input {
+            DoAskTell (phone, result, "websearch", "websearchfailed", "")
+            JS.setInterfaceString ("TypeHereLabel", "Type here:")
+          }
+        </talk>
+      </object>
+    </object>
+  <command name="cmd_phone">
+    <pattern>phone #object#;call #object#</pattern>
+    <scope>contacts</scope>
+    <script>
+      if (not phone.parent = player) {
+        msg ("You would need your phone to do that.")
+        SuppressTurnscripts
+      }
+      else if (not DoesInherit(object, "talkingchar")) {
+        msg ("Why would you try to phone " + GetDisplayName(object) + "?")
+        SuppressTurnscripts
+      }
+      else if (object.parent = player.parent) {
+        msg ("Why would you phone " + GetDisplayName(object) + " when " + object.gender + " is right here with you?")
+        SuppressTurnscripts
+      }
+      else if (GetBoolean(object, "noreply")) {
+        msg ("You phone " + GetDisplayName(object) + ", but there is no reply.")
+      }
+      else {
+        do (object, "speak")
+      }
+    </script>
+  </command>
+  <command name="cmd_photo">
+    <pattern>photo #object#;photograph #object#;take photo of #object#;take photograph of #object#</pattern>
+    <script>
+      if (not phone.parent = player) {
+        msg ("You would need your phone to do that.")
+        SuppressTurnscripts
+      }
+      else {
+        if (not HasAttribute(phone, "gallery")) {
+          phone.gallery = NewStringList()
+        }
+        msg ("You take a photo of " + GetDisplayName(object) + ".")
+        if (HasScript(object, "photo")) {
+          do (object, "photo")
+        }
+        else {
+          desc = PickOneString("dull;quirky;arty;badly-lit;dodgy;good;crooked;blurred")
+          list add (phone.gallery, "A " + desc + " photo of " + GetDisplayName(object) + ".")
+        }
+      }
+    </script>
+  </command>
+  <command name="cmd_text">
+    <pattern>text #object#</pattern>
+    <scope>contacts</scope>
+    <script>
+      if (not phone.parent = player) {
+        msg ("You would need your phone to do that.")
+        SuppressTurnscripts
+      }
+      else if (not DoesInherit(object, "talkingchar")) {
+        msg ("Why would you text " + GetDisplayName(object) + "?")
+        SuppressTurnscripts
+      }
+      else if (not HasScript(object, "sendtext")) {
+        msg ("You have nothing important to text " + GetDisplayName(object) + " about.")
+        SuppressTurnscripts
+      }
+      else {
+        do (object, "sendtext")
+      }
+    </script>
+  </command>
+  <function name="AddToContacts" parameters="char, comment">
+    list add (player.contacts, char)
+    dictionary add (player.contacts_data, char.alias, comment)
+  </function>
+  <function name="SendText" parameters="char, s">
+    player.l = ScopeVisible()
+    if (ListContains(ScopeVisible(), phone)) {
+      msg ("A ping from your phone tells you you have a new text.")
+    }
+    list add (phone.texts, GetDisplayAlias(char) + ": " + s)
+  </function>
+```
