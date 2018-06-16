@@ -224,3 +224,35 @@ else {
 ```
 
 To have it actually do something, you need to give the character a script called "sendtext", and have that behave as required. That will depend on where the player is in the game, what texts have already been sent, and perhaps on what the player chooses. So you are kind of on your own here!
+
+## Search the web
+
+We started with how to handling looking something up, we will end with an alternative way to do that. In this version the player will type in a search term. Quest does something similar with the Ak/Tell feature, and we can use that.
+
+Start be adding a new starting topic to the phone, and as usual give it an alias and untick the hide after showing box. There is no conversation text, just a script, using the built in `DoAskTell` function.
+
+```
+JS.setInterfaceString ("TypeHereLabel", "Search for:")
+get input {
+  DoAskTell (phone, result, "websearch", "websearchfailed", "")
+  JS.setInterfaceString ("TypeHereLabel", "Type here:")
+}
+```
+
+Besides that, it just changes the prompt in the command bar and gets some text from the player.
+
+Now we need to add two attributes to the phone object. The first is a script dictionary, "websearch", and the second a script "websearchfailed". The "websearchfailed" script will run when the search term is not recognised, and at its simplest just needs to print a message. Note that "text" is a local variable with the search term, so we can do this:
+
+```
+msg("You find nothing when you search for '" + text + "'.")
+```
+
+The "websearch" is a script dictionary. Each key should be a list of search terms for one subject, and the script is what the player will see. We might set up this as the key, to match either "top hat" or "tophat" or even "hat":
+
+> top hat tophat
+
+And the script:
+
+```
+msg("You find a long article about the history of top hats, but nothing of use.")
+```
