@@ -23,7 +23,7 @@ Note that the system can cope with SIT ON GROUND or LIE DOWN ON FLOOR. If you wa
 
 ## Postures for NPCs
 
-You can also tell NPCs to sit or recline. You will also need [CompliantNpcLib](https://github.com/ThePix/quest/wiki/Compliant-NPCs), and you need to ensure that that is listed _before_ PostureLib. You need to give your NPCs two inherited types (on their _Attributes_ tab); compliant_npc and posturing_npc.
+You can also tell NPCs to sit or recline. You will also need [CompliantNpcLib](https://github.com/ThePix/quest/wiki/Library:-Compliant-NPCs), and you need to ensure that that is listed _before_ PostureLib. You need to give your NPCs two inherited types (on their _Attributes_ tab); compliant_npc and posturing_npc.
 
 NPCs use the same attributes as the player. Adopting a posture has a compliance level of 13, so an NPC needs a compliance of 14 or over to agree.
 
