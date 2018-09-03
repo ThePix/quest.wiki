@@ -9,12 +9,15 @@ So create a new function, and call it WaitN. Set it to return an Integer, and gi
 game.stop_waiting = false
 for (i, 1, n-1) {
   RunTurnScripts
-  if (game.stop_waiting) {
+  if (GetBoolean (game, "stop_waiting")) {
+    SuppressTurnscripts
     return (i)
   }
 }
 return (n)
 ```
+
+If something happens, we will flag that using game.stop_waiting. No further turns will pass, and we will suppress the turn that would happen after this action finishes.
 
 ### A new command
 
