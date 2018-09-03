@@ -103,20 +103,9 @@ Quest allows you to make all sorts of changes to the user interface. Some change
 
 ## <a name="reference"></a>Reference
 
-[FAQ](https://github.com/ThePix/quest/wiki/FAQ): Every web page needs one!
-
 [A Group Project](https://github.com/ThePix/quest/wiki/Group-Project): Suggestions on how you might do this in Quest.
 
 [On-line vs Off-line editor](https://github.com/ThePix/quest/wiki/On-line-vs-Off-line-Editor): There are limitations to using the on-line editor; this explains them.
-
-[Publishing your game](https://github.com/ThePix/quest/wiki/Publishing-Quest-games-(inc.-size-limitations)): How to make your game available to the public.
-
-[Tips and Tricks for Editing in Full Code View](https://github.com/ThePix/quest/wiki/Tips-and-Tricks-for-Editing-in-Full-Code-View): Occasionally it is useful to edit the XML code.
-
-[Unit Testing](https://github.com/ThePix/quest/wiki/Unit-Testing-Libraries): Unit testing is a common technique for coders to ensure their code works. Here is how to do it in Quest.
-
-
-[XML and HTML](https://github.com/ThePix/quest/wiki/XML-and-HTML): Related technologies used by Quest.
 
 [YAML to Quest](https://github.com/ThePix/quest/wiki/YAML-to-Quest-(using-Ruby)): Converting a text file in YAML to Quest, using Ruby.
 
