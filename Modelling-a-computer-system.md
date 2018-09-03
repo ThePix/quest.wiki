@@ -1,6 +1,6 @@
 _Note:_ This is only applicable to the desktop, as you have to be able to give exits arbitrary aliases.
 
-_Note:_ This system could readily be used for a conversation system or a character creation process. Or an emtire game. Anything where the player is selective from successive menus.
+_Note:_ This system could readily be used for a conversation system or a character creation process. Or an entire game. Anything where the player is selecting from successive menus.
 
 This is a way to model a computer system that gives the user a set number of options in a menu. When the player makes a selection, she is presented with a new screen, and a new set of options. What we have, then, is a set of nodes, each of which has a set of options leading to other nodes...
 
