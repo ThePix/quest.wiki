@@ -43,15 +43,7 @@ How to set up specific systems for your game.
 
 [Computer system](https://github.com/ThePix/quest/wiki/Modelling-a-computer-system): Modelling a computer interface that is navigated by selecting from a menu.
 
-[Cheating](https://github.com/ThePix/quest/wiki/Cheating): Creating a CHEAT command to make debugging easier.
-
-[Multi-state clothing](https://github.com/ThePix/quest/wiki/Multistate-clothing)
-
 [Adding a Smart Phone to your game](https://github.com/ThePix/quest/wiki/Adding-a-Smart-Phone-to-your-game): Uses ConvLib.
-
-[The Zombie Apocalypse](https://github.com/ThePix/quest/wiki/The-Zombie-Apocalypse-(on-the-web-version)): A two part tutorial that describes how to do RPG-style combat on the web version of Quest.
-
-[Spells for the Zombie Apocalyse](https://github.com/ThePix/quest/wiki/Spells-for-the-Zombie-Apocalyse): An addendum to _The Zombie Apocalypse_ on how to add spells (but stands alone).
 
 
 
