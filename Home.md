@@ -11,9 +11,13 @@ If you are just starting with Quest, you are best starting with the official tut
 
 http://docs.textadventures.co.uk/quest/tutorial/
 
+A more advanced tutorial here:
+
+http://docs.textadventures.co.uk/quest/cloak_of_darkness.html
+
 The main documentation is here:
 
-http://docs.textadventures.co.uk/quest/tutorial/
+http://docs.textadventures.co.uk/quest/
 
 
 ## Contents
