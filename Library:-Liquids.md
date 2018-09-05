@@ -1,4 +1,4 @@
-On [this page](https://github.com/ThePix/quest/wiki/Handling-Water) I described how to set up water in your game. This library is a development of that system that can handle different liquids.
+On [this page](http://docs.textadventures.co.uk/quest/handling_water.html) I described how to set up water in your game. This library is a development of that system that can handle different liquids.
 
 [Library](https://github.com/ThePix/quest/blob/master/LiquidLib.aslx) | [Demo](https://github.com/ThePix/quest/blob/master/LiquidDemo.aslx)
 
