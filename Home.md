@@ -53,8 +53,6 @@ For more complicated systems, no need to re-invent the wheel, just use a library
 
 NOTE: _If using the on-line editor you will be unable to add custom libraries._
 
-NOTE: _Some of these are now part of Quest 5.7, which is currently in beta-testing._
-
 [CombatLib](https://github.com/ThePix/quest/wiki/CombatLib): A comprehensive library for magic and melee in a fantasy RPG. A series of tutorials will take you through how to create your own monsters, spells and equipment.
 
 [Conversations](https://github.com/ThePix/quest/wiki/Library:-Conversations): Build dynamic conversations for your NPCs. Now you can also add consultables (computers, encyclopedeas, etc.) to your game.
