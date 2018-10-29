@@ -114,7 +114,7 @@ msg (npc.alias + " " + Conjugate(npc, "head") + " up the ladder.")
 msg (npc.alias + " " + Conjugate(npc, "climb") + " down the ladder.")
 ```
 
-We use the `Conjugate` function here so the player will see "climbs" for an NPC or "climb" for a group. Note that while the player uses an exit only to leave a room, the NPC can also use it to enter the room. The exit down from the attic ight have these scripts:
+We use the `Conjugate` function here so the player will see "climbs" for an NPC or "climb" for a group. Note that while the player uses an exit only to leave a room, the NPC description covers both directions, but from the perspective of a player in the room the exit belongs to. If the player is in the attic, the attributes on the exit down from there will be used; it might have these scripts:
 
 "npc_using"
 
@@ -125,12 +125,8 @@ msg (npc.alias + " " + Conjugate(npc, "head") + " back down the ladder.")
 "npc_entering_by"
 
 ```
-msg (npc.alias + " " + Conjugate(npc, "climb") + " up the ladder, and stands up in the attic.")
+msg (npc.alias + " " + Conjugate(npc, "climb") + " up the ladder, and " + Conjugate(npc, "stand") + " up in the attic.")
 ```
-
-
-
-
 
 
 So what can you do with this?
