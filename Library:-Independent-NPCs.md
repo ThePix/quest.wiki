@@ -96,6 +96,13 @@ The `PrintIfHere(location, msg)` function will print a message only if the playe
 The `PrintIfDebug(npc, msg)` function will print a message in blue if `game.npcdebug` is set to true, and not otherwise. There is plenty of scope for confusion here with NPCs doing stuff in the background without you knowing exactly what, and this is a useful tool for keeping you informed what they are up to. Some built-in debugging will also appear. Remember to set `game.npcdebug` to false before releasing!
 
 
+Customised Movement
+-------------------
+
+Using GoTo and GoToParent, you can have your NPC navigate across the world. You can control which exits they can use by adding a Boolean attribute, "stopallnpcs" and setting it to true. NPCs cannot use exits that are locked of not visible.
+
+You can also restrict exits for a specific NPC by setting a Boolean with the name "stop" followed by the object name, set to true. Note that the NPC will still get passed the exit if part of a group.
+
 
 Customised Movement Message
 -------------------
