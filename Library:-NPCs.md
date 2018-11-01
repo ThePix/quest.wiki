@@ -177,3 +177,32 @@ else {
   msg ("'I'm not sure this ring is for " + subject.article + ".'")
 }
 ```
+
+Independent NPCs
+----------------
+
+The other half of the NPC library allows NPCs to act independently. That is all discussed on another page, but you may want to think about what happens when an NPC who has their own agenda is told to do something by the player. If he is a guard patrolling the castle, he can just say no, and carry on. But perhaps the vizier's apprentice is more helpful, and will stop brewing potions to do as you request.
+
+
+Testing
+-------
+
+NPCs are complicated, even with this framework, and good testing is vital.
+
+To make that easier you may find it useful to create a testing room, and move the NPCs and the player object there temporarily, and make sure they behave as they should.
+
+It is just as important to test that they refuse to act when they should.
+
+You may find it useful to set up a test regime in the game start up script. This could move the player and the NPCs to the testing room, then run the commands to test. Here is an example:
+
+```
+player.parent = testing room
+Mary.parent = testing room
+mysterious guy.parent = testing room
+HandleSingleCommand ("mysterious guy, get ring")
+HandleSingleCommand ("mary, get ring")
+HandleSingleCommand ("mary, give ring to me")
+HandleSingleCommand ("mary, give ring to guy")
+```
+
+Now when the game is started, those four commands will be run, and you can see what the responses are and the game state afterwards.
