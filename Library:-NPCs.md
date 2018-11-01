@@ -181,7 +181,72 @@ else {
 Independent NPCs
 ----------------
 
-The other half of the NPC library allows NPCs to act independently. That is all discussed on another page, but you may want to think about what happens when an NPC who has their own agenda is told to do something by the player. If he is a guard patrolling the castle, he can just say no, and carry on. But perhaps the vizier's apprentice is more helpful, and will stop brewing potions to do as you request.
+The other half of the NPC library allows NPCs to act independently. That is all discussed on another page, but you may want to think about what happens when an NPC who has their own agenda is told to do something by the player. If he is a guard patrolling the castle, he can just say no, and carry on. Mary has brewing potions, and so has to collect ingredients, prepare them and so on, but perhaps Mary is more helpful, and will stop to do as you request.
+
+We can use the `Suspend` function to have an NPC stop following their own agenda, and the best place to do that is their "Check agreement script". You can call `Suspend` repeatedly, so we just add that to every section of the script where she complies.
+
+```
+if (command = "take" and (object = "cake" or object = "gold ring")) {
+  this.complies = true
+  Suspend(this, null)
+}
+else if ((command = "drop" or command = "give") and object = "gold ring" and not GetBoolean(Mary, "cursed lifted")) {
+  msg("'My precious...' says Mary, holding the tight tightly to her chest.")
+  this.complies = false
+}
+else if (command = "drop") {
+  this.complies = true
+  Suspend(this, null)
+}
+else if (GetBoolean(Mary, "friendly")) {
+  this.complies = true
+  Suspend(this, null)
+}
+else {
+  msg("'No way!' says Mary, turning up her nose.")
+  this.complies = false
+}
+
+```
+
+Now if Mary refuses, she will continue with her agenda, but if she agrees, she will stop what she is doing.
+
+Maybe she she start again later... This is fraught with difficulties, so must be done with care. The problem is that her agenda will make assumptions about the world that may no longer be true. She may no longer be holding the belladonna, and she might now be sat on the four-poster in the bedroom, so it will seem strange if she suddenly starts finely chopping belladonna.
+
+One solution is to limit what Mary will do, and not allow her to move to another room at the player's request or to give up the belladonna. Another solution is to run a script before re-starting her agenda to check where she should be. Alternatively, you could give her a brand new agenda, so it appears as though she continues what she was doing, but actually starts on something new (this would be bad if the player needs to have that potion later, as it may never get used).
+
+There is also the question of when to restart the agenda. It would seem odd if the player told her to sit on the chair, she sits on it, and then gets straight up and goes back to what she was doing.
+
+What we can do is set `Suspend` with a count. This will decrease each turn, and when it gets to zero, the agenda will no longer be suspended, and it will run either "resumeagenda" (if it exists) or "takeaturn". The former allows you to give the NPC a script that will test the game state, and perhaps add to the agenda. The latter is the normal agenda script, so will just cause the NPC to start up again.
+
+Let us suppose that for Mary, we use this each time in her "Check agreement script":
+
+```
+  Suspend(this, 5)
+```
+
+If the player asks her to get the cake, she will do so, putting her agenda aside for five turns. If she agrees to do something else in that time, then the counter will reset and she will wait a further 5 turns. After that, she will continue her agenda from wherever she left off.
+
+Let us suppose Mary could be sat on a chair in the bedroom. We can give her a "resumeagenda" script to get her back to the alchemy lab to make the potion (this assumes her agenda is in the one room only).
+
+```
+l = NewStringList()
+if (not posture = null) {
+  list add (l, "Stand:player")
+}
+if (not this.parent = alchemy lab) {
+  list add (l, "GoTo:alchemy lab")
+}
+foreach (s, this.actions) {
+  list add (l, s)
+}
+this.actions = l
+do (o, "takeaturn")
+```
+
+So we are creating a new agenda. First we check if she is in a posture; if she is, the first thing she has to do is stand up. Is she in the wrong room? If so, she needs to go to the lab. Then we need to copy all the items from her old agenda to this one. We set the new list to be her agenda, and then call her "takeaturn" to get her to do the first action on the list.
+
+It is as easy as that!
 
 
 Testing
