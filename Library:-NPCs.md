@@ -249,6 +249,64 @@ So we are creating a new agenda. First we check if she is in a posture; if she i
 It is as easy as that!
 
 
+Adding a GO TO command
+----------------------
+It might be good to allow the player to tell an NPC to go to a specific room. This will use the agenda system, and if you have lots of NPCs with their own agendas, letting the player tell them to go somewhere, and thus forget their agenda could be bad.
+
+However, let us suppose this is something we want. Create a new command and set it to use a "Regular expression". Paste in this:
+
+```
+^((tell|ask) (?<objectnpc>.*) to|(?<objectnpc>.*),) go to (?<object>.*)$
+```
+
+For more on regular expressions see [here](http://docs.textadventures.co.uk/quest/pattern_matching.html).
+
+Obviously if we want the NPC to go there, this is not the current room, so we need to set the scope to "World" for the object, but not the npc.
+
+> objectnpc=all|object=world
+
+Then the code. The basic format is to check the NPC is actually an NPC, then do any other checks. If that is okay, we check if the NPC is willing to do it. If so, go for it:
+
+```
+if (not DoesInherit(objectnpc, "NpcType")) {
+  msg (DynamicTemplate("PosturesNotNpc", objectnpc))
+}
+else if (OTHER TEST) {
+  msg (OTHER TEST MESSAGES)
+}
+else {
+  do (objectnpc, "checkagreement", QuickParams("command", "YOUR COMMAND", "object", object))
+  if (objectnpc.complies) {
+    msg ("'" + objectnpc.yesmsg + "' says " + CapFirst(GetDefiniteName(objectnpc)) + ".")
+    MAKE THE NPC DO THE ACTION
+  }
+}
+```
+
+In this case, the code is this:
+
+```
+
+if (not DoesInherit(objectnpc, "NpcType")) {
+  msg (DynamicTemplate("PosturesNotNpc", objectnpc))
+}
+else if (GetRoute(objectnpc, object) = null) {
+  msg ("'That's not somewhere I can get to.'")
+}
+else {
+  do (objectnpc, "checkagreement", QuickParams("command", "goto", "object", object))
+  if (objectnpc.complies) {
+    msg ("'" + objectnpc.yesmsg + "' says " + CapFirst(GetDefiniteName(objectnpc)) + ".")
+    objectnpc.actions = Split("GoTo:" + object.name)
+  }
+}
+```
+
+If you do have NPCs with agendas, one option is to have them refuse to do this in the "Check agreement script".
+
+Note that this uses the same system as the GoTo for agendas, so the same rules apply with regards to blocking exits to NPCs. If there is no route to a room (or the player is telling her to go to an item, not a room, the NPC will just say no.
+
+
 Testing
 -------
 
