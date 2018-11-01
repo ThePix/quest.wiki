@@ -60,7 +60,7 @@ By default, the NPCs will all say "Okay!" when you ask them to do something. We 
 No way!
 -------
 
-Sometimes you will want your NPC to say no. To do that, you need to edit the "Check agrreement script" on the _NPC_ tab (and to edit it, you will need to click the first icon above it to create a local copy).
+Sometimes you will want your NPC to say no. To do that, you need to edit the "Check agreement script" on the _NPC_ tab (and to edit it, you will need to click the first icon above it to create a local copy).
 
 The default is this:
 
@@ -77,7 +77,7 @@ this.complies = false
 
 Here we set complies to false so Quest knows not to do it, but we also need to provide a message to the player.
 
-The script can access two local variables, "command" and "object", so we can have the NPC do something but not others. This will need to be done as a long `if/else if/else` cascade, and the way to approach it is to add the more specific conditions first, getting more general down the list. You also need to decide what the default will be for the last step.
+The script can access two local variables, "command" and "object" (the latter may not be defined for some commands), so we can have the NPC do some things but not others. This will need to be done as a long `if/else if/else` cascade, and the way to approach it is to add the more specific conditions first, getting more general down the list. You also need to decide what the default will be for the last step.
 
 For example:
 
@@ -122,9 +122,10 @@ else {
 }
 ```
 
-This can be used to finely tune an NPC's behavior, but does have the potential to get complicated. Do test thoroughly.
+This can be used to finely tune an NPC's behavior, but does have the potential to get complicated! Do test thoroughly.
 
 The full list of commands: take, drop, give, go, follow, wait, standup, siton, standon, reclineon
+
 
 Furniture
 ---------
@@ -132,4 +133,47 @@ The player can ask an NPC to sit, stand or recline on a piece of furniture (and 
 
 Let us suppose we have an object "settee". On the _Items for NPCs_ tab, set its type to "Furniture". You can now tick boxes to indicate if the player and NPCs can sit on it, lie on it or stand on it. There are also default messages for the player that you can edit.
 
+Note that there is no built in limit for furniture; it will allow seventeen people to be sat on the same chair.
 
+TAKE and DROP
+-------------
+
+Previously we looked at whether the NPC would be willing to take or drop objects. The other thing to consider is whether the item can be picked up, etc. The default behavior for an item is to do as it would for the player. If the player can pick it up, so can the NPC.
+
+There may be times the player can pick up something and NPCs cannot, or _vice versa_. More likely is when you have a script for when the player tries to pick up an item, perhaps because he can only take it if wearing special gloves. In these cases you need to explicitly state if an NPC can take the item.
+
+Go to the _Items for NPCs_ tab, and change "Take (NPC)" to Boolean, and tick or untick the box as appropriate. You can do the same for DROP.
+
+For more control, you can set these to run a script. The script can use a local variable "npc". Note that the script will run after the system has checked the NPC is willing to do this. If the NPC refuses, the script is not used. Here is an example that will allow just one NPC to pick up the gold ring:
+
+```
+if (npc = Mary) {
+  msg ("Mary picks up the ring with a strange gleam in her eye.")
+  this.parent = npc
+}
+else {
+  msg (CapFirst(GetDefiniteName(npc)) + " tries to pick up the ring, but it will not budge.")
+}
+```
+
+Note that the script must move the ring (third line above), if the NPC is successful.
+
+GIVE
+----
+
+As with TAKE and DROP, the system will first check if the NPC is willing to give. However, you can add a script to the NPC to give more control, or to have something usual happen.
+
+Once the curse has been lifted, we want Mary to give the gold ring to the mysterious man. Mary is the one doing the giving, so go to her _NPC_ tab. The GIVE scripts are at the bottom. Click the "+" to add a new one, and type in "gold ring" (this must be exactly as the item's name).
+
+For the script we can use the "subject" local variable, which is the NPC the item will be given too. In the script below we check if that in the mysterious guy, and act accordingly:
+
+```
+if (subject = mysterious guy) {
+  msg ("Mary hands the ring to the mysterious man, and suddenly he is bathed in light. You can see him clearly at last; he is the Prince of Alagan!")
+  mysterious guy.alias = "Prince of Alagan"
+  gold ring.parent = mysterious guy
+}
+else {
+  msg ("'I'm not sure this ring is for " + subject.article + ".'")
+}
+```
