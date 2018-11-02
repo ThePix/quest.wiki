@@ -47,6 +47,8 @@ You now have an NPC that will do what the player asks. The NPC should respond to
 > mary, sit on couch
 >
 > tell mary to stand up
+>
+> tell mary to go to the garage
 
 
 Okay!
