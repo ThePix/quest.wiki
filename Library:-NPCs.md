@@ -181,7 +181,7 @@ else {
 Independent NPCs
 ----------------
 
-The other half of the NPC library allows NPCs to act independently. That is all discussed on another page, but you may want to think about what happens when an NPC who has their own agenda is told to do something by the player. If he is a guard patrolling the castle, he can just say no, and carry on. Mary has brewing potions, and so has to collect ingredients, prepare them and so on, but perhaps Mary is more helpful, and will stop to do as you request.
+The other half of the NPC library allows NPCs to act independently. That is all discussed on another page, but you may want to think about what happens when an NPC who has their own agenda is told to do something by the player. If he is a guard patrolling the castle, he can just say no, and carry on. Let us suppose Mary is brewing potions, and so has to collect ingredients, prepare them and so on, but perhaps she is more helpful than the guard, and will stop to do as you request.
 
 We can use the `Suspend` function to have an NPC stop following their own agenda, and the best place to do that is their "Check agreement script". You can call `Suspend` repeatedly, so we just add that to every section of the script where she complies.
 
@@ -213,7 +213,7 @@ Now if Mary refuses, she will continue with her agenda, but if she agrees, she w
 
 Maybe she she start again later... This is fraught with difficulties, so must be done with care. The problem is that her agenda will make assumptions about the world that may no longer be true. She may no longer be holding the belladonna, and she might now be sat on the four-poster in the bedroom, so it will seem strange if she suddenly starts finely chopping belladonna.
 
-One solution is to limit what Mary will do, and not allow her to move to another room at the player's request or to give up the belladonna. Another solution is to run a script before re-starting her agenda to check where she should be. Alternatively, you could give her a brand new agenda, so it appears as though she continues what she was doing, but actually starts on something new (this would be bad if the player needs to have that potion later, as it may never get used).
+One solution is to limit what Mary will do, and not allow her to move to another room at the player's request or to give up the belladonna. Another solution is to run a script before re-starting her agenda to check where she should be. Alternatively, you could give her a brand new agenda, so it appears as though she continues what she was doing, but actually starts on something new (this would be bad if the player needs to have that potion later, as it may never get made).
 
 There is also the question of when to restart the agenda. It would seem odd if the player told her to sit on the chair, she sits on it, and then gets straight up and goes back to what she was doing.
 
@@ -230,21 +230,29 @@ If the player asks her to get the cake, she will do so, putting her agenda aside
 Let us suppose Mary could be sat on a chair in the bedroom. We can give her a "resumeagenda" script to get her back to the alchemy lab to make the potion (this assumes her agenda is in the one room only).
 
 ```
-l = NewStringList()
+if (HasAttribute(this, "savedactions)) {
+  oldlist = this.savedactions
+  this.savedactions = null
+}
+else {
+  oldlist = this.actions
+}
+this.actions = NewStringList()
 if (not posture = null) {
-  list add (l, "Stand:player")
+  list add (this.actions, "Stand:player")
 }
 if (not this.parent = alchemy lab) {
-  list add (l, "GoTo:alchemy lab")
+  list add (this.actions, "GoTo:alchemy lab")
 }
-foreach (s, this.actions) {
-  list add (l, s)
+foreach (s, oldlist) {
+  list add (this.actions, s)
 }
-this.actions = l
 do (o, "takeaturn")
 ```
 
-So we are creating a new agenda. First we check if she is in a posture; if she is, the first thing she has to do is stand up. Is she in the wrong room? If so, she needs to go to the lab. Then we need to copy all the items from her old agenda to this one. We set the new list to be her agenda, and then call her "takeaturn" to get her to do the first action on the list.
+So we are creating a new agenda. First we get the old action list. If the command used that, the original will be saved in "savedactions" (for example, telling an NPC to go to a room will set a new agenda). Otherwise, we just use "actions".
+
+Then we check if she is in a posture; if she is, the first thing she has to do is stand up. Is she in the wrong room? If so, she needs to go to the lab. Then we need to copy all the items from her old agenda to this one. Finally we call her "takeaturn" to get her to do the first action on the list.
 
 It is as easy as that!
 
