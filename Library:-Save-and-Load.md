@@ -1,5 +1,7 @@
 Note: _This is only usable off-line as custom libraries are not allowed in the on-line editor._
 
+Note: _I am in the process of updating the library, and I am changing this as I go. That means that this document partly refers to a version that has yet to be released, so is probably not that use right now!_
+
 Sometimes the existing save game mechanism is not what you want; perhaps you want a system that preserves saved game across updates to the game.
 
 This is going to be a nightmare! Be clear on this before you start. You will need to save the state of anything that can change in your game, such as player attributes, the position of anything moveable, the state of anything that can change, such as any NPC, the visited state of every room, and perhaps more. You will need to _not_ save anything that will potentially updated (this is the issue with the existing system, it assumes anything can be changed, so saves the lot). You will also need to ensure every update can handle save games from every previous version.
@@ -10,9 +12,9 @@ Alternatively, you might want to make a series of linked games, and need a way t
 
 [SaveLoad](https://github.com/ThePix/quest/blob/master/SaveLoad.aslx)
 
-The library adds two new commands, SAVE and LOAD.
+The library adds four new commands, SAVE, LOAD, DELETE and DIR.
 
-Quest cannot save files, so the only way to do this is to present a dialog box, and ask the player to paste the code into a text file, and save that. On loading, a blank dialogue box is presented, and the text can be pasted in. The text is encrypted to stop players cheating.
+When running in a browser, Quest cannot save files as such, but can save to a special place the browser has available called localStorage. This means the save files will not be visible when you look in the file directory. What thissystem does is fake a file system, allowing the player to save and load games, but also to see a list of save games and delete files (for the current game).
 
 After you have [added the library](https://github.com/ThePix/quest/wiki/Using-Libraries) to your game, you need to add one line to the `start` script of the game object:
 ```
@@ -38,31 +40,30 @@ Here is an example from a real game:
 
 [[https://raw.githubusercontent.com/ThePix/quest/master/saveloadatts.png]]
 
-### Special attributes
+Note that the `SaveLoadInit` will do some simple tests to catch some errors.
 
-Your list of attributes should include `player.current_location`, but not include `player.parent`. This is to ensure the player gets moved to the location right at the end of the process, so on first enter scripts will not fire a second time.
-```
-player.current_location.object
-```
-For any object that can be moved, save the parent attribute. For an object called "teapot", it would look like this:
-```
-teapot.parent.object
-```
-If you use the `once` text processor command, you should include this attribute:
-```
-game.textprocessor_seen.dictionaryoflists
-```
-For any room that has a script that only fires the first time the player enters, you must include its visited script. If the room is called "lounge", it would look like this:
-```
-lounge.visited.boolean
-```
-Similarly, any turn script that can be turned on or off, you need to save its `enabled` attribute.
+### Default attributes
 
-However, if a room does not have a script that only fires onfirst enter, or the turn script is on permanently, there is no need to save. You only need to save attributes that could change.
+The system will save some attributes by default, so you do not have to include them in the list.
+
+- The visited attribute of rooms.
+- The locked and visible attributes of exits
+- The locked, open, worn, hidden and display attributes of items
+
+### Player and game attributes
+
+The player and game tend to have a lot of attributes. As a short cut you can set string attributes on either to save a whole set on int or Boolean attributes.
+
+For example, this will have the system save two Boolean attributes, "hasEaten" and "hungry".
+```
+player.saveloadflags = "hasEaten;hungry"
+```
 
 ### Limitations
 
-This cannot cope with attributes that are dictionaries or lists of objects. It cannot cope with objects that are created during game time, including cloned objects, as you will not know their names. You can still have these things in your game; you just cannot save and load them.
+This cannot cope with attributes that are dictionaries or lists of objects. It cannot cope with objects that are created during game time, but it can handle cloned objects, as you will not know their names. 
+
+It assumes the player object is called "player", and does not allow for changing POV.
 
 If you use the `firsttime/otherwise` script command, whether it has already fired cannot be saved. It is probably best avoided altogether.
 
@@ -74,8 +75,8 @@ You can, however, _add_ to the list.
 
 ## Pre- and post-load; pre-save
 
-Sometimes you will want to do something before and after loading, and before saving, perhaps initialising values or calculating derived attributes. For this, you can [override](https://github.com/ThePix/quest/wiki/Overriding-Functions) the `PreLoad`, `PostLoad` and `PreSave` functions (neither has any paramters or return type).
+Sometimes you will want to do something before and after loading, and before saving, perhaps initialising values or calculating derived attributes. For this, you can [override](https://github.com/ThePix/quest/wiki/Overriding-Functions) the `PreLoad`, `PostLoad` and `PreSave` functions (none has any paramters or return type).
 
-`PreLoad` fires after the game has established that some text was pasted into the load game dialogue, but before anything else.
+`PreLoad` fires after the game has found the save-game, but before anything else.
 
 `PostLoad` before the player is moved to the right location, but after everything else.
