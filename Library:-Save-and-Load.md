@@ -48,7 +48,7 @@ The system will save some attributes by default, so you do not have to include t
 
 - The visited attribute of rooms.
 - The locked and visible attributes of exits
-- The locked, open, worn, hidden and display attributes of items
+- The parent, locked, open, worn, hidden and display attributes of items
 
 ### Player and game attributes
 
@@ -59,23 +59,31 @@ For example, this will have the system save two Boolean attributes, "hasEaten" a
 player.saveloadflags = "hasEaten;hungry"
 ```
 
+### Clones
+
+It can handle clones, but you do need to set them up. When a save-game is loaded, all existing clones in the game world are destroyed, and then all the clones from the save-game are re-created. Note that they will be cloned from the saved prototypes, so if your prototype has changed, it will be a clone of the prototype as it was when the game was saved.
+
+To ensure a clone gets its attributes set properly, you need to give the prototype a "saveloadatts" attribute - and Quest will refuse to clone anything without it. The attribute should be a string list of attributes to save. Unlike the "saveloadatts" attribute of the `game` object, Quest will attempt to guess the attribute type, and is restricted to `int`, `string` and `boolean`. 
+
 ### Limitations
 
-This cannot cope with attributes that are dictionaries or lists of objects. It cannot cope with objects that are created during game time, but it can handle cloned objects, as you will not know their names. 
+This cannot cope with attributes that are scripts, dictionaries or lists, except for string lists and dictionaries of string lists (if the latter seems somewhat obscure, it is because it is required internally). You certainly can use these other attributes in your game, they just will not be saved, so you cannot have them _change_ during game play.
+
+It cannot cope with objects that are created during game time, as you will not know their names or types. It can handle cloned objects, so you can work around that limitation.
 
 It assumes the player object is called "player", and does not allow for changing POV.
 
-If you use the `firsttime/otherwise` script command, whether it has already fired cannot be saved. It is probably best avoided altogether.
+The `firsttime/otherwise` script command saves deep in the underlyng code, inaccessible to Quest, and therefore cannot be saved. It is probably best avoided altogether. You can use the `once` text processor directive.
 
 ## Modifying attributes
 
-Once you release your game, you cannot modify the list of attributes. The system uses the position of a value in a string to determine the value, and if you remove an attribute from the middle of the list, all the subsequent ones will be wrong.
+Once you release your game, you cannot _modify_ the list of attributes. The system uses the position of a value in a string to determine the value, and if you remove an attribute from the middle of the list, all the subsequent ones will be wrong.
 
 You can, however, _add_ to the list.
 
 ## Pre- and post-load; pre-save
 
-Sometimes you will want to do something before and after loading, and before saving, perhaps initialising values or calculating derived attributes. For this, you can [override](https://github.com/ThePix/quest/wiki/Overriding-Functions) the `PreLoad`, `PostLoad` and `PreSave` functions (none has any paramters or return type).
+Sometimes you will want to do something before and after loading, and before saving, perhaps initialising values or calculating derived attributes. For this, you can [override](https://github.com/ThePix/quest/wiki/Overriding-Functions) the `PreLoad`, `PostLoad` and `PreSave` functions (none has any parameters or return type).
 
 `PreLoad` fires after the game has found the save-game, but before anything else.
 
