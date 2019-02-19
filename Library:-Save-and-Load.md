@@ -67,6 +67,8 @@ To ensure a clone gets its attributes set properly, you need to give the prototy
 
 ### Limitations
 
+Your game name must not include a vertical bar, `|`.
+
 This cannot cope with attributes that are scripts, dictionaries or lists, except for string lists and dictionaries of string lists (if the latter seems somewhat obscure, it is because it is required internally). You certainly can use these other attributes in your game, they just will not be saved, so you cannot have them _change_ during game play.
 
 It cannot cope with objects that are created during game time, as you will not know their names or types. It can handle cloned objects, so you can work around that limitation.
