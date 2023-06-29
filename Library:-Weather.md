@@ -1,3 +1,5 @@
+_NOTE: IP man has done an updated and enhanced version of this you might want to look at it [here](https://textadventures.co.uk/forum/samples/topic/nooawaoadk_cng0ggrk2kw/enhanced-version-of-pixies-weatherlib)._
+
 Adding weather to your game can make the world feel more dynamic, but will take some effort (though it is not overly complicated).
 
 The system implemented here works like the player visiting different rooms, except it is not the player object that is moving around, but the "currentweather" attribute of the game object. Each room it can visit represents a specific weather type, and after a certain time interval, it will select an exit from that room to another, as the weather changes.
